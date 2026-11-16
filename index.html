@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#FDF2F8" />
-  <title>Helin'e Özel 🪽📞 Sesini Çok Özledim, Arayayım mı?</title>
-  <meta name="description" content="Ağrı'daki en tatlı meleğim Helin'e... Bugün sadece 1 defa konuştuk, sesini çok özledim." />
+  <title>Sana Küçük Bir Özür Buketi 🌸💐</title>
+  <meta name="description" content="İşim olduğu için kusura bakma, seni üzmek hiç istemedim... Bu çiçeklerin hatrına barışalım mı? 🌸💖" />
 
   <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Three.js -->
+  <!-- Three.js r128 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <!-- Canvas Confetti -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -29,13 +29,12 @@
             quicksand: ['Quicksand', 'sans-serif'],
           },
           boxShadow: {
-            'angel-glow': '0 16px 40px -8px rgba(236, 72, 153, 0.28), 0 4px 16px -2px rgba(251, 207, 232, 0.5)',
-            'call-btn': '0 0 0 0 rgba(16, 185, 129, 0.6)',
-            'pill': '0 5px 0px rgba(190, 24, 93, 0.25)',
+            'pink-glow': '0 18px 44px -10px rgba(236, 72, 153, 0.30), 0 6px 18px -4px rgba(251, 207, 232, 0.65)',
+            'soft-btn': '0 10px 25px -5px rgba(236, 72, 153, 0.45)',
           }
         }
       }
-    }
+    };
   </script>
 
   <style>
@@ -49,97 +48,158 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      min-height: 100%;
+      min-height: 100dvh;
       overflow-x: hidden;
-      background: radial-gradient(circle at 50% 10%, #FFFFFF 0%, #FFF0F6 45%, #FCE7F3 85%, #FBCFE8 100%);
+      background:
+        radial-gradient(circle at 18% 12%, #FFFFFF 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, #FFE4F2 0%, transparent 50%),
+        radial-gradient(circle at 50% 85%, #FBCFE8 0%, transparent 60%),
+        linear-gradient(165deg, #FFF5F9 0%, #FCE7F3 52%, #FBD5EA 100%);
       font-family: 'Quicksand', sans-serif;
-      color: #4A1D34;
+      color: #4A1530;
     }
 
-    /* Angelic Glass Cards */
-    .angel-glass {
-      background: rgba(255, 255, 255, 0.88);
+    /* Ambient Glowing Aurora Orbs */
+    .aurora-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(55px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+      animation: auroraFloat 14s ease-in-out infinite alternate;
+    }
+    @keyframes auroraFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -28px) scale(1.15); }
+    }
+
+    /* Frosted Pink Glass */
+    .pink-glass {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+    }
+
+    .pink-soft-arena {
+      background: linear-gradient(155deg, rgba(255, 245, 250, 0.92), rgba(252, 231, 243, 0.78));
+      border: 1.5px solid rgba(244, 114, 182, 0.35);
+    }
+
+    /* Intro Veil */
+    #intro-veil {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.92), rgba(253, 230, 242, 0.84) 55%, rgba(251, 207, 232, 0.82) 100%);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 2px solid rgba(255, 255, 255, 0.98);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #intro-veil.veil-closing {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
     }
 
-    .angel-soft-box {
-      background: linear-gradient(145deg, rgba(255, 247, 250, 0.95), rgba(252, 231, 243, 0.75));
-      border: 1.5px solid rgba(249, 168, 212, 0.6);
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1) rotate(-2deg); box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.45); }
+      50% { transform: scale(1.07) rotate(2deg); box-shadow: 0 0 0 18px rgba(236, 72, 153, 0); }
+    }
+    .seal-breathe {
+      animation: sealPulse 2.3s ease-in-out infinite;
     }
 
-    /* Ringing Phone Shake & Ripple Animation */
-    @keyframes phoneRing {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      10%, 30%, 50%, 70%, 90% { transform: rotate(-8deg) scale(1.06); }
-      20%, 40%, 60%, 80% { transform: rotate(8deg) scale(1.06); }
+    @keyframes forgiveGlow {
+      0%, 100% { box-shadow: 0 10px 25px -5px rgba(236, 72, 153, 0.45), 0 0 0 0 rgba(244, 114, 182, 0.55); }
+      50% { box-shadow: 0 14px 32px -4px rgba(236, 72, 153, 0.55), 0 0 0 10px rgba(244, 114, 182, 0); }
     }
-    .ringing-icon {
-      animation: phoneRing 1.5s infinite ease-in-out;
+    .forgive-pulse {
+      animation: forgiveGlow 2.2s infinite ease-in-out;
     }
 
-    @keyframes pulseRingGreen {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); transform: scale(1); }
-      70% { box-shadow: 0 0 0 16px rgba(16, 185, 129, 0); transform: scale(1.05); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); transform: scale(1); }
-    }
-    .call-accept-pulse {
-      animation: pulseRingGreen 1.6s infinite;
-    }
-
-    /* Audio Waveform Bars for Active Call */
-    .wave-bar {
-      width: 5px;
+    /* Music Equalizer Bars */
+    .eq-bar {
+      width: 3.5px;
+      height: 14px;
       border-radius: 999px;
-      background: linear-gradient(to top, #EC4899, #F472B6);
-      animation: waveBounce 0.9s infinite ease-in-out alternate;
+      background: linear-gradient(to top, #DB2777, #F472B6);
+      transform-origin: bottom;
+      animation: eqDance 0.85s infinite ease-in-out alternate;
     }
-    @keyframes waveBounce {
-      0% { height: 8px; opacity: 0.5; }
-      100% { height: 34px; opacity: 1; }
+    .eq-paused .eq-bar {
+      animation-play-state: paused;
+      transform: scaleY(0.35);
+      opacity: 0.45;
+    }
+    @keyframes eqDance {
+      0% { transform: scaleY(0.28); opacity: 0.6; }
+      100% { transform: scaleY(1.1); opacity: 1; }
     }
 
-    /* Ambient Floating Feathers & Hearts */
-    .angel-feather {
+    /* Ambient Falling Petals */
+    .ambient-petal {
       position: fixed;
       pointer-events: none;
-      z-index: 1;
-      animation: featherFloat linear infinite;
+      z-index: 2;
+      animation: petalFall linear infinite;
     }
-    @keyframes featherFloat {
-      0% {
-        transform: translateY(-10vh) translateX(0) rotate(0deg) scale(0.85);
-        opacity: 0;
-      }
+    @keyframes petalFall {
+      0% { transform: translateY(-8vh) translateX(0) rotate(0deg) scale(0.85); opacity: 0; }
       15% { opacity: 0.85; }
       85% { opacity: 0.85; }
-      100% {
-        transform: translateY(108vh) translateX(35px) rotate(320deg) scale(1.05);
-        opacity: 0;
-      }
+      100% { transform: translateY(108vh) translateX(42px) rotate(320deg) scale(1.05); opacity: 0; }
     }
 
-    /* Floating tap feedback */
-    .tap-float {
+    /* Burst Flowers (Opening, Tap, Dodge Smoke) */
+    .flower-burst {
       position: fixed;
       pointer-events: none;
       z-index: 9999;
-      animation: floatUpFade 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      left: 0;
+      top: 0;
+      animation: burstFly var(--dur, 1.15s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    @keyframes floatUpFade {
-      0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
-      20% { opacity: 1; transform: translate(-50%, -14px) scale(1.05); }
-      80% { opacity: 1; transform: translate(-50%, -42px) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -65px) scale(0.9); }
+    @keyframes burstFly {
+      0% {
+        opacity: 0;
+        transform: translate(calc(var(--sx) - 50%), calc(var(--sy) - 50%)) scale(0.25) rotate(0deg);
+      }
+      18% {
+        opacity: 1;
+        transform: translate(calc(var(--sx) + var(--dx) * 0.35 - 50%), calc(var(--sy) + var(--dy) * 0.35 - 50%)) scale(1.2) rotate(var(--rot));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(var(--sx) + var(--dx) - 50%), calc(var(--sy) + var(--dy) - 50%)) scale(0.75) rotate(calc(var(--rot) * 2));
+      }
     }
 
-    /* 3D Viewer Wrapper */
+    /* Tap Float Bubble */
+    .tap-flower {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      animation: tapBloom 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes tapBloom {
+      0% { opacity: 0; transform: translate(-50%, -20%) scale(0.3) rotate(-15deg); }
+      28% { opacity: 1; transform: translate(-50%, -65%) scale(1.22) rotate(8deg); }
+      100% { opacity: 0; transform: translate(-50%, -140%) scale(0.85) rotate(22deg); }
+    }
+
+    /* Three.js Stage */
     #three-stage-wrapper {
       position: relative;
       width: 100%;
-      height: 310px;
+      height: 365px;
       touch-action: pan-y;
+      background: radial-gradient(circle at 50% 52%, rgba(244, 114, 182, 0.16) 0%, rgba(251, 207, 232, 0.08) 52%, transparent 74%);
+      border-radius: 24px;
+    }
+    @media (min-width: 640px) {
+      #three-stage-wrapper {
+        height: 395px;
+      }
     }
     #three-container {
       width: 100%;
@@ -150,532 +210,459 @@
       cursor: grabbing;
     }
 
-    /* 3D Flip Card for Angel Reasons */
-    .wing-card {
-      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* VIP Cinema Ticket Perforations */
+    .ticket-card {
+      position: relative;
+      background: linear-gradient(135deg, #FFF8FB 0%, #FCE7F3 55%, #FDF2F8 100%);
+      border: 2px dashed rgba(236, 72, 153, 0.48);
     }
-    .wing-card:active {
-      transform: scale(0.96);
+    .ticket-notch-left, .ticket-notch-right {
+      position: absolute;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #FDF2F8;
+      border: 1.5px solid rgba(236, 72, 153, 0.35);
+      transform: translateY(-50%);
+    }
+    .ticket-notch-left { left: -12px; }
+    .ticket-notch-right { right: -12px; }
+
+    /* Ticket Confirmed Stamp */
+    @keyframes stampDrop {
+      0% { opacity: 0; transform: scale(2.1) rotate(-14deg); }
+      70% { opacity: 1; transform: scale(0.92) rotate(-5deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-6deg); }
+    }
+    .stamp-active {
+      animation: stampDrop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .pt-safe { padding-top: max(12px, env(safe-area-inset-top)); }
+    .pt-safe { padding-top: max(10px, env(safe-area-inset-top)); }
     .pb-safe { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
   </style>
 </head>
 <body class="relative">
 
-  <!-- Ambient Floating Feathers, Halos & Pink Hearts -->
-  <div id="feathers-bg" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+  <!-- Background Soft Aurora Blobs & Ambient Petals -->
+  <div class="aurora-orb w-64 h-64 bg-pink-300/60 -top-16 -left-16"></div>
+  <div class="aurora-orb w-72 h-72 bg-rose-300/50 top-1/3 -right-20" style="animation-delay: -5s;"></div>
+  <div class="aurora-orb w-64 h-64 bg-fuchsia-200/60 bottom-0 left-1/4" style="animation-delay: -9s;"></div>
+  <div id="ambient-petals" class="fixed inset-0 pointer-events-none overflow-hidden z-[1]"></div>
 
-  <!-- Top Sticky Header -->
-  <header class="sticky top-0 z-40 pt-safe px-4 pb-2">
-    <div class="max-w-md mx-auto flex items-center justify-between">
-      <div id="top-badge" class="flex items-center gap-1.5 angel-glass px-3.5 py-1.5 rounded-full shadow-sm border border-pink-200 cursor-pointer active:scale-95 transition-transform">
-        <span class="text-sm">🪽</span>
-        <span class="text-xs font-fredoka font-semibold text-pink-700 tracking-wide">Ağrı'daki Melek: Helin</span>
-        <span class="text-xs">😇</span>
+  <!-- Local Chorus Audio ("Nikah masasına oturdun işte...") -->
+  <audio id="nikah-audio" src="nikah-masasi.mp3" preload="auto" loop playsinline></audio>
+
+  <!-- INTRO VEIL (Unlocks mobile autoplay cleanly on tap & blossoms immediately) -->
+  <div id="intro-veil" role="button" tabindex="0" aria-label="Sürprizi Aç" class="fixed inset-0 z-50 flex items-center justify-center p-5 cursor-pointer">
+    <div class="pink-glass rounded-[34px] max-w-sm w-full p-6 sm:p-7 text-center shadow-pink-glow border-2 border-pink-200 space-y-5 relative overflow-hidden">
+      <div class="absolute -top-6 -right-6 text-5xl opacity-25 rotate-12 pointer-events-none">🌸</div>
+      <div class="absolute -bottom-5 -left-5 text-5xl opacity-25 -rotate-12 pointer-events-none">🌷</div>
+
+      <div class="flex justify-center">
+        <div class="seal-breathe w-24 h-24 rounded-full bg-gradient-to-tr from-pink-500 via-rose-400 to-pink-300 flex items-center justify-center text-5xl shadow-lg border-4 border-white">
+          💐
+        </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button id="music-btn" class="flex items-center gap-1.5 angel-glass px-3 py-1.5 rounded-full border border-pink-200 shadow-sm active:scale-95 transition-all text-xs font-fredoka font-semibold text-pink-600">
-          <span id="music-icon">🎵</span>
-          <span id="music-label">Melodi</span>
+      <div class="space-y-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100 text-pink-700 font-fredoka text-[11px] font-bold tracking-wide">
+          <span>💌</span>
+          <span>Sana Özel Minik Bir Özür Paketi</span>
+          <span>🌸</span>
+        </span>
+        <h1 class="font-script text-4xl font-bold text-pink-700 leading-tight">
+          Kapıda Çiçeklerin Var...
+        </h1>
+        <p class="text-xs sm:text-sm text-pink-900/80 font-semibold leading-relaxed">
+          İşim olduğu için seni ihmal ettiğimde içim hiç rahat etmedi. Küçük bir sürpriz hazırladım; <b>sesini açmayı unutma</b>, dokunduğun an başlıyor! 🔊✨
+        </p>
+      </div>
+
+      <button id="open-surprise-btn" type="button" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-500 text-white font-fredoka font-bold text-base shadow-soft-btn active:scale-95 transition-transform flex items-center justify-center gap-2">
+        <span>🌸</span>
+        <span>Dokun ve Sürprizi Aç</span>
+        <span>💐</span>
+      </button>
+
+      <p class="text-[11px] text-pink-500 font-fredoka font-medium">
+        👆 Ekrana dokununca müzik ve çiçekler açılacak
+      </p>
+    </div>
+  </div>
+
+  <!-- STICKY MUSIC & LIVE LYRICS HEADER -->
+  <header class="sticky top-0 z-40 pt-safe px-3 sm:px-4 pb-2">
+    <div class="max-w-md mx-auto pink-glass rounded-2xl px-3 py-2 shadow-sm border border-pink-200/90 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div id="eq-wrap" class="eq-paused flex items-end gap-[3px] h-4 shrink-0 px-1">
+          <span class="eq-bar" style="animation-delay: 0s;"></span>
+          <span class="eq-bar" style="animation-delay: 0.2s;"></span>
+          <span class="eq-bar" style="animation-delay: 0.4s;"></span>
+          <span class="eq-bar" style="animation-delay: 0.15s;"></span>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1 text-[10px] font-fredoka font-bold text-pink-500 uppercase tracking-wider truncate">
+            <span>🎹</span>
+            <span class="truncate">Ümit Besen – Nikah Masası</span>
+          </div>
+          <p id="live-lyric" class="text-xs font-fredoka font-semibold text-pink-800 truncate">
+            🎵 "Nikah masasına oturdun işteee..." 💐
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="replay-chorus-btn" type="button" title="Nakaratı Baştan Çal" class="px-2.5 py-1.5 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-700 font-fredoka font-semibold text-[11px] active:scale-95 transition-all flex items-center gap-1">
+          <span>🔁</span>
+          <span class="hidden sm:inline">Nakarat</span>
         </button>
-        <button id="ring-sfx-btn" title="Telefon Çaldır" class="w-8 h-8 rounded-full angel-glass border border-pink-200 flex items-center justify-center text-sm shadow-sm active:scale-90 transition-transform">
-          📞
+        <button id="mute-btn" type="button" title="Sesi Aç / Kapat" class="w-8 h-8 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 flex items-center justify-center text-sm active:scale-90 transition-all">
+          🔊
         </button>
       </div>
     </div>
   </header>
 
-  <!-- MAIN CONTAINER -->
-  <main class="relative z-10 w-full max-w-md mx-auto px-4 pb-safe space-y-5">
+  <!-- MAIN CONTENT -->
+  <main id="main-content" class="relative z-10 w-full max-w-md mx-auto px-3.5 sm:px-4 pb-safe space-y-4 transition-all duration-700 opacity-0 translate-y-4">
 
-    <!-- SECTION 1: 3D WINGED ANGEL HEART & HALO SCENE -->
-    <section class="angel-glass rounded-[32px] p-4 shadow-angel-glow relative overflow-hidden">
-      <!-- Top Alert Pill: Only 1 Call Today! -->
-      <div class="flex flex-col items-center text-center">
-        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-100 border border-rose-300 text-[11px] font-fredoka font-bold text-rose-600 mb-1 animate-pulse">
-          <span>🚨</span>
-          <span>Bugünkü Konuşma Sayımız: Sadece 1 Defa!</span>
-          <span>📞</span>
-        </div>
-        <h1 class="font-script text-3xl sm:text-4xl font-bold text-pink-700 leading-tight mt-0.5">
-          Sesini Çok Özledim Helin...
-        </h1>
-        <p class="text-xs text-pink-800/80 font-semibold mt-0.5">
-          Ağrı'nın en tatlı meleği; o huzur veren sesin olmadan gün eksik kalıyor 🪽💗
-        </p>
+    <!-- SECTION 1: THREE.JS 3D BLOOMING PINK BOUQUET -->
+    <section class="pink-glass rounded-[32px] p-4 shadow-pink-glow relative overflow-hidden">
+      <div class="text-center space-y-1">
+        <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-pink-100 border border-pink-200 text-[11px] font-fredoka font-bold text-pink-700">
+          <span>🌹</span>
+          <span>Sana Özel Kırmızı &amp; Pembe Gül Buketi</span>
+          <span>✨</span>
+        </span>
+        <h2 class="font-script text-3xl sm:text-4xl font-bold text-pink-700 leading-tight">
+          Çiçeğim, Kusura Bakma...
+        </h2>
       </div>
 
-      <!-- Speech Bubble Above 3D Angel Heart -->
-      <div class="relative z-20 mx-auto max-w-[94%] mt-2">
-        <div id="angel-speech-bubble" class="bg-white/95 border-2 border-pink-200 rounded-2xl px-3.5 py-2 text-center shadow-sm transition-all duration-300">
-          <p id="angel-speech-text" class="text-xs font-fredoka font-semibold text-pink-700 leading-snug">
-            "Helin, bugün sadece 1 kere konuştuk, o da hiç yetmedi... Kanatlı kalbe dokun bakalım sana ne fısıldıyor! 🪽✨"
+      <!-- Flower Speech Bubble -->
+      <div class="relative z-20 mx-auto max-w-[95%] mt-2">
+        <div id="flower-speech-box" class="bg-white/95 border-2 border-pink-200 rounded-2xl px-3.5 py-2 text-center shadow-sm transition-transform duration-200">
+          <p id="flower-speech" class="text-xs font-fredoka font-semibold text-pink-700 leading-snug">
+            "Bu kırmızı ve pembe güller senin gülüşün gibi açsın diye... Kederimden arkada Nikah Masası bile açtım bak! 🌹🌸🎹"
           </p>
         </div>
         <div class="w-3 h-3 bg-white border-r-2 border-b-2 border-pink-200 rotate-45 mx-auto -mt-1.5"></div>
       </div>
 
-      <!-- Three.js 3D Winged Angel Heart + Golden Halo -->
-      <div id="three-stage-wrapper" class="-my-2">
+      <!-- 3D Canvas Stage -->
+      <div id="three-stage-wrapper" class="-my-1">
         <div id="three-container"></div>
       </div>
 
-      <!-- 3D Controls -->
+      <!-- 3D Action Controls -->
       <div class="flex items-center justify-center gap-2 pt-1">
-        <button id="flap-wings-btn" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-pink-400 via-rose-400 to-pink-500 text-white font-fredoka font-semibold text-xs shadow-sm active:scale-95 transition-all flex items-center gap-1.5">
-          <span>🪽</span>
-          <span>Kanat Çırp & Özlem Yolla</span>
-        </button>
-        <button id="halo-shine-btn" class="px-3.5 py-2 rounded-2xl bg-amber-50 text-amber-700 border border-amber-300 font-fredoka font-semibold text-xs active:scale-95 transition-all flex items-center gap-1.5">
-          <span>😇</span>
-          <span>Melek Halesini Parlat</span>
+        <button id="shower-flowers-btn" type="button" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-400 to-fuchsia-500 text-white font-fredoka font-semibold text-xs shadow-sm active:scale-95 transition-transform flex items-center gap-1.5">
+          <span>🌸</span>
+          <span>Çiçek Yağdır &amp; Yeniden Açtır</span>
         </button>
       </div>
-      <p class="text-[10px] text-center text-pink-400 font-semibold mt-1.5">
-        👆 3D Melek Kanatlı Kalbi parmağınla çevirebilir veya üstüne dokunabilirsin
+      <p class="text-[10px] text-center text-pink-500/80 font-semibold mt-1.5">
+        👆 3D buketi parmağınla çevirebilir, üstüne dokunup yaprak uçurabilirsin
       </p>
     </section>
 
-    <!-- SECTION 2: LIVE INCOMING CALL SIMULATION ("ÖZLEDİM, ARAYAYIM MI?") -->
-    <section id="call-screen-card" class="angel-glass rounded-[32px] p-5 shadow-angel-glow border-2 border-pink-300 relative overflow-hidden">
-      
-      <!-- STATE A: INCOMING CALL / QUESTION -->
-      <div id="incoming-call-view" class="space-y-4 text-center">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100 text-pink-700 font-fredoka text-xs font-bold">
-          <span class="ringing-icon inline-block">📲</span>
-          <span>GELEN ÖZLEM ÇAĞRISI...</span>
+    <!-- SECTION 2: SINCERE APOLOGY & RUNAWAY TRIP BUTTON / RECONCILIATION CELEBRATION -->
+    <section id="apology-card" class="pink-glass rounded-[32px] p-5 shadow-pink-glow border-2 border-pink-200/95 relative overflow-hidden">
+
+      <!-- STATE A: QUESTION & RUNAWAY BUTTON -->
+      <div id="question-view" class="space-y-4 text-center">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 text-rose-700 font-fredoka text-[11px] font-bold">
+          <span>🥺</span>
+          <span>Özür Buketi &amp; Barışma Teklifi</span>
+          <span>🌸</span>
         </div>
 
-        <!-- Caller Avatar & Info -->
-        <div class="flex flex-col items-center gap-2">
-          <div class="relative">
-            <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-pink-400 via-rose-300 to-amber-200 p-1 shadow-md">
-              <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-4xl">
-                🪽
-              </div>
-            </div>
-            <span class="absolute -bottom-1 -right-1 bg-rose-500 text-white text-[10px] font-fredoka font-bold px-2 py-0.5 rounded-full shadow">
-              Özledi!
-            </span>
-          </div>
-
-          <h2 class="font-fredoka text-xl sm:text-2xl font-bold text-pink-800 leading-tight mt-1">
-            Sesini Çok Özledim Helin... <br/>
-            <span class="text-pink-600 underline decoration-wavy decoration-pink-300">Seni Arayayım mı?</span> 📞🥺
-          </h2>
-          <p class="text-xs text-pink-700/80 font-semibold max-w-xs mx-auto">
-            Melek gibi olduğun için bugün sadece <b>1 defa</b> konuşmak hiç yetmedi, sesini duymadan gün bitmez ki...
-          </p>
-        </div>
-
-        <!-- Dodge Counter Badge -->
-        <div id="decline-counter-wrap" class="hidden items-center justify-center">
-          <span class="px-3 py-0.5 rounded-full bg-rose-100 border border-rose-300 text-[11px] font-fredoka font-bold text-rose-700">
-            🙈 Kaçan "Meşgulüm" Denemesi: <span id="decline-count">0</span>
-          </span>
-        </div>
-
-        <!-- Call Action Arena (Green Accept vs Unclickable Red Decline) -->
-        <div id="call-buttons-arena" class="relative w-full min-h-[155px] rounded-3xl angel-soft-box p-4 flex flex-col items-center justify-center gap-3.5 overflow-hidden">
-          
-          <!-- ACCEPT / CALL ME BUTTON (Grows bigger!) -->
-          <button id="accept-call-btn" class="call-accept-pulse z-20 py-3.5 px-7 rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-500 to-emerald-500 text-white font-fredoka font-bold text-sm sm:text-base shadow-lg active:translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2">
-            <span class="text-lg">📞</span>
-            <span id="accept-call-text">Evet Ara, Ben de Özledim! 💖</span>
-          </button>
-
-          <!-- RUNAWAY DECLINE BUTTON (Impossible to click!) -->
-          <button id="decline-call-btn" class="z-30 py-2.5 px-5 rounded-xl bg-white text-rose-600 border-2 border-rose-200 font-fredoka font-semibold text-xs shadow-sm transition-all duration-200 flex items-center gap-1.5">
-            <span>📵</span>
-            <span id="decline-call-text">Hayır,1 Kere Yeter! 😤</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- STATE B: CALL CONNECTED / CELEBRATION VIEW -->
-      <div id="connected-call-view" class="hidden space-y-4 text-center py-2">
-        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-fredoka text-xs font-bold">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-          <span>ÇAĞRI BAĞLANDI • <span id="call-timer">00:01</span></span>
-        </div>
-
-        <div class="text-3xl">🪽📞💞✨</div>
-
-        <h3 class="font-fredoka text-xl font-bold text-pink-800">
-          Yaşasın! Helin'den Arama İzni Çıktı! 😍
+        <h3 class="font-fredoka text-xl sm:text-2xl font-bold text-pink-900 leading-snug">
+          İşim Olduğu İçin Kusura Bakma... <br />
+          <span class="text-pink-600">Seni Üzmek Hiç İstemedim 🥺💗</span>
         </h3>
 
-        <!-- Animated Voice Waveform -->
-        <div class="angel-soft-box rounded-2xl p-4 flex flex-col items-center gap-2.5">
-          <div class="flex items-end justify-center gap-1.5 h-9">
-            <div class="wave-bar" style="animation-delay: 0.0s"></div>
-            <div class="wave-bar" style="animation-delay: 0.15s"></div>
-            <div class="wave-bar" style="animation-delay: 0.3s"></div>
-            <div class="wave-bar" style="animation-delay: 0.1s"></div>
-            <div class="wave-bar" style="animation-delay: 0.4s"></div>
-            <div class="wave-bar" style="animation-delay: 0.2s"></div>
-            <div class="wave-bar" style="animation-delay: 0.35s"></div>
-            <div class="wave-bar" style="animation-delay: 0.05s"></div>
-            <div class="wave-bar" style="animation-delay: 0.25s"></div>
-            <div class="wave-bar" style="animation-delay: 0.15s"></div>
-          </div>
-          <p class="text-xs font-fredoka font-semibold text-pink-700">
-            "Alooo? Ağrı'nın en tatlı meleği Helin hattaymış! 🪽"
-          </p>
-        </div>
-
-        <p class="text-xs text-gray-700 font-semibold leading-relaxed px-2">
-          Kendi ellerinle <b>"Evet Ara, Ben de Özledim!"</b> butonuna bastın Helin! 😌💗 Bugünkü 1 aramalık rekorumuzu hemen 2'ye çıkarıyoruz, telefonunu yanında tut arıyorum! 📞✨
+        <p class="text-xs sm:text-[13px] text-pink-900/80 font-semibold leading-relaxed max-w-sm mx-auto">
+          Gerçekten işim olduğu ve koşturmacaya daldığım için öyle oldu; yoksa seni üzmek ya da kırmak isteyeceğim en son şey bile değil... Sensiz kalınca efkârdan arkada Ümit Besen açtım bak! 🎹🌸 Bu çiçeklerin hatrına küslüğü bitirip barışalım mı?
         </p>
 
-        <!-- When should I call selector -->
-        <div class="space-y-2 pt-1">
-          <p class="text-[11px] font-fredoka font-bold text-pink-600 uppercase">
-            ⏰ Tam Olarak Ne Zaman Çaldırayım?
-          </p>
-          <div class="grid grid-cols-3 gap-2">
-            <button data-time="Şimdi Hemen! 🚀" class="time-pick-btn py-2 px-2 rounded-xl bg-pink-500 text-white font-fredoka font-semibold text-[11px] shadow-sm active:scale-95 transition-all">
-              Şimdi Hemen! 🚀
-            </button>
-            <button data-time="5 Dakikaya ⏳" class="time-pick-btn py-2 px-2 rounded-xl bg-pink-100 text-pink-700 border border-pink-300 font-fredoka font-semibold text-[11px] active:scale-95 transition-all">
-              5 Dakikaya ⏳
-            </button>
-            <button data-time="Müsaitim Ara 🪽" class="time-pick-btn py-2 px-2 rounded-xl bg-pink-100 text-pink-700 border border-pink-300 font-fredoka font-semibold text-[11px] active:scale-95 transition-all">
-              Müsaitim Ara 🪽
-            </button>
-          </div>
-          <p id="selected-time-msg" class="text-xs font-fredoka font-bold text-emerald-600 pt-1">
-            ✅ Seçilen Zaman: Şimdi Hemen! Hazır ol telefonun çalacak 📞💖
-          </p>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- SECTION 3: TODAY'S CALL & MISSING YOU METER ("BUGÜNKÜ ÖZLEM RAPORU") -->
-    <section class="angel-glass rounded-[32px] p-5 shadow-angel-glow space-y-4">
-      <div class="text-center space-y-1">
-        <span class="inline-block px-3 py-0.5 rounded-full bg-pink-100 text-pink-600 font-fredoka text-[11px] font-semibold">
-          📊 GÜNLÜK ÖZLEM & SES ANALİZİ
-        </span>
-        <h2 class="font-fredoka text-lg font-bold text-pink-800">
-          Neden 1 Kere Konuşmak Yetmiyor? 🥺
-        </h2>
-      </div>
-
-      <!-- Stats Grid -->
-      <div class="grid grid-cols-2 gap-2.5">
-        <div class="angel-soft-box rounded-2xl p-3 text-center">
-          <div class="text-xl mb-0.5">📞</div>
-          <div class="text-[10px] font-bold text-pink-500 uppercase">Bugünkü Arama</div>
-          <div id="call-count-stat" class="font-fredoka text-sm font-bold text-rose-600">Sadece 1 Defa 🚨</div>
-        </div>
-        <div class="angel-soft-box rounded-2xl p-3 text-center">
-          <div class="text-xl mb-0.5">🪽</div>
-          <div class="text-[10px] font-bold text-pink-500 uppercase">Melek Ses Dozu</div>
-          <div id="dose-stat" class="font-fredoka text-sm font-bold text-pink-700">%12 (Çok Düşük!)</div>
-        </div>
-      </div>
-
-      <!-- Interactive Slider: "Sesini Ne Kadar Özledim?" -->
-      <div class="angel-soft-box rounded-2xl p-4 space-y-2.5">
-        <div class="flex justify-between items-center">
-          <span class="text-xs font-fredoka font-bold text-pink-800">💗 Özlem Seviyesi Ölçer:</span>
-          <span id="miss-level-badge" class="px-2.5 py-0.5 rounded-full bg-pink-500 text-white font-fredoka text-xs font-bold">
-            %1000 Maksimum!
+        <!-- Dodge Counter Badge -->
+        <div id="dodge-badge" class="hidden items-center justify-center">
+          <span class="px-3.5 py-1 rounded-full bg-rose-100 border border-rose-300 text-[11px] font-fredoka font-bold text-rose-700">
+            🙈 Kaçan Trip Denemesi: <span id="dodge-count">0</span>
           </span>
         </div>
 
-        <input
-          id="miss-slider"
-          type="range"
-          min="1"
-          max="100"
-          value="98"
-          class="w-full accent-pink-500 cursor-pointer h-2 bg-pink-200 rounded-lg"
-        />
+        <!-- Choice Arena -->
+        <div id="choice-arena" class="relative w-full min-h-[225px] rounded-3xl pink-soft-arena p-4 flex flex-col items-center justify-start gap-4 overflow-hidden">
+          <!-- POSITIVE BUTTON -->
+          <button id="forgive-btn" type="button" class="forgive-pulse relative z-20 w-full max-w-[310px] py-3.5 px-4 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-500 text-white font-fredoka font-bold text-xs sm:text-sm transition-transform duration-300 active:scale-95 flex items-center justify-center gap-2 leading-snug">
+            <span class="text-base shrink-0">🎬</span>
+            <span id="forgive-btn-text">Tamam Barıştık, Yarın Görüntülü Film İzleriz! 🍿💖</span>
+          </button>
 
-        <p id="slider-feedback" class="text-[11.5px] font-semibold text-pink-700 text-center">
-          👆 Çubuğu düşürmeye çalışsan bile kalbim otomatik olarak %1000 özleme geri çekiyor! 😌💗
-        </p>
-      </div>
-    </section>
-
-    <!-- SECTION 4: 4 ANGEL WING CARDS ("NEDEN SANA MELEK DİYORUM?") -->
-    <section class="angel-glass rounded-[32px] p-5 shadow-angel-glow space-y-3.5">
-      <div class="text-center space-y-1">
-        <span class="inline-block px-3 py-0.5 rounded-full bg-amber-100 text-amber-700 font-fredoka text-[11px] font-semibold">
-          😇 MELEK DETAYLARI
-        </span>
-        <h2 class="font-script text-3xl font-bold text-pink-700">
-          Neden Sana "Melek" Diyorum Helin?
-        </h2>
-        <p class="text-[11px] text-pink-600 font-semibold">
-          (Kartlara dokun, içimden geçenleri oku 🪽✨)
-        </p>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2.5">
-        <button data-wing="1" class="wing-card active-wing p-3 rounded-2xl bg-pink-100 border-2 border-pink-400 text-left flex flex-col gap-1">
-          <div class="flex items-center justify-between">
-            <span class="text-xl">🪽</span>
-            <span class="text-[10px] font-fredoka font-bold text-pink-500">01</span>
-          </div>
-          <div class="font-fredoka text-xs font-bold text-pink-800">Huzur Veren Sesin</div>
-          <div class="text-[10px] text-pink-600 font-semibold">1 kere duymak yetmez</div>
-        </button>
-
-        <button data-wing="2" class="wing-card p-3 rounded-2xl bg-white/85 border-2 border-pink-100 text-left flex flex-col gap-1">
-          <div class="flex items-center justify-between">
-            <span class="text-xl">😇</span>
-            <span class="text-[10px] font-fredoka font-bold text-pink-400">02</span>
-          </div>
-          <div class="font-fredoka text-xs font-bold text-pink-800">Melek Gibi Kalbin</div>
-          <div class="text-[10px] text-pink-500 font-semibold">Tertemiz enerjin</div>
-        </button>
-
-        <button data-wing="3" class="wing-card p-3 rounded-2xl bg-white/85 border-2 border-pink-100 text-left flex flex-col gap-1">
-          <div class="flex items-center justify-between">
-            <span class="text-xl">⏳</span>
-            <span class="text-[10px] font-fredoka font-bold text-pink-400">03</span>
-          </div>
-          <div class="font-fredoka text-xs font-bold text-pink-800">Geçmeyen Saatler</div>
-          <div class="text-[10px] text-pink-500 font-semibold">Sensiz gün çok yavaş</div>
-        </button>
-
-        <button data-wing="4" class="wing-card p-3 rounded-2xl bg-white/85 border-2 border-pink-100 text-left flex flex-col gap-1">
-          <div class="flex items-center justify-between">
-            <span class="text-xl">📞</span>
-            <span class="text-[10px] font-fredoka font-bold text-pink-400">04</span>
-          </div>
-          <div class="font-fredoka text-xs font-bold text-pink-800">O Tatlı "Alo" Deyişin</div>
-          <div class="text-[10px] text-pink-500 font-semibold">En sevdiğim melodi</div>
-        </button>
-      </div>
-
-      <!-- Dynamic Wing Message Box -->
-      <div id="wing-message-box" class="angel-soft-box rounded-2xl p-4 text-center transition-all duration-300">
-        <p id="wing-message-text" class="text-xs sm:text-[13px] font-semibold text-pink-900 leading-relaxed">
-          "Senin sesinde insanın bütün yorgunluğunu ve stresini bir anda alıp götüren melek gibi bir huzur var. Bugün sadece 1 kere konuştuk ya, sanki günün geri kalanı sessiz film gibi geçti... O yüzden sesini tekrar duymak istedim. 🪽💗"
-        </p>
-      </div>
-    </section>
-
-    <!-- SECTION 5: SHORT SWEET NOTE -->
-    <section class="angel-glass rounded-[32px] p-5 shadow-angel-glow space-y-3">
-      <div class="flex items-center justify-between border-b border-pink-100 pb-2">
-        <div class="flex items-center gap-2">
-          <span class="text-lg">💌</span>
-          <span class="font-fredoka text-sm font-bold text-pink-700">Helin'e Küçük Bir Özlem Notu</span>
+          <!-- UNCLICKABLE RUNAWAY TRIP BUTTON -->
+          <button id="trip-btn" type="button" tabindex="-1" aria-disabled="true" class="z-30 py-2.5 px-5 rounded-2xl bg-white text-rose-600 border-2 border-rose-200 font-fredoka font-semibold text-xs sm:text-[13px] shadow-sm transition-all duration-150 flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <span>😤</span>
+            <span id="trip-btn-text">Hayır, Trip Atacağım!</span>
+          </button>
         </div>
-        <span class="text-[10px] font-semibold text-pink-500 bg-pink-50 px-2.5 py-0.5 rounded-full border border-pink-200">
-          Ağrı'daki Meleğe 🪽
-        </span>
       </div>
 
-      <p class="text-xs sm:text-[13px] text-gray-700 leading-relaxed font-medium">
-        Selam <b class="text-pink-600">Helin</b>, biliyorum bugün bir kere konuştuk ama ne yapayım; insan karşısındaki kız <b class="text-pink-600">gerçek bir melek</b> gibi tatlı ve güzel olunca bir kere sesini duymakla yetinemiyor. 🥺🌸
-      </p>
-      <p class="text-xs sm:text-[13px] text-gray-700 leading-relaxed font-medium">
-        Normalde direkt arayacaktım ama dedim ki önce yüzünde o güzel tebessümü oluşturacak pembiş bir sürprizle izin isteyeyim... <b class="text-pink-600">Sesini çok özledim Helin, arayayım mı?</b> 📞💗✨
-      </p>
+      <!-- STATE B: CELEBRATION & MOVIE NIGHT TICKET -->
+      <div id="celebration-view" class="hidden space-y-4 text-center py-1">
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-fredoka text-xs font-bold">
+          <span>🥳</span>
+          <span>BARIŞMA &amp; FİLM GECESİ ONAYLANDI!</span>
+          <span>💖</span>
+        </div>
+
+        <h3 class="font-script text-4xl font-bold text-pink-700 leading-tight">
+          Yaşasın Barıştık! <span class="font-fredoka not-italic text-2xl align-middle">🥰💐</span>
+        </h3>
+
+        <p class="text-xs sm:text-[13px] text-pink-900/85 font-semibold leading-relaxed">
+          Biliyordum o güzel kalbinin beni affedeceğini! 🌸 Seni üzdüğüm her anı telafi edeceğim. Sözümüz söz: <b>yarın mısırını, çayını hazırla; görüntülü aramada birlikte film izliyoruz!</b> 🎬🍿💗
+        </p>
+
+        <!-- VIP Cinema Ticket Card -->
+        <div id="vip-ticket" class="ticket-card rounded-3xl p-4 sm:p-5 text-center space-y-3 shadow-sm">
+          <div class="ticket-notch-left"></div>
+          <div class="ticket-notch-right"></div>
+
+          <div class="flex items-center justify-between text-[11px] font-fredoka font-bold text-pink-600 border-b border-dashed border-pink-300 pb-2">
+            <span>🎟️ VIP GÖRÜNTÜLÜ FİLM BİLETİ</span>
+            <span>2 KİŞİLİK ÖZEL ✨</span>
+          </div>
+
+          <p class="text-xs font-fredoka font-bold text-pink-800">
+            Yarın hangi tarz film izleyelim? Seç bakalım 👇
+          </p>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-genre="💕 Romantik Komedi" class="genre-btn py-2.5 px-2 rounded-xl bg-white/90 border border-pink-200 text-pink-700 font-fredoka font-semibold text-xs active:scale-95 transition-all">
+              💕 Romantik Komedi
+            </button>
+            <button type="button" data-genre="😂 Bol Kahkahalı Komedi" class="genre-btn py-2.5 px-2 rounded-xl bg-white/90 border border-pink-200 text-pink-700 font-fredoka font-semibold text-xs active:scale-95 transition-all">
+              😂 Komedi
+            </button>
+            <button type="button" data-genre="😱 Korku & Gerilim" class="genre-btn py-2.5 px-2 rounded-xl bg-white/90 border border-pink-200 text-pink-700 font-fredoka font-semibold text-xs active:scale-95 transition-all">
+              😱 Korku / Gerilim
+            </button>
+            <button type="button" data-genre="✨ Animasyon / Fantastik" class="genre-btn py-2.5 px-2 rounded-xl bg-white/90 border border-pink-200 text-pink-700 font-fredoka font-semibold text-xs active:scale-95 transition-all">
+              ✨ Animasyon
+            </button>
+          </div>
+
+          <div id="ticket-stamp" class="hidden pt-1">
+            <div class="inline-block px-4 py-1.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-700 font-fredoka font-bold text-xs tracking-wide stamp-active">
+              ✅ RANDEVU ONAYLANDI 💖
+            </div>
+            <p id="ticket-result-msg" class="text-xs font-fredoka font-semibold text-pink-700 mt-2 leading-snug"></p>
+          </div>
+        </div>
+
+        <button id="rebloom-celebration-btn" type="button" class="px-4 py-2 rounded-2xl bg-pink-100 hover:bg-pink-200 text-pink-700 font-fredoka font-semibold text-xs active:scale-95 transition-all inline-flex items-center gap-1.5">
+          <span>🌸</span>
+          <span>Kutlama Çiçeklerini Tekrar Açtır</span>
+        </button>
+      </div>
     </section>
 
+    <footer class="text-center text-[11px] font-fredoka font-semibold text-pink-600/80 pb-2">
+      💐 Biraz pembe, biraz çiçek, arkada Ümit Besen ve kocaman bir özür... 💗
+    </footer>
   </main>
 
   <script>
     /********************************************************************
-     * 1. WEB AUDIO API - ANGELIC HARP MELODY & PHONE RING CHIME
+     * 1. WEB AUDIO CUTE SFX + LOCAL "NİKAH MASASI" CHORUS SYNC
      ********************************************************************/
+    const nikahAudio = document.getElementById('nikah-audio');
+    const eqWrap = document.getElementById('eq-wrap');
+    const muteBtn = document.getElementById('mute-btn');
+    const liveLyricEl = document.getElementById('live-lyric');
+
     let audioCtx = null;
-    let musicPlaying = false;
-    let musicTimer = null;
-    let noteIdx = 0;
-
-    // Dreamy Angelic Harp / Music Box Notes
-    const angelMelody = [
-      { f: 523.25, d: 0.35 }, // C5
-      { f: 659.25, d: 0.35 }, // E5
-      { f: 783.99, d: 0.35 }, // G5
-      { f: 987.77, d: 0.55 }, // B5
-      { f: 1046.50, d: 0.55 }, // C6
-      { f: 987.77, d: 0.35 }, // B5
-      { f: 783.99, d: 0.35 }, // G5
-      { f: 659.25, d: 0.55 }, // E5
-      { f: 587.33, d: 0.35 }, // D5
-      { f: 698.46, d: 0.35 }, // F5
-      { f: 880.00, d: 0.45 }, // A5
-      { f: 783.99, d: 0.65 }, // G5
-    ];
-
-    function initAudio() {
+    function getAudioCtx() {
       if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContext();
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
       }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
       }
-    }
-
-    function playTone(freq, duration = 0.4, vol = 0.055, type = 'sine') {
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, now);
-
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(vol, now + 0.025);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + duration * 1.4);
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc.start(now);
-      osc.stop(now + duration * 1.45);
-    }
-
-    function playCutePhoneRing() {
-      initAudio();
-      // Cute marimba/iPhone-like romantic ringtone chord arpeggio
-      const ringNotes = [659.25, 880, 987.77, 1318.51, 987.77, 1318.51];
-      ringNotes.forEach((f, i) => {
-        setTimeout(() => playTone(f, 0.22, 0.06, 'sine'), i * 110);
-      });
+      return audioCtx;
     }
 
     function playSparkleChime() {
-      initAudio();
-      [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => {
-        setTimeout(() => playTone(f, 0.25, 0.045, 'sine'), i * 45);
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [784, 987.77, 1174.66, 1567.98].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.045);
+        gain.gain.setValueAtTime(0.06, now + idx * 0.045);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.045 + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.045);
+        osc.stop(now + idx * 0.045 + 0.37);
       });
     }
 
-    function playDodgeSound() {
-      initAudio();
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+    function playDodgePop() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(340, now);
-      osc.frequency.exponentialRampToValueAtTime(720, now + 0.14);
-      gain.gain.setValueAtTime(0.055, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(920, now + 0.09);
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
       osc.connect(gain);
-      gain.connect(audioCtx.destination);
+      gain.connect(ctx.destination);
       osc.start(now);
-      osc.stop(now + 0.2);
+      osc.stop(now + 0.15);
     }
 
-    function toggleMusic() {
-      initAudio();
-      const label = document.getElementById('music-label');
-      const icon = document.getElementById('music-icon');
+    // Verified LRC chorus timestamps shifted relative to trim start (236.60s)
+    const chorusLyrics = [
+      { t: 0.0,  text: '🎵 "Nikah masasına oturdun işteee..." 😭💐' },
+      { t: 6.3,  text: '🎵 "Dayanmak çok zormuş böyle sevince..." 🥺💗' },
+      { t: 11.8, text: '🎵 "Sana mutluluklar, sözüm kardeşçe..." 🌸' },
+      { t: 17.4, text: '🎵 "At artık imzanı, git bir an önce..." 💔🎹' },
+      { t: 22.8, text: '🎵 "Nikah masasına oturdun işteee..." 😭💐' },
+      { t: 27.9, text: '🎵 "Dayanmak çok zormuş böyle sevince..." 🥺💗' },
+      { t: 33.2, text: '🎵 "Sana mutluluklar, sözüm kardeşçe..." 🌸' },
+      { t: 39.0, text: '🎵 "At artık imzanı, git bir an önce..." 💞' }
+    ];
 
-      if (musicPlaying) {
-        musicPlaying = false;
-        clearTimeout(musicTimer);
-        label.textContent = 'Melodi';
-        icon.textContent = '🎵';
-        return;
+    function syncAudioUI() {
+      const playing = !nikahAudio.paused && !nikahAudio.muted;
+      if (playing) {
+        eqWrap.classList.remove('eq-paused');
+      } else {
+        eqWrap.classList.add('eq-paused');
       }
-
-      musicPlaying = true;
-      label.textContent = 'Çalıyor';
-      icon.textContent = '🎶';
-      const step = () => {
-        if (!musicPlaying) return;
-        const item = angelMelody[noteIdx % angelMelody.length];
-        playTone(item.f, item.d, 0.045, 'sine');
-        noteIdx++;
-        musicTimer = setTimeout(step, item.d * 1000);
-      };
-      step();
+      muteBtn.textContent = nikahAudio.muted || nikahAudio.paused ? '🔇' : '🔊';
     }
+
+    nikahAudio.addEventListener('play', syncAudioUI);
+    nikahAudio.addEventListener('pause', syncAudioUI);
+    nikahAudio.addEventListener('volumechange', syncAudioUI);
+    nikahAudio.addEventListener('timeupdate', () => {
+      const ct = nikahAudio.currentTime || 0;
+      let current = chorusLyrics[0].text;
+      for (let i = 0; i < chorusLyrics.length; i++) {
+        if (ct >= chorusLyrics[i].t) current = chorusLyrics[i].text;
+      }
+      if (liveLyricEl.textContent !== current) {
+        liveLyricEl.textContent = current;
+      }
+    });
+
+    muteBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (nikahAudio.paused) {
+        nikahAudio.muted = false;
+        nikahAudio.play().catch(() => {});
+      } else {
+        nikahAudio.muted = !nikahAudio.muted;
+      }
+      syncAudioUI();
+    });
+
+    document.getElementById('replay-chorus-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      nikahAudio.muted = false;
+      nikahAudio.currentTime = 0;
+      nikahAudio.play().catch(() => {});
+      syncAudioUI();
+      burstFlowersAt(e.clientX || window.innerWidth / 2, e.clientY || 60, 14);
+    });
 
     /********************************************************************
-     * 2. AMBIENT FEATHERS & FLOATING MESSAGES
+     * 2. AMBIENT PETALS & FLOWER BURSTS
      ********************************************************************/
-    const feathersBg = document.getElementById('feathers-bg');
-    const featherIcons = ['🪽', '🌸', '💗', '✨', '😇', '📞'];
-    for (let i = 0; i < 16; i++) {
-      const el = document.createElement('div');
-      el.className = 'angel-feather';
-      el.textContent = featherIcons[i % featherIcons.length];
-      el.style.left = `${Math.random() * 95}vw`;
-      el.style.fontSize = `${13 + Math.random() * 10}px`;
-      el.style.animationDuration = `${8 + Math.random() * 9}s`;
-      el.style.animationDelay = `${-Math.random() * 12}s`;
-      feathersBg.appendChild(el);
+    const ambientEl = document.getElementById('ambient-petals');
+    const petalChars = ['🌸', '🌷', '💮', '🌺', '🩷', '✨'];
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'ambient-petal';
+      p.textContent = petalChars[i % petalChars.length];
+      p.style.left = `${Math.random() * 96}vw`;
+      p.style.fontSize = `${13 + Math.random() * 11}px`;
+      p.style.animationDuration = `${8 + Math.random() * 8}s`;
+      p.style.animationDelay = `${-Math.random() * 14}s`;
+      ambientEl.appendChild(p);
     }
 
-    function spawnFloatingBubble(x, y, text) {
+    function burstFlowersAt(x, y, count = 22) {
+      const icons = ['🌸', '🌷', '🌺', '💮', '🌹', '💖', '✨'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'flower-burst';
+        el.textContent = icons[i % icons.length];
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const dist = 55 + Math.random() * 140;
+        el.style.setProperty('--sx', `${x}px`);
+        el.style.setProperty('--sy', `${y}px`);
+        el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--dy', `${Math.sin(angle) * dist - 25}px`);
+        el.style.setProperty('--rot', `${(Math.random() - 0.5) * 180}deg`);
+        el.style.setProperty('--dur', `${0.85 + Math.random() * 0.6}s`);
+        el.style.fontSize = `${17 + Math.random() * 14}px`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1550);
+      }
+    }
+
+    function spawnTapFlower(x, y) {
+      const icons = ['🌸', '🌷', '💮', '🌺', '💗'];
       const el = document.createElement('div');
-      el.className = 'tap-float angel-glass px-3.5 py-1.5 rounded-full shadow-angel-glow border border-pink-300 text-xs font-fredoka font-bold text-pink-700 whitespace-nowrap flex items-center gap-1';
-      el.style.left = `${Math.min(Math.max(x, 90), window.innerWidth - 90)}px`;
-      el.style.top = `${Math.max(y - 10, 60)}px`;
-      el.textContent = text;
+      el.className = 'tap-flower';
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      el.style.fontSize = `${20 + Math.random() * 10}px`;
       document.body.appendChild(el);
-      setTimeout(() => el.remove(), 1400);
+      setTimeout(() => el.remove(), 1200);
     }
 
-    function launchAngelConfetti() {
+    function launchPinkConfetti(particleCount = 70) {
       if (typeof confetti === 'function') {
         confetti({
-          particleCount: 65,
-          spread: 80,
-          origin: { y: 0.6 },
-          colors: ['#F472B6', '#EC4899', '#FDE047', '#FBCFE8', '#FFFFFF']
+          particleCount,
+          spread: 85,
+          origin: { y: 0.58 },
+          colors: ['#EC4899', '#F472B6', '#FBCFE8', '#FB7185', '#FDE047', '#FFFFFF']
         });
       }
     }
 
     /********************************************************************
-     * 3. THREE.JS SCENE: 3D WINGED ANGEL HEART & GOLDEN HALO
+     * 3. THREE.JS 3D BLOOMING PINK BOUQUET & FLOATING SAKURA PETALS
      ********************************************************************/
     const stageEl = document.getElementById('three-container');
-    const scene = new THREE.Scene();
+    let scene, camera, renderer, bouquetGroup, heartBonusGroup;
+    const bloomingPetals = [];
+    const floating3DPetals = [];
+    const floatingHearts = [];
+    let bloomTarget = 0.08;
+    let bloomProgress = 0.08;
+    let petalStormBoost = 1;
+    let celebrateHeartActive = false;
+    let isDragging = false;
+    let prevX = 0;
+    let targetRotY = 0;
 
-    const camera = new THREE.PerspectiveCamera(
-      40,
-      stageEl.clientWidth / stageEl.clientHeight,
-      0.1,
-      100
-    );
-    camera.position.set(0, 0.2, 7.2);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(stageEl.clientWidth, stageEl.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    stageEl.appendChild(renderer.domElement);
-
-    // Heavenly Pink & Warm Gold Lighting
-    scene.add(new THREE.AmbientLight(0xFFF5F8, 0.95));
-
-    const keyLight = new THREE.DirectionalLight(0xFFFFFF, 0.95);
-    keyLight.position.set(4, 6, 6);
-    scene.add(keyLight);
-
-    const pinkGlowLight = new THREE.PointLight(0xEC4899, 0.85, 16);
-    pinkGlowLight.position.set(-4, 2, 4);
-    scene.add(pinkGlowLight);
-
-    const goldHaloLight = new THREE.PointLight(0xFDE047, 0.9, 12);
-    goldHaloLight.position.set(0, 3, 2);
-    scene.add(goldHaloLight);
-
-    // Master Angel Group
-    const angelGroup = new THREE.Group();
-    scene.add(angelGroup);
-
-    // 1. Center 3D Plush/Crystal Rose-Pink Heart
     function createHeartShape(scale = 1) {
       const s = new THREE.Shape();
       s.moveTo(0, 0.35 * scale);
@@ -686,418 +673,731 @@
       return s;
     }
 
-    const heartGeo = new THREE.ExtrudeGeometry(createHeartShape(1.05), {
-      depth: 0.32,
-      bevelEnabled: true,
-      bevelThickness: 0.18,
-      bevelSize: 0.16,
-      bevelSegments: 8
-    });
-    heartGeo.center();
+    function createRoseBloom(petalGeo, paletteHexList, scale = 1.0) {
+      const rose = new THREE.Group();
+      const petalCount = 44;
+      const goldenAngle = 137.508 * (Math.PI / 180);
 
-    const heartMat = new THREE.MeshStandardMaterial({
-      color: 0xEC4899,
-      roughness: 0.25,
-      metalness: 0.12
-    });
-    const mainHeartMesh = new THREE.Mesh(heartGeo, heartMat);
-    angelGroup.add(mainHeartMesh);
+      const materials = paletteHexList.map((hex) => new THREE.MeshStandardMaterial({
+        color: hex,
+        roughness: 0.42,
+        metalness: 0.04,
+        side: THREE.DoubleSide
+      }));
 
-    // 2. 3D Golden Angel Halo Floating Above the Heart
-    const haloGroup = new THREE.Group();
-    haloGroup.position.set(0, 1.38, 0);
-    haloGroup.rotation.x = Math.PI / 2 - 0.18;
-    angelGroup.add(haloGroup);
+      for (let i = 0; i < petalCount; i++) {
+        const t = i / (petalCount - 1);
+        const angle = i * goldenAngle;
+        const radius = 0.025 + Math.pow(t, 0.85) * 0.34;
 
-    const haloGeo = new THREE.TorusGeometry(0.68, 0.085, 20, 48);
-    const haloMat = new THREE.MeshStandardMaterial({
-      color: 0xFACC15,
-      emissive: 0xF59E0B,
-      emissiveIntensity: 0.35,
-      roughness: 0.2,
-      metalness: 0.75
-    });
-    const haloMesh = new THREE.Mesh(haloGeo, haloMat);
-    haloGroup.add(haloMesh);
+        const matIndex = Math.min(materials.length - 1, Math.floor(t * materials.length));
+        const pivot = new THREE.Group();
+        pivot.position.set(Math.cos(angle) * radius, (1 - t) * 0.12, Math.sin(angle) * radius);
+        pivot.rotation.y = -angle + Math.PI / 2;
 
-    // 3. 3D Fluffy White & Blush-Pink Angel Wings (Left & Right Hinged Groups)
-    const wingFeatherWhiteMat = new THREE.MeshStandardMaterial({
-      color: 0xFFFFFF,
-      roughness: 0.4,
-      metalness: 0.05
-    });
-    const wingFeatherBlushMat = new THREE.MeshStandardMaterial({
-      color: 0xFCE7F3,
-      roughness: 0.42
-    });
+        const petal = new THREE.Mesh(petalGeo, materials[matIndex]);
+        petal.castShadow = true;
+        petal.receiveShadow = true;
 
-    function createAngelWing(side = 1) {
-      // side = -1 (left), +1 (right)
-      const wingPivot = new THREE.Group();
-      wingPivot.position.set(side * 0.72, 0.12, -0.1);
+        const s = (0.42 + t * 0.78) * scale;
+        petal.scale.set(s, s, s);
 
-      // Build 3 layered rows of stylized sculpted 3D feathers
-      const rows = [
-        { count: 5, len: 1.15, yStart: 0.55, spread: 0.22, mat: wingFeatherWhiteMat },
-        { count: 4, len: 0.92, yStart: 0.25, spread: 0.24, mat: wingFeatherBlushMat },
-        { count: 3, len: 0.68, yStart: -0.02, spread: 0.25, mat: wingFeatherWhiteMat }
-      ];
+        const closedTilt = 0.08 + t * 0.18;
+        const openTilt = 0.28 + t * 0.96;
+        petal.rotation.x = closedTilt;
 
-      rows.forEach((row, rIdx) => {
-        for (let i = 0; i < row.count; i++) {
-          const fGeo = new THREE.SphereGeometry(0.22, 14, 12);
-          const lenFactor = row.len - i * 0.11;
-          fGeo.scale(lenFactor * 1.6, 0.48, 0.28);
-
-          const feather = new THREE.Mesh(fGeo, row.mat);
-          const angleZ = side * (0.28 - i * row.spread);
-          feather.position.set(
-            side * (0.45 + (row.count - i) * 0.14),
-            row.yStart - i * 0.22,
-            -rIdx * 0.06
-          );
-          feather.rotation.z = angleZ;
-          feather.rotation.y = side * -0.15;
-          wingPivot.add(feather);
-        }
-      });
-
-      return wingPivot;
-    }
-
-    const leftWing = createAngelWing(-1);
-    const rightWing = createAngelWing(1);
-    angelGroup.add(leftWing);
-    angelGroup.add(rightWing);
-
-    // 4. Orbiting Small 3D Pink & Gold Stars / Mini Hearts
-    const orbitItems = [];
-    const miniHeartGeo = new THREE.ExtrudeGeometry(createHeartShape(0.18), {
-      depth: 0.04,
-      bevelEnabled: true,
-      bevelSize: 0.015,
-      bevelThickness: 0.015
-    });
-    for (let i = 0; i < 12; i++) {
-      const mat = new THREE.MeshStandardMaterial({
-        color: i % 3 === 0 ? 0xFDE047 : 0xF472B6,
-        roughness: 0.3
-      });
-      const m = new THREE.Mesh(miniHeartGeo, mat);
-      const a = (i / 12) * Math.PI * 2;
-      orbitItems.push({
-        mesh: m,
-        angle: a,
-        radius: 2.25 + (i % 2) * 0.35,
-        yBase: (i % 3 - 1) * 0.65
-      });
-      scene.add(m);
-    }
-
-    // 3D Interaction & Flap Physics
-    let isDragging = false;
-    let prevX = 0;
-    let targetRotY = 0;
-    let flapSpeedBoost = 1;
-    let haloBoost = 1;
-
-    const angelSpeeches = [
-      '"Helin, bugün sadece 1 kere konuştuk, o da hiç yetmedi... Sesini çok özledim! 🪽💗"',
-      '"Melek gibi kalbin var Helin, aşağıdaki arama çağrısını reddetmeye kıyamazsın değil mi? 😇📞"',
-      '"Ağrı\'dan gelen o tatlı \'Alo\' deyişini duymak için sabırsızlanıyorum! 🌸✨"',
-      '"Günde 1 arama senin o melek sesini özlememek için çok yetersiz, acil takviye lazım! 🚨💞"',
-      '"Kanatlarım bile senin sesini duyunca daha hızlı çırpıyor Helin! 🪽💖"'
-    ];
-    let speechIdx = 0;
-
-    function triggerWingFlap(customSpeech) {
-      playSparkleChime();
-      flapSpeedBoost = 4.2;
-      mainHeartMesh.scale.set(1.16, 1.16, 1.16);
-
-      const bubbleBox = document.getElementById('angel-speech-bubble');
-      const bubbleText = document.getElementById('angel-speech-text');
-      bubbleBox.classList.add('scale-95');
-      setTimeout(() => {
-        if (customSpeech) {
-          bubbleText.textContent = customSpeech;
-        } else {
-          speechIdx = (speechIdx + 1) % angelSpeeches.length;
-          bubbleText.textContent = angelSpeeches[speechIdx];
-        }
-        bubbleBox.classList.remove('scale-95');
-      }, 100);
-    }
-
-    stageEl.addEventListener('pointerdown', (e) => {
-      isDragging = true;
-      prevX = e.clientX;
-    });
-    window.addEventListener('pointermove', (e) => {
-      if (!isDragging) return;
-      const dx = e.clientX - prevX;
-      prevX = e.clientX;
-      targetRotY += dx * 0.014;
-    });
-    window.addEventListener('pointerup', () => {
-      isDragging = false;
-    });
-
-    stageEl.addEventListener('click', (e) => {
-      triggerWingFlap();
-      spawnFloatingBubble(e.clientX, e.clientY, '🪽 Sesini Çok Özledim Melek! 💗');
-    });
-
-    document.getElementById('flap-wings-btn').addEventListener('click', (e) => {
-      triggerWingFlap();
-      launchAngelConfetti();
-      spawnFloatingBubble(e.clientX, e.clientY, '🪽 Özlem sinyali gönderildi! 📞');
-    });
-
-    document.getElementById('halo-shine-btn').addEventListener('click', (e) => {
-      playSparkleChime();
-      haloBoost = 2.6;
-      triggerWingFlap('"Melek halemiz parladı! Çünkü bu sayfa dünyanın en tatlı meleği için yapıldı 😇✨"');
-      spawnFloatingBubble(e.clientX, e.clientY, '😇 Yeryüzündeki Melek! ✨');
-    });
-
-    const clock = new THREE.Clock();
-    let flapPhase = 0;
-
-    function animateThree() {
-      requestAnimationFrame(animateThree);
-      const dt = clock.getDelta();
-      const t = clock.getElapsedTime();
-
-      flapSpeedBoost += (1 - flapSpeedBoost) * 0.05;
-      haloBoost += (1 - haloBoost) * 0.05;
-      flapPhase += dt * 3.8 * flapSpeedBoost;
-
-      if (!isDragging) {
-        targetRotY = Math.sin(t * 0.8) * 0.28;
+        pivot.add(petal);
+        rose.add(pivot);
+        bloomingPetals.push({ mesh: petal, closedTilt, openTilt, delay: t * 0.24 });
       }
-      angelGroup.rotation.y += (targetRotY - angelGroup.rotation.y) * 0.08;
-      angelGroup.position.y = Math.sin(t * 2.2) * 0.12;
 
-      // Heartbeat scale recovery
-      mainHeartMesh.scale.lerp(new THREE.Vector3(1, 1, 1), 0.1);
+      return rose;
+    }
 
-      // Wing flapping motion
-      const flapAngle = Math.sin(flapPhase) * 0.36;
-      leftWing.rotation.y = flapAngle;
-      rightWing.rotation.y = -flapAngle;
-      leftWing.rotation.z = Math.sin(flapPhase) * 0.08;
-      rightWing.rotation.z = -Math.sin(flapPhase) * 0.08;
-
-      // Golden Halo gentle spin & glow
-      haloGroup.position.y = 1.38 + Math.sin(t * 3) * 0.05;
-      haloMesh.scale.setScalar(haloBoost * 0.65 + 0.35);
-      haloMat.emissiveIntensity = 0.35 * haloBoost;
-
-      // Orbiting particles
-      orbitItems.forEach((item, i) => {
-        const a = item.angle + t * 0.55;
-        item.mesh.position.set(
-          Math.cos(a) * item.radius,
-          item.yBase + Math.sin(t * 2 + i) * 0.22,
-          Math.sin(a) * item.radius - 0.5
-        );
-        item.mesh.rotation.y = t * 1.6 + i;
+    function createAccentBlossom(colorHex, innerHex, scale = 1.0) {
+      const blossom = new THREE.Group();
+      const petalMat = new THREE.MeshStandardMaterial({
+        color: colorHex,
+        roughness: 0.38,
+        metalness: 0.05,
+        side: THREE.DoubleSide
+      });
+      const innerMat = new THREE.MeshStandardMaterial({
+        color: innerHex,
+        roughness: 0.40,
+        side: THREE.DoubleSide
       });
 
-      renderer.render(scene, camera);
-    }
-    animateThree();
+      const pGeo = new THREE.SphereGeometry(0.15 * scale, 10, 8);
+      pGeo.scale(0.75, 0.25, 1.35);
 
-    window.addEventListener('resize', () => {
-      camera.aspect = stageEl.clientWidth / stageEl.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(stageEl.clientWidth, stageEl.clientHeight);
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2;
+        const pPivot = new THREE.Group();
+        pPivot.rotation.y = -a + Math.PI / 2;
+
+        const pMesh = new THREE.Mesh(pGeo, i % 2 === 0 ? petalMat : innerMat);
+        pMesh.position.set(0, 0.02, 0.14 * scale);
+        const closedTilt = 0.12;
+        const openTilt = 0.42;
+        pMesh.rotation.x = closedTilt;
+        pPivot.add(pMesh);
+        blossom.add(pPivot);
+        bloomingPetals.push({ mesh: pMesh, closedTilt, openTilt, delay: 0.18 });
+      }
+
+      const pistil = new THREE.Mesh(
+        new THREE.SphereGeometry(0.05 * scale, 8, 8),
+        new THREE.MeshStandardMaterial({ color: 0xFDE047, roughness: 0.45 })
+      );
+      pistil.position.y = 0.04;
+      blossom.add(pistil);
+      return blossom;
+    }
+
+    function initThreeScene() {
+      try {
+        scene = new THREE.Scene();
+
+        const w = stageEl.clientWidth || 340;
+        const h = stageEl.clientHeight || 365;
+        camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+        camera.position.set(0, 1.35, 7.5);
+        camera.lookAt(0, -0.15, 0);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        stageEl.appendChild(renderer.domElement);
+
+        // Balanced Natural Lighting (vivid red & pink roses, zero neon blow-out)
+        scene.add(new THREE.AmbientLight(0xFFF5F8, 0.72));
+
+        const keyLight = new THREE.DirectionalLight(0xFFFFFF, 0.76);
+        keyLight.position.set(4, 7, 6);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.set(1024, 1024);
+        keyLight.shadow.bias = -0.0015;
+        scene.add(keyLight);
+
+        const fillLight = new THREE.DirectionalLight(0xFFE4EC, 0.28);
+        fillLight.position.set(-4, -2, 3);
+        scene.add(fillLight);
+
+        bouquetGroup = new THREE.Group();
+        bouquetGroup.position.set(0, -0.12, 0);
+        bouquetGroup.rotation.x = 0.16;
+        scene.add(bouquetGroup);
+
+        // 1. Multi-Layered Korean Style Bouquet Wrap & Fan Backing
+        const wrapMatOuter = new THREE.MeshStandardMaterial({
+          color: 0xE11D48,
+          roughness: 0.48,
+          side: THREE.DoubleSide
+        });
+        const wrapMatInner = new THREE.MeshStandardMaterial({
+          color: 0xFFE4E6,
+          roughness: 0.55,
+          side: THREE.DoubleSide
+        });
+        const wrapMatFanPink = new THREE.MeshStandardMaterial({
+          color: 0xFBCFE8,
+          roughness: 0.52,
+          side: THREE.DoubleSide
+        });
+        const wrapMatHandle = new THREE.MeshStandardMaterial({
+          color: 0xBE123C,
+          roughness: 0.46,
+          side: THREE.DoubleSide
+        });
+
+        // Outer red florist cone (top rim at y = +0.16)
+        const outerCone = new THREE.Mesh(new THREE.ConeGeometry(1.30, 1.88, 32, 1, true), wrapMatOuter);
+        outerCone.rotation.x = Math.PI;
+        outerCone.position.y = -0.78;
+        outerCone.castShadow = true;
+        outerCone.receiveShadow = true;
+        bouquetGroup.add(outerCone);
+
+        // Inner blush-cream tissue frill cone (top collar rim at y = +0.26)
+        const innerCone = new THREE.Mesh(new THREE.ConeGeometry(1.38, 1.88, 28, 1, true), wrapMatInner);
+        innerCone.rotation.x = Math.PI;
+        innerCone.rotation.y = 0.3;
+        innerCone.position.y = -0.68;
+        innerCone.receiveShadow = true;
+        bouquetGroup.add(innerCone);
+
+        // Back tall curved florist fan sheets (Korean bouquet style)
+        for (let i = -2; i <= 2; i++) {
+          const sheetGeo = new THREE.PlaneGeometry(1.15, 1.85, 8, 8);
+          const pos = sheetGeo.attributes.position;
+          for (let k = 0; k < pos.count; k++) {
+            const px = pos.getX(k);
+            const py = pos.getY(k);
+            pos.setZ(k, -Math.pow(px, 2) * 0.25 + (py > 0 ? py * 0.08 : 0));
+          }
+          sheetGeo.computeVertexNormals();
+          const sheet = new THREE.Mesh(sheetGeo, i % 2 === 0 ? wrapMatOuter : wrapMatFanPink);
+          sheet.position.set(i * 0.42, 0.80 - Math.abs(i) * 0.07, -0.68 - Math.abs(i) * 0.07);
+          sheet.rotation.z = -i * 0.22;
+          sheet.rotation.x = -0.18;
+          sheet.receiveShadow = true;
+          bouquetGroup.add(sheet);
+        }
+
+        // Bottom handle wrap + protruding green stems
+        const handleMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.34, 0.92, 20), wrapMatHandle);
+        handleMesh.position.y = -1.62;
+        bouquetGroup.add(handleMesh);
+
+        const stemMat = new THREE.MeshStandardMaterial({ color: 0x15803D, roughness: 0.55 });
+        const stemGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.45, 8);
+        [[-0.06, -2.06, 0.03], [0.05, -2.08, -0.02], [0, -2.10, 0.04], [-0.03, -2.05, -0.04]].forEach(([sx, sy, sz], idx) => {
+          const stem = new THREE.Mesh(stemGeo, stemMat);
+          stem.position.set(sx, sy, sz);
+          stem.rotation.z = (idx - 1.5) * 0.07;
+          bouquetGroup.add(stem);
+        });
+
+        // 2. 3D Satin Ribbon Bow & Flowing Tails at Waist
+        const ribbonGroup = new THREE.Group();
+        ribbonGroup.position.set(0, -1.16, 0.34);
+        bouquetGroup.add(ribbonGroup);
+
+        const ribbonMat = new THREE.MeshStandardMaterial({
+          color: 0x9F1239,
+          roughness: 0.34,
+          metalness: 0.12,
+          side: THREE.DoubleSide
+        });
+
+        const waistRing = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.055, 12, 28), ribbonMat);
+        waistRing.rotation.x = Math.PI / 2;
+        waistRing.position.set(0, 0, -0.34);
+        ribbonGroup.add(waistRing);
+
+        const knotGeo = new THREE.SphereGeometry(0.15, 16, 16);
+        knotGeo.scale(1.2, 0.9, 0.8);
+        ribbonGroup.add(new THREE.Mesh(knotGeo, ribbonMat));
+
+        [-1, 1].forEach((dir) => {
+          const loopGeo = new THREE.TorusGeometry(0.28, 0.08, 14, 28);
+          loopGeo.scale(1.25, 0.78, 0.6);
+          const loopMesh = new THREE.Mesh(loopGeo, ribbonMat);
+          loopMesh.position.set(dir * 0.31, 0.04, -0.02);
+          loopMesh.rotation.z = dir * -0.25;
+          loopMesh.rotation.y = dir * 0.25;
+          ribbonGroup.add(loopMesh);
+
+          const tailGeo = new THREE.PlaneGeometry(0.18, 0.92, 4, 12);
+          const tPos = tailGeo.attributes.position;
+          for (let k = 0; k < tPos.count; k++) {
+            const py = tPos.getY(k);
+            tPos.setZ(k, Math.sin(py * 5) * 0.06);
+            tPos.setX(k, tPos.getX(k) + dir * (0.5 - py) * 0.14);
+          }
+          tailGeo.computeVertexNormals();
+          const tailMesh = new THREE.Mesh(tailGeo, ribbonMat);
+          tailMesh.position.set(dir * 0.15, -0.46, 0.05);
+          ribbonGroup.add(tailMesh);
+        });
+
+        // 3. 12 Lush 44-Petal Velvet Red & Romantic Pink Dome Roses seated cleanly above cone collar
+        const petalGeo = new THREE.SphereGeometry(0.26, 12, 10, 0, Math.PI * 0.62, 0.15, Math.PI * 0.58);
+        petalGeo.scale(1.0, 1.22, 0.68);
+
+        const rosePalettes = [
+          [0x7F1D1D, 0xB91C1C, 0xDC2626, 0xEF4444], // Classic Velvet Red Rose
+          [0x9D174D, 0xDB2777, 0xF472B6, 0xF9A8D4], // Romantic Pink Rose
+          [0x881337, 0xBE123C, 0xE11D48, 0xFB7185], // Ruby Crimson Rose
+          [0xBE185D, 0xEC4899, 0xF9A8D4, 0xFCE7F3]  // Soft Sakura Pink Rose
+        ];
+
+        const rosePlacements = [
+          { pos: [0, 1.08, 0.12],      rot: [0.28, 0, 0],        scale: 1.22, pal: 0 },
+          { pos: [0, 0.60, 0.72],      rot: [0.70, 0, 0],        scale: 1.10, pal: 1 },
+          { pos: [-0.60, 0.82, 0.42],  rot: [0.46, 0.18, 0.36],  scale: 1.06, pal: 2 },
+          { pos: [0.60, 0.82, 0.42],   rot: [0.46, -0.18, -0.36],scale: 1.06, pal: 3 },
+          { pos: [-0.48, 0.48, 0.80],  rot: [0.80, 0.22, 0.34],  scale: 0.96, pal: 3 },
+          { pos: [0.48, 0.48, 0.80],   rot: [0.80, -0.22, -0.34],scale: 0.96, pal: 0 },
+          { pos: [-0.94, 0.58, 0.20],  rot: [0.48, 0.32, 0.66],  scale: 0.96, pal: 0 },
+          { pos: [0.94, 0.58, 0.20],   rot: [0.48, -0.32, -0.66],scale: 0.96, pal: 1 },
+          { pos: [-0.50, 0.98, -0.22], rot: [0.06, 0.12, 0.32],  scale: 1.02, pal: 1 },
+          { pos: [0.50, 0.98, -0.22],  rot: [0.06, -0.12, -0.32],scale: 1.02, pal: 2 },
+          { pos: [0, 1.16, -0.28],     rot: [-0.08, 0, 0],       scale: 1.02, pal: 0 },
+          { pos: [0, 0.82, -0.50],     rot: [-0.22, 0, 0],       scale: 0.96, pal: 3 }
+        ];
+
+        rosePlacements.forEach((cfg) => {
+          const bloom = createRoseBloom(petalGeo, rosePalettes[cfg.pal], cfg.scale);
+          bloom.position.set(cfg.pos[0], cfg.pos[1], cfg.pos[2]);
+          bloom.rotation.set(cfg.rot[0], cfg.rot[1], cfg.rot[2]);
+          bouquetGroup.add(bloom);
+        });
+
+        // 4. 8 Mini 5-Petal Accent Blossoms tucked between roses
+        const accentCoords = [
+          [-0.32, 0.96, 0.56], [0.34, 0.96, 0.56],
+          [-0.78, 0.72, 0.54], [0.78, 0.72, 0.54],
+          [0, 0.86, 0.66],     [-0.24, 1.16, 0.06],
+          [0.26, 1.16, 0.06],  [0, 0.46, 0.94]
+        ];
+        accentCoords.forEach((pt, idx) => {
+          const ab = createAccentBlossom(idx % 2 === 0 ? 0xEC4899 : 0xE11D48, 0xFBCFE8, 0.92);
+          ab.position.set(pt[0], pt[1], pt[2]);
+          ab.lookAt(pt[0] * 2.5, pt[1] + 1.5, pt[2] * 2.5);
+          bouquetGroup.add(ab);
+        });
+
+        // 5. 46 White & Soft Pink Baby's Breath (Cipso) Clusters
+        const babyGeo = new THREE.SphereGeometry(0.052, 8, 8);
+        const babyWhiteMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.45 });
+        const babyPinkMat = new THREE.MeshStandardMaterial({ color: 0xFCE7F3, roughness: 0.45 });
+
+        for (let i = 0; i < 46; i++) {
+          const theta = (i / 46) * Math.PI * 2 * 3.1 + (Math.random() - 0.5) * 0.4;
+          const r = 0.25 + Math.random() * 1.05;
+          const bx = Math.cos(theta) * r;
+          const bz = Math.sin(theta) * r * 0.85 + 0.14;
+          const by = 0.46 + (1.10 - r * 0.50) + (Math.random() - 0.5) * 0.18;
+
+          const puff = new THREE.Mesh(babyGeo, i % 3 === 0 ? babyPinkMat : babyWhiteMat);
+          puff.position.set(bx, by, bz);
+          bouquetGroup.add(puff);
+        }
+
+        // 6. 18 Botanical Green Rose Leaves around Bouquet Crown
+        const leafMats = [
+          new THREE.MeshStandardMaterial({ color: 0x16A34A, roughness: 0.48, side: THREE.DoubleSide }),
+          new THREE.MeshStandardMaterial({ color: 0x15803D, roughness: 0.52, side: THREE.DoubleSide })
+        ];
+        const leafGeo = new THREE.SphereGeometry(0.22, 10, 8);
+        leafGeo.scale(0.65, 0.12, 1.45);
+
+        for (let i = 0; i < 18; i++) {
+          const a = (i / 18) * Math.PI * 2;
+          const leaf = new THREE.Mesh(leafGeo, leafMats[i % 2]);
+          const rad = 1.16 + (i % 2) * 0.12;
+          leaf.position.set(Math.cos(a) * rad, 0.36 + (i % 3) * 0.09, Math.sin(a) * rad * 0.85 + 0.06);
+          leaf.rotation.y = -a + Math.PI / 2;
+          leaf.rotation.x = 0.45;
+          bouquetGroup.add(leaf);
+        }
+
+        // 7. Hidden Celebration 3D Heart (pops up when "Tamam Barıştık" is clicked)
+        heartBonusGroup = new THREE.Group();
+        heartBonusGroup.position.set(0, 1.88, 0.18);
+        heartBonusGroup.scale.setScalar(0.001);
+        const heartGeo = new THREE.ExtrudeGeometry(createHeartShape(0.45), {
+          depth: 0.14,
+          bevelEnabled: true,
+          bevelThickness: 0.06,
+          bevelSize: 0.05,
+          bevelSegments: 5
+        });
+        heartGeo.center();
+        const heartMesh = new THREE.Mesh(
+          heartGeo,
+          new THREE.MeshStandardMaterial({
+            color: 0xE11D48,
+            roughness: 0.28,
+            metalness: 0.08
+          })
+        );
+        heartBonusGroup.add(heartMesh);
+        bouquetGroup.add(heartBonusGroup);
+
+        // 8. 140 Flying 3D Red & Pink Rose Petals Swirling Around the Bouquet
+        const floatPetalGeo = new THREE.SphereGeometry(0.11, 8, 8, 0, Math.PI * 0.65, 0.15, Math.PI * 0.6);
+        floatPetalGeo.scale(1.0, 1.25, 0.65);
+        const floatPalette = [0xDC2626, 0xE11D48, 0xEC4899, 0xF472B6, 0xF9A8D4, 0xFB7185];
+        for (let i = 0; i < 140; i++) {
+          const fMat = new THREE.MeshStandardMaterial({
+            color: floatPalette[i % floatPalette.length],
+            side: THREE.DoubleSide,
+            roughness: 0.55,
+            metalness: 0.03
+          });
+          const fm = new THREE.Mesh(floatPetalGeo, fMat);
+          const radius = 1.35 + Math.random() * 2.15;
+          const angle = Math.random() * Math.PI * 2;
+          const y = -2.2 + Math.random() * 4.8;
+          fm.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius - 0.25);
+          fm.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+          const sc = 0.72 + Math.random() * 0.65;
+          fm.scale.set(sc, sc, sc);
+          scene.add(fm);
+          floating3DPetals.push({
+            mesh: fm,
+            radius,
+            angle,
+            y,
+            speed: 0.28 + Math.random() * 0.58,
+            rise: 0.24 + Math.random() * 0.45,
+            wobble: Math.random() * 6.28
+          });
+        }
+
+        // 9. 22 Floating 3D Mini Hearts in Background
+        const miniHeartGeo = new THREE.ExtrudeGeometry(createHeartShape(0.16), {
+          depth: 0.03,
+          bevelEnabled: true,
+          bevelThickness: 0.01,
+          bevelSize: 0.01
+        });
+        const miniHeartMats = [
+          new THREE.MeshStandardMaterial({ color: 0xE11D48, roughness: 0.35 }),
+          new THREE.MeshStandardMaterial({ color: 0xEC4899, roughness: 0.35 }),
+          new THREE.MeshStandardMaterial({ color: 0xF472B6, roughness: 0.35 })
+        ];
+        for (let i = 0; i < 22; i++) {
+          const hm = new THREE.Mesh(miniHeartGeo, miniHeartMats[i % miniHeartMats.length]);
+          hm.position.set(
+            (Math.random() - 0.5) * 6.2,
+            -2.4 + Math.random() * 5.0,
+            -1.4 - Math.random() * 1.8
+          );
+          hm.rotation.z = (Math.random() - 0.5) * 0.5;
+          const sc = 0.45 + Math.random() * 0.65;
+          hm.scale.set(sc, sc, sc);
+          scene.add(hm);
+          floatingHearts.push({
+            mesh: hm,
+            speedY: 0.25 + Math.random() * 0.35,
+            rotSpeed: (Math.random() - 0.5) * 0.9,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+
+        // Pointer drag + tap interaction
+        let dragMoved = false;
+        stageEl.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          dragMoved = false;
+          prevX = e.clientX;
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - prevX;
+          if (Math.abs(dx) > 3) dragMoved = true;
+          prevX = e.clientX;
+          targetRotY += dx * 0.015;
+        });
+        window.addEventListener('pointerup', () => {
+          isDragging = false;
+        });
+
+        stageEl.addEventListener('click', (e) => {
+          if (dragMoved) return;
+          triggerFlowerRebloom('🌹 Bak senin için yeniden taptaze açtılar! Küslük biter mi artık? 🥺💗', e.clientX, e.clientY);
+        });
+
+        const clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          const dt = Math.min(clock.getDelta(), 0.05);
+          const t = clock.getElapsedTime();
+
+          // Smooth spring bloom progress
+          bloomProgress += (bloomTarget - bloomProgress) * 0.065;
+          petalStormBoost += (1 - petalStormBoost) * 0.04;
+
+          for (let i = 0; i < bloomingPetals.length; i++) {
+            const p = bloomingPetals[i];
+            const localP = Math.max(0, Math.min(1, (bloomProgress - p.delay) / (1 - p.delay)));
+            const sway = Math.sin(t * 2.1 + i * 0.35) * 0.025 * localP;
+            p.mesh.rotation.x = p.closedTilt + (p.openTilt - p.closedTilt) * localP + sway;
+          }
+
+          if (!isDragging) {
+            targetRotY += dt * 0.34;
+          }
+          bouquetGroup.rotation.y += (targetRotY - bouquetGroup.rotation.y) * 0.1;
+          bouquetGroup.position.y = -0.12 + Math.sin(t * 1.8) * 0.06;
+
+          if (celebrateHeartActive) {
+            const targetSc = 1 + Math.sin(t * 4) * 0.08;
+            heartBonusGroup.scale.lerp(new THREE.Vector3(targetSc, targetSc, targetSc), 0.12);
+            heartBonusGroup.rotation.y = t * 1.8;
+            heartBonusGroup.position.y = 1.92 + Math.sin(t * 2.5) * 0.08;
+          }
+
+          for (let i = 0; i < floating3DPetals.length; i++) {
+            const fp = floating3DPetals[i];
+            fp.angle += dt * fp.speed * petalStormBoost;
+            fp.y += dt * fp.rise * petalStormBoost;
+            if (fp.y > 2.6) fp.y = -2.2;
+            fp.mesh.position.set(
+              Math.cos(fp.angle) * fp.radius,
+              fp.y + Math.sin(t * 2 + fp.wobble) * 0.10,
+              Math.sin(fp.angle) * fp.radius - 0.25
+            );
+            fp.mesh.rotation.x += dt * 1.2 * petalStormBoost;
+            fp.mesh.rotation.y += dt * 0.8 * petalStormBoost;
+            fp.mesh.rotation.z += dt * 1.0 * petalStormBoost;
+          }
+
+          for (let i = 0; i < floatingHearts.length; i++) {
+            const fh = floatingHearts[i];
+            fh.mesh.position.y += dt * fh.speedY * petalStormBoost;
+            fh.mesh.rotation.y += dt * fh.rotSpeed;
+            fh.mesh.position.x += Math.sin(t * 1.4 + fh.phase) * 0.002;
+            if (fh.mesh.position.y > 2.7) fh.mesh.position.y = -2.4;
+          }
+
+          renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+          const nw = stageEl.clientWidth || 340;
+          const nh = stageEl.clientHeight || 365;
+          camera.aspect = nw / nh;
+          camera.updateProjectionMatrix();
+          renderer.setSize(nw, nh);
+        });
+      } catch (err) {
+        console.warn('WebGL fallback:', err);
+      }
+    }
+
+    initThreeScene();
+
+    const speechEl = document.getElementById('flower-speech');
+    const speechBoxEl = document.getElementById('flower-speech-box');
+    function updateFlowerSpeech(text) {
+      speechBoxEl.classList.add('scale-95');
+      setTimeout(() => {
+        speechEl.textContent = text;
+        speechBoxEl.classList.remove('scale-95');
+      }, 110);
+    }
+
+    function triggerFlowerRebloom(msg, x, y) {
+      playSparkleChime();
+      bloomProgress = 0.18;
+      bloomTarget = 1.0;
+      petalStormBoost = 3.8;
+      if (msg) updateFlowerSpeech(msg);
+      burstFlowersAt(x || window.innerWidth / 2, y || window.innerHeight * 0.36, 18);
+    }
+
+    document.getElementById('shower-flowers-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      triggerFlowerRebloom(
+        '"Bütün kırmızı ve pembe güller yeniden senin için açtı! 🌹🌸 Hadi küs kalmayalım artık... 🥺💖"',
+        e.clientX,
+        e.clientY
+      );
+      launchPinkConfetti(45);
     });
 
     /********************************************************************
-     * 4. INCOMING CALL SIMULATION & UNCLICKABLE DECLINE BUTTON
+     * 4. INTRO VEIL OPENING -> INSTANT "NİKAH MASASI" + BLOOMING
      ********************************************************************/
-    const acceptCallBtn = document.getElementById('accept-call-btn');
-    const acceptCallText = document.getElementById('accept-call-text');
-    const declineCallBtn = document.getElementById('decline-call-btn');
-    const declineCallText = document.getElementById('decline-call-text');
-    const callArena = document.getElementById('call-buttons-arena');
-    const declineWrap = document.getElementById('decline-counter-wrap');
-    const declineCountEl = document.getElementById('decline-count');
-    const incomingView = document.getElementById('incoming-call-view');
-    const connectedView = document.getElementById('connected-call-view');
-    const callTimerEl = document.getElementById('call-timer');
+    const introVeil = document.getElementById('intro-veil');
+    const mainContent = document.getElementById('main-content');
+    let hasOpened = false;
 
-    let declineAttempts = 0;
-    const funnyDeclineTexts = [
-      'Melekler kalp kırmaz Helin! 🪽',
-      '1 kere konuşmak yetmez ki! 🥺',
-      'Kırmızı tuş bozuk Meleğim! 😜',
-      'Sesini duymadan bırakmam! 📞💗',
-      'Ağrı inadı sökmez, Yeşile bas! ✨',
-      'Özledim diyorum hala Hayır diyor! 🙈',
-      'Yakalayamazsın ki! Yeşile dokun! 💖'
+    function openSurprise(e) {
+      if (hasOpened) return;
+      hasOpened = true;
+
+      // Start Nikah Masası chorus right on user gesture (no autoplay block)
+      nikahAudio.muted = false;
+      nikahAudio.volume = 0.92;
+      nikahAudio.currentTime = 0;
+      nikahAudio.play().catch(() => {});
+      syncAudioUI();
+
+      // Flower burst at tap point + full pink confetti
+      const cx = (e && e.clientX) || window.innerWidth / 2;
+      const cy = (e && e.clientY) || window.innerHeight / 2;
+      burstFlowersAt(cx, cy, 32);
+      setTimeout(() => burstFlowersAt(window.innerWidth * 0.25, window.innerHeight * 0.35, 16), 220);
+      setTimeout(() => burstFlowersAt(window.innerWidth * 0.75, window.innerHeight * 0.35, 16), 360);
+      launchPinkConfetti(85);
+      playSparkleChime();
+
+      // Bloom the 3D bouquet from tight bud to full bloom
+      bloomProgress = 0.08;
+      bloomTarget = 1.0;
+      petalStormBoost = 4.6;
+
+      // Fade out intro veil and reveal main cards
+      introVeil.classList.add('veil-closing');
+      mainContent.classList.remove('opacity-0', 'translate-y-4');
+      setTimeout(() => {
+        introVeil.style.display = 'none';
+      }, 650);
+    }
+
+    introVeil.addEventListener('click', openSurprise);
+    document.getElementById('open-surprise-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openSurprise(e);
+    });
+    introVeil.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openSurprise(e);
+      }
+    });
+
+    /********************************************************************
+     * 5. UNCLICKABLE RUNAWAY "HAYIR, TRİP ATACAĞIM!" BUTTON
+     ********************************************************************/
+    const choiceArena = document.getElementById('choice-arena');
+    const forgiveBtn = document.getElementById('forgive-btn');
+    const tripBtn = document.getElementById('trip-btn');
+    const tripBtnText = document.getElementById('trip-btn-text');
+    const dodgeBadge = document.getElementById('dodge-badge');
+    const dodgeCountEl = document.getElementById('dodge-count');
+
+    let dodgeAttempts = 0;
+    const runawayCaptions = [
+      'Trip Butonu Bozuk, Basılmaz! 🙈',
+      'Ümit Besen Ağlıyor Yapma! 🎹😭',
+      'İşim Vardı Vallahi Kusura Bakma! 🥺',
+      'Çiçeklerin Hatrına Affet! 🌸',
+      'Yarın Görüntülü Film Sözü Var! 🍿',
+      'Yakalayamazsın Ki, Barışalım! 🏃‍♀️💨',
+      'Üstteki Pembe Buton Çok Tatlı Bak! 💖'
     ];
 
-    function dodgeDeclineButton(e) {
+    function dodgeTripButton(e) {
       if (e) {
         e.preventDefault();
         e.stopPropagation();
       }
-      playDodgeSound();
-      declineAttempts++;
-      declineWrap.classList.remove('hidden');
-      declineWrap.classList.add('flex');
-      declineCountEl.textContent = declineAttempts;
+      playDodgePop();
+      dodgeAttempts++;
 
-      declineCallText.textContent =
-        funnyDeclineTexts[(declineAttempts - 1) % funnyDeclineTexts.length];
+      dodgeBadge.classList.remove('hidden');
+      dodgeBadge.classList.add('flex');
+      dodgeCountEl.textContent = dodgeAttempts;
+      tripBtnText.textContent = runawayCaptions[(dodgeAttempts - 1) % runawayCaptions.length];
 
-      // Grow the Green Accept Call Button bigger!
-      const newScale = Math.min(1.32, 1 + declineAttempts * 0.055);
-      acceptCallBtn.style.transform = `scale(${newScale})`;
-      if (declineAttempts >= 3) {
-        acceptCallText.textContent = 'Hadi Kırma Beni: EVET ARA! 📞💖';
+      // Spawn small flower puff at current trip button center
+      const prevRect = tripBtn.getBoundingClientRect();
+      spawnTapFlower(prevRect.left + prevRect.width / 2, prevRect.top + prevRect.height / 2);
+
+      // Gentle grow on forgive button without overflowing card
+      const scale = Math.min(1.1, 1 + dodgeAttempts * 0.02);
+      forgiveBtn.style.transform = `scale(${scale})`;
+
+      // Switch trip button to absolute positioning inside choiceArena
+      tripBtn.style.position = 'absolute';
+      const arenaRect = choiceArena.getBoundingClientRect();
+      const posRect = forgiveBtn.getBoundingClientRect();
+      const bw = tripBtn.offsetWidth || 170;
+      const bh = tripBtn.offsetHeight || 40;
+      const pad = 10;
+
+      const minX = pad;
+      const maxX = Math.max(pad + 4, arenaRect.width - bw - pad);
+      const minY = pad;
+      const maxY = Math.max(pad + 4, arenaRect.height - bh - pad);
+
+      // Positive button bounds relative to arena + safety gap
+      const fLeft = posRect.left - arenaRect.left - 10;
+      const fRight = posRect.right - arenaRect.left + 10;
+      const fTop = posRect.top - arenaRect.top - 10;
+      const fBottom = posRect.bottom - arenaRect.top + 10;
+
+      const ptrX = ((e && (e.clientX || (e.touches && e.touches[0] && e.touches[0].clientX))) || (prevRect.left + bw / 2)) - arenaRect.left;
+      const ptrY = ((e && (e.clientY || (e.touches && e.touches[0] && e.touches[0].clientY))) || (prevRect.top + bh / 2)) - arenaRect.top;
+
+      let bestX = minX;
+      let bestY = maxY;
+      let bestScore = -1;
+
+      for (let i = 0; i < 28; i++) {
+        const cx = minX + Math.random() * (maxX - minX);
+        const cy = minY + Math.random() * (maxY - minY);
+        const overlapsForgive = !(cx + bw < fLeft || cx > fRight || cy + bh < fTop || cy > fBottom);
+        const dist = Math.hypot((cx + bw / 2) - ptrX, (cy + bh / 2) - ptrY);
+        const score = (overlapsForgive ? -10000 : 0) + dist;
+        if (score > bestScore) {
+          bestScore = score;
+          bestX = cx;
+          bestY = cy;
+        }
       }
 
-      // Teleport Red Decline Button inside arena
-      declineCallBtn.style.position = 'absolute';
-      const rect = callArena.getBoundingClientRect();
-      const bw = declineCallBtn.offsetWidth || 150;
-      const bh = declineCallBtn.offsetHeight || 40;
+      tripBtn.style.left = `${Math.round(bestX)}px`;
+      tripBtn.style.top = `${Math.round(bestY)}px`;
 
-      const maxX = Math.max(14, rect.width - bw - 14);
-      const maxY = Math.max(14, rect.height - bh - 14);
-
-      declineCallBtn.style.left = `${10 + Math.random() * maxX}px`;
-      declineCallBtn.style.top = `${10 + Math.random() * maxY}px`;
-
-      triggerWingFlap('"Melekler kırmızı tuşa basmaz! Bugün sadece 1 kere konuştuk, yeşile bas da sesini duyayım! 🪽📞"');
+      updateFlowerSpeech('"Hop, trip butonu kaçtı! 🥺🌸 Gerçekten seni üzmek istemedim, yukardaki film butonuna bas barışalım! 🎬💖"');
     }
 
-    declineCallBtn.addEventListener('touchstart', dodgeDeclineButton, { passive: false });
-    declineCallBtn.addEventListener('mouseenter', dodgeDeclineButton);
-    declineCallBtn.addEventListener('pointerdown', dodgeDeclineButton);
-    declineCallBtn.addEventListener('click', dodgeDeclineButton);
+    ['touchstart', 'pointerdown', 'pointerenter', 'mouseenter', 'focus', 'click'].forEach((evtName) => {
+      tripBtn.addEventListener(evtName, dodgeTripButton, { passive: false });
+    });
 
-    let callSeconds = 1;
-    let callInterval = null;
+    /********************************************************************
+     * 6. FORGIVE CELEBRATION & VIP VIDEO MOVIE NIGHT TICKET
+     ********************************************************************/
+    const questionView = document.getElementById('question-view');
+    const celebrationView = document.getElementById('celebration-view');
 
-    acceptCallBtn.addEventListener('click', (e) => {
-      playCutePhoneRing();
-      launchAngelConfetti();
-      setTimeout(launchAngelConfetti, 400);
+    forgiveBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playSparkleChime();
+      launchPinkConfetti(95);
+      setTimeout(() => launchPinkConfetti(65), 350);
+      burstFlowersAt(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight * 0.6, 28);
 
-      if (!musicPlaying) {
-        setTimeout(toggleMusic, 700);
-      }
+      celebrateHeartActive = true;
+      petalStormBoost = 4.8;
+      updateFlowerSpeech('"YAŞASIN BARIŞTIK! 🌸💖 Yarın görüntülü aramada en güzel filmi birlikte izliyoruz, söz! 🎬🍿"');
 
-      incomingView.classList.add('hidden');
-      connectedView.classList.remove('hidden');
+      questionView.classList.add('hidden');
+      celebrationView.classList.remove('hidden');
 
-      // Update stats in Section 3 too!
-      document.getElementById('call-count-stat').textContent = '2. Arama Geliyor! 🎉';
-      document.getElementById('dose-stat').textContent = '%100 Tam Doz! 💖';
-
-      triggerWingFlap('"YAŞASIN! Arama izni çıktı! Şimdi o melek sesini duyma vakti! 🪽📞💖"');
-      spawnFloatingBubble(e.clientX, e.clientY, '📞 Arama Kabul Edildi! 💖');
-
-      if (!callInterval) {
-        callInterval = setInterval(() => {
-          callSeconds++;
-          const mins = String(Math.floor(callSeconds / 60)).padStart(2, '0');
-          const secs = String(callSeconds % 60).padStart(2, '0');
-          callTimerEl.textContent = `${mins}:${secs}`;
-        }, 1000);
+      if (nikahAudio.paused) {
+        nikahAudio.muted = false;
+        nikahAudio.play().catch(() => {});
       }
     });
 
-    // Time picker buttons inside connected view
-    const timeBtns = document.querySelectorAll('.time-pick-btn');
-    const selectedTimeMsg = document.getElementById('selected-time-msg');
-    timeBtns.forEach((btn) => {
+    const genreBtns = document.querySelectorAll('.genre-btn');
+    const ticketStamp = document.getElementById('ticket-stamp');
+    const ticketResultMsg = document.getElementById('ticket-result-msg');
+
+    genreBtns.forEach((btn) => {
       btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         playSparkleChime();
-        const tVal = btn.getAttribute('data-time');
-        timeBtns.forEach((b) => {
-          b.classList.remove('bg-pink-500', 'text-white');
-          b.classList.add('bg-pink-100', 'text-pink-700');
+        const genre = btn.getAttribute('data-genre');
+
+        genreBtns.forEach((b) => {
+          b.classList.remove('bg-pink-500', 'text-white', 'border-pink-500');
+          b.classList.add('bg-white/90', 'text-pink-700', 'border-pink-200');
         });
-        btn.classList.remove('bg-pink-100', 'text-pink-700');
-        btn.classList.add('bg-pink-500', 'text-white');
-        selectedTimeMsg.textContent = `✅ Seçilen Zaman: ${tVal} Hazır ol telefonun çalacak 📞💖`;
-        spawnFloatingBubble(e.clientX, e.clientY, `⏰ ${tVal}`);
+        btn.classList.remove('bg-white/90', 'text-pink-700', 'border-pink-200');
+        btn.classList.add('bg-pink-500', 'text-white', 'border-pink-500');
+
+        ticketStamp.classList.remove('hidden');
+        ticketResultMsg.textContent = `Seçilen tür: ${genre} 🎬 Ekran görüntüsü alıp bana at, yarın tam olarak bunu izliyoruz! 📸💗`;
+        burstFlowersAt(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight * 0.65, 16);
+        launchPinkConfetti(40);
       });
     });
 
-    /********************************************************************
-     * 5. SELF-BOUNCING "MISSING YOU" SLIDER
-     ********************************************************************/
-    const missSlider = document.getElementById('miss-slider');
-    const missBadge = document.getElementById('miss-level-badge');
-    const sliderFeedback = document.getElementById('slider-feedback');
-
-    missSlider.addEventListener('input', () => {
-      const val = parseInt(missSlider.value, 10);
-      missBadge.textContent = `%${val * 10} Özlem!`;
+    document.getElementById('rebloom-celebration-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      triggerFlowerRebloom('"Barıştık diye bütün çiçekler bayram ediyor! 🌸🎬💖"', e.clientX, e.clientY);
+      launchPinkConfetti(55);
     });
 
-    missSlider.addEventListener('change', () => {
-      playSparkleChime();
-      // Smoothly bounce slider back to 100% because missing her can't be lowered!
-      setTimeout(() => {
-        missSlider.value = 100;
-        missBadge.textContent = '%1000 Maksimum!';
-        sliderFeedback.textContent = '🚨 Hata: Melek sesine duyulan özlem düşürülemez! Tek çözüm telefonla konuşmak! 📞🪽';
-      }, 220);
-    });
-
-    /********************************************************************
-     * 6. 4 ANGEL WING REASON CARDS
-     ********************************************************************/
-    const wingMessages = {
-      '1': '"Senin sesinde insanın bütün yorgunluğunu ve stresini bir anda alıp götüren melek gibi bir huzur var. Bugün sadece 1 kere konuştuk ya, sanki günün geri kalanı sessiz film gibi geçti... O yüzden sesini tekrar duymak istedim. 🪽💗"',
-      '2': '"Sana boşuna \'Melek\' demiyorum; hem o tatlılığın hem de içtenliğinle insanın kalbine dokunan bambaşka bir güzelliğin var. Seninle konuşmak günün en güzel anı oluyor. 😇🌸"',
-      '3': '"Bugün o tek konuşmamızdan sonra saatler bir türlü geçmek bilmedi. İnsan sevdiği ve değer verdiği birinin sesine alışınca, günde 1 kere konuşmak hiç ama hiç yetmiyor... ⏳💞"',
-      '4': '"Telefonu açtığında o tatlı sesinle \'Alo\' deyişin var ya... Dünyadaki en güzel şarkıdan bile daha güzel geliyor kulağıma. Hadi bir kere daha duyalım bugün! 📞✨"'
-    };
-
-    const wingCards = document.querySelectorAll('.wing-card');
-    const wingMsgText = document.getElementById('wing-message-text');
-    const wingMsgBox = document.getElementById('wing-message-box');
-
-    wingCards.forEach((card) => {
-      card.addEventListener('click', (e) => {
-        const id = card.getAttribute('data-wing');
-        playSparkleChime();
-
-        wingCards.forEach((c) => {
-          c.classList.remove('bg-pink-100', 'border-pink-400');
-          c.classList.add('bg-white/85', 'border-pink-100');
-        });
-        card.classList.remove('bg-white/85', 'border-pink-100');
-        card.classList.add('bg-pink-100', 'border-pink-400');
-
-        wingMsgBox.classList.add('scale-95', 'opacity-75');
-        setTimeout(() => {
-          wingMsgText.textContent = wingMessages[id];
-          wingMsgBox.classList.remove('scale-95', 'opacity-75');
-        }, 120);
-      });
-    });
-
-    /********************************************************************
-     * 7. TOP HEADER CONTROLS
-     ********************************************************************/
-    document.getElementById('music-btn').addEventListener('click', toggleMusic);
-    document.getElementById('ring-sfx-btn').addEventListener('click', (e) => {
-      playCutePhoneRing();
-      spawnFloatingBubble(e.clientX, e.clientY + 25, '📞 Çalıyor... Melek bekleniyor! 🪽');
-    });
-    document.getElementById('top-badge').addEventListener('click', (e) => {
-      playSparkleChime();
-      spawnFloatingBubble(e.clientX, e.clientY + 25, '😇 Dünyanın En Tatlı Meleğine! 💗');
+    // Global tap anywhere blooms a floating flower
+    document.addEventListener('click', (e) => {
+      if (!hasOpened) return;
+      if (e.target.closest('button')) return;
+      spawnTapFlower(e.clientX, e.clientY);
     });
   </script>
 </body>
