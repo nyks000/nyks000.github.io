@@ -798,7 +798,7 @@
             Savunmanı Dinliyorum Bakalım 🤨
           </button>
           <button type="button" class="btn btn-coral btn-full" id="stage0-accuse-btn">
-            Yok Ya Yavşadın İşte 😂
+            Hayır Yavşıyorsun 😂
           </button>
         </div>
       </div>
@@ -821,7 +821,7 @@
         <div class="stamp-badge" id="evidence-stamp"></div>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
           <span class="tag-pill tag-sky" id="evidence-counter">Kanıt 1 / 3</span>
-          <span class="tag-pill" id="evidence-topic-pill">🧥 Kültürel Sohbet</span>
+          <span class="tag-pill" id="evidence-topic-pill">☕ Genshin Güncellemesi</span>
         </div>
 
         <h2 id="evidence-title" style="margin: 8px 0 4px; font-size: 1.28rem;"></h2>
@@ -935,7 +935,7 @@
             Ne yavşaması kardeşim ya — %100 Masum & Sanatsever (Beren Onaylı ✅)
           </div>
           <p style="margin:0; font-size:0.93rem; font-weight:700; line-height:1.48;">
-            Şaka bir yana, gülüşün yeter Beren. Bir dahaki sefere kardan gözlüklü kedi çizerim, ona da yavşama deme sakın 😎🐱
+            Şaka bir yana, çökmek yok Etobur Hanımefendi, gülüşün yeter Beren. Bir dahaki sefere kafede çay + Genshin güncellemesi benden, ona da 'yavşama' deme sakın 😎🐱☕
           </p>
         </div>
 
@@ -947,7 +947,7 @@
             <button type="button" class="btn btn-yellow cannon-btn" data-cannon="shades">😎 Gözlük At</button>
             <button type="button" class="btn btn-lavender cannon-btn" data-cannon="laugh">😂 Dkkdkdkd</button>
             <button type="button" class="btn btn-sky cannon-btn" data-cannon="snow">❄️ Bak Hele Hele</button>
-            <button type="button" class="btn btn-mint cannon-btn" data-cannon="yoruk">🧥 Goca Yörük</button>
+            <button type="button" class="btn btn-mint cannon-btn" data-cannon="kafe">☕ Genshin & Kafe</button>
           </div>
         </div>
 
@@ -1289,11 +1289,12 @@
 
       /* ---------------- GLOBAL TAP-TO-SPAWN STICKER TOY ---------------- */
       const BADGE_POOL = [
-        { text: 'NE YAVŞAMASI', bg: '#FFD84D' },
-        { text: 'BAK HELE HELE', bg: '#60A5FA' },
+        { text: 'NE YAVŞAMASI 😎', bg: '#FFD84D' },
+        { text: 'BAK HELE HELE ❄️', bg: '#60A5FA' },
         { text: 'DKKDKDKD 😂', bg: '#C4B5FD' },
-        { text: 'GOCA YÖRÜK', bg: '#4ADE80' },
-        { text: 'MASUMUM 😎', bg: '#FF6B6B' }
+        { text: 'KOMİĞİM SADECE 😇', bg: '#4ADE80' },
+        { text: 'ESTAĞFURULLAH 🐱', bg: '#FF6B6B' },
+        { text: 'HİÇ YAPAR MIYIM 🤨', bg: '#FFD84D' }
       ];
 
       let spawnedCount = 0;
@@ -1409,8 +1410,8 @@
       const stage0CatEl = document.getElementById('stage0-cat');
       const stage0ProtestEl = document.getElementById('stage0-protest');
       const stage0Protests = [
-        'Hemen yargısız infaz! Önce kanıtları gör 😤',
-        'Avukat kedim yolda, bi dinle kardeşim!',
+        'Estağfurullah hiç yapar mıyım, komiğim sadece! 😤',
+        'Hemen yargısız infaz! Önce kanıtları gör kardeşim!',
         'Tamam gülüyorsun ama kanıtlar çok sağlam, bas artık şu sarı butona 😂'
       ];
 
@@ -1442,46 +1443,46 @@
       /* ---------------- STAGE 1: EVIDENCE CARDS ---------------- */
       const EVIDENCES = [
         {
-          topic: '🧥 Kültürel Sohbet',
-          title: 'Goca Yörük & Gocuk Muhabbeti 🧥',
+          topic: '☕ Genshin Güncellemesi',
+          title: 'Kafede Genshin Güncelleme Bahanesi ☕🎮',
           cat: 'cat-angel',
-          text: "Biz orada ciddi ciddi yerel sözlük çalışması yapıyorduk. 'Bizim burada gocuk denir' derken neresi yavşama kardeşim ya? Tamamen kültürel belgesel tadında sohbetti.",
-          okBtn: 'Mantıklı, inandım 😌',
-          susBtn: 'Heee kesin öyledir 😒',
+          text: "Modun düşmüş diye 'seni bi kafeye götürüp orada Genshin'i güncelletmek lazım' dedim. 'Bahane arıyorsun' dedin, 'bahaneye gerek varsa bahanemiz çok' dedim... Ne yavşaması kardeşim, tamamen ücretsiz teknik destek!",
+          okBtn: 'Mantıklı, teknik destekmiş 😌',
+          susBtn: 'Hayır yavşıyorsun 😒',
           okDelta: 20,
           susDelta: -15,
-          okStamp: 'ONAYLANDI ✓',
+          okStamp: 'TEKNİK DESTEK ✓',
           susStamp: 'ŞÜPHELİ 👀',
-          okReply: 'Oh be! Sözlük çalışmamızın kıymeti bilindi 😌📖',
-          susReply: 'İftira! Gocuk kelimesi tamamen masumdur!'
+          okReply: 'Wi-Fi sağlam diye kafeye çağırdım tamamen, başka niyet yok 😎☕',
+          susReply: 'Estağfurullah, hiç yapar mıyım? Komiğim sadece! 😤'
         },
         {
           topic: '❄️ Yüksek Sanat',
-          title: 'O Kalp Değildi, Yüksek Sanattı ❄️🎨',
+          title: 'Kardaki Şaheser: Bak Hele Hele ❄️🎨',
           cat: 'cat-artist',
-          text: "Karın üstüne şekil çizmişim, 'ne güzel yapmışım bak hele hele' diye gururlanmışım. Mimar Sinan bile bu kadar yargılanmadı Beren...",
+          text: "Fırtınada ıslaklığın içinde yürüyüp eve dönmüşüm, üstüne karın üstüne sanat eseri çizip 'ne güzel yapmışım bak hele hele' demişim. Karşılığında 'la yavşama diyom dkkdkdkd'... Mimar Sinan bile bu kadar yargılanmadı!",
           okBtn: 'Tamam güzel sanatmış 😌',
           susBtn: 'Bildiğin kalp çizmişsin 😂',
           okDelta: 20,
           susDelta: -15,
           okStamp: 'SANAT ESERİ ✓',
           susStamp: 'ŞÜPHELİ 👀',
-          okReply: 'Sanattan anlayan insanın hali başka oluyor 😎🎨',
-          susReply: 'Şekil kalbe benziyor olabilir ama tamamen aerodinamik tesadüf!'
+          okReply: 'İşte sanattan anlayan Etobur Hanımefendi 😎❄️',
+          susReply: 'Fırtınada donuyordum, nefes al nefes ver derken elim kaydı diyorum ya!'
         },
         {
-          topic: '😎 Savunma Kapanışı',
-          title: 'Ne Yavşaması Kardeşim Ya?! 😎',
+          topic: '😎 Komiğim Sadece',
+          title: '"Komiğim Sadece" & Resmi Savunma 😎',
           cat: 'cat-lawyer',
-          text: "Yavşama dediğin ciddi bir suçlamadır. Bizimki tamamen samimi, yüksek enerjili, sıfır art niyetli 'bak hele hele' coşkusudur. Dkkdkdkd gülüşün bile bunu kanıtlıyor.",
+          text: "'Yavşadığımı kim demiş, komiğim sadece' dedim, sen 'hiçç' diye dalga geçtin. Bir de üstüne 'şansını kaybettin' dedin! Yeminle sadece komik ve masum bir vatandaşım kardeşim ya.",
           okBtn: 'Güldürdün, ikna oldum 😎',
-          susBtn: 'Avukatın bile kurtaramaz 😂',
+          susBtn: 'Hiçç yapmazsın kesin 😂',
           okDelta: 25,
           susDelta: -10,
           okStamp: 'BERAAT YAKIN ✓',
           susStamp: 'ŞÜPHELİ 👀',
-          okReply: 'Adalet yerini buluyor! Son bir kar testimiz kaldı ❄️',
-          susReply: 'Tamam son bir kozum var, karı kazı da gör!'
+          okReply: 'Şansımı geri kazandım sayıyorum! Son bir kar testimiz kaldı ❄️',
+          susReply: 'Tamam son bir kozum var, karı kazı da gerçeği gör!'
         }
       ];
 
@@ -1742,11 +1743,11 @@
       const runawayBtn = document.getElementById('runaway-btn');
 
       const DODGE_EXCUSES = [
-        'Hop hop nereye basıyorsun?! İftira bu! 😤',
-        'Kar soğuktu, elim kaydı da kalp oldu diyorum ya! ❄️',
-        'Tamam belki %3,5 tatlılık payı olabilir ama yavşama değil! 🧐',
-        'Goca Yörük şahidimdir, basma o butona 😂',
-        'Dkkdkdkd bırak artık şu butonu, kabul et masumum 😎'
+        'Hop hop nereye basıyorsun?! Estağfurullah hiç yapar mıyım! 😤',
+        'Fırtınada donuyordum, elim kaydı da kalp oldu diyorum ya! ❄️',
+        'Tamam belki %3,5 tatlılık payı olabilir ama komiğim sadece! 🧐',
+        'Kafeye çağırmam bile Genshin güncellemesi içindi, basma şu butona 😂',
+        'Dkkdkdkd lanet olası şansımı kaybetmedim, kabul et masumum 😎'
       ];
       const DODGE_CATS = ['cat-shock', 'cat-angel', 'cat-cool', 'cat-shock', 'cat-lawyer'];
 
@@ -1860,24 +1861,24 @@
 
       const CANNON_ITEMS = {
         shades: [
-          { text: '😎 GÖZLÜK TAK', bg: '#FFD84D' },
-          { text: 'NE YAVŞAMASI 😎', bg: '#60A5FA' },
-          { text: 'COOL KEDİ 🐱', bg: '#C4B5FD' }
+          { text: 'NE YAVŞAMASI 😎', bg: '#FFD84D' },
+          { text: 'ESTAĞFURULLAH 🐱', bg: '#60A5FA' },
+          { text: 'HİÇ YAPAR MIYIM 😇', bg: '#C4B5FD' }
         ],
         laugh: [
           { text: 'DKKDKDKD 😂', bg: '#FFD84D' },
-          { text: 'SESLİ GÜLDÜM 😂', bg: '#FF6B6B' },
-          { text: 'YAVŞAMA DİYOM 🤣', bg: '#C4B5FD' }
+          { text: 'HAYIR YAVŞIYORSUN 🐱', bg: '#FF6B6B' },
+          { text: 'HİÇÇ 🤣', bg: '#C4B5FD' }
         ],
         snow: [
           { text: 'BAK HELE HELE ❄️', bg: '#60A5FA' },
           { text: 'KAR SANATI 🤍', bg: '#FFFFFF' },
-          { text: 'SOĞUKTU ELİM KAYDI ❄️', bg: '#C4B5FD' }
+          { text: 'ŞANSINI KAYBETTİN 😂', bg: '#C4B5FD' }
         ],
-        yoruk: [
-          { text: 'GOCA YÖRÜK 🧥', bg: '#4ADE80' },
-          { text: 'BİZİM BURDA GOCUK DENİR', bg: '#FFD84D' },
-          { text: 'BELGESEL TADINDA 🎥', bg: '#60A5FA' }
+        kafe: [
+          { text: 'GENSHİN GÜNCELLE ☕', bg: '#4ADE80' },
+          { text: 'BAHANEMİZ ÇOK 😎', bg: '#FFD84D' },
+          { text: 'KOMİĞİM SADECE 😇', bg: '#60A5FA' }
         ]
       };
 
