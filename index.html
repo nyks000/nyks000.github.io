@@ -3,1402 +3,1917 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#FDF2F8" />
-  <title>Sana Küçük Bir Özür Buketi 🌸💐</title>
-  <meta name="description" content="İşim olduğu için kusura bakma, seni üzmek hiç istemedim... Bu çiçeklerin hatrına barışalım mı? 🌸💖" />
+  <meta name="theme-color" content="#FFFBF2" />
+  <title>Ne Yavşaması Kardeşim Ya?! 😎🐱</title>
+  <meta name="description" content="Beren Hanım'ın ağır ithamlarına karşı gözlüklü kedili resmi savunma dosyası." />
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Three.js r128 -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <!-- Canvas Confetti -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            script: ['"Dancing Script"', 'cursive'],
-            fredoka: ['Fredoka', 'sans-serif'],
-            quicksand: ['Quicksand', 'sans-serif'],
-          },
-          boxShadow: {
-            'pink-glow': '0 18px 44px -10px rgba(236, 72, 153, 0.30), 0 6px 18px -4px rgba(251, 207, 232, 0.65)',
-            'soft-btn': '0 10px 25px -5px rgba(236, 72, 153, 0.45)',
-          }
-        }
-      }
-    };
-  </script>
-
   <style>
+    :root {
+      --bg-cream: #FFFBF2;
+      --ink: #1F2430;
+      --surface: #FFFFFF;
+      --yellow: #FFD84D;
+      --coral: #FF6B6B;
+      --mint: #4ADE80;
+      --sky: #60A5FA;
+      --lavender: #C4B5FD;
+      --muted: #5B6275;
+    }
+
     * {
-      -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
-      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
       margin: 0;
       padding: 0;
-      width: 100%;
       min-height: 100dvh;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle, rgba(31, 36, 48, 0.08) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 12% 18%, rgba(255, 216, 77, 0.25) 0%, transparent 32%),
+        radial-gradient(circle at 88% 82%, rgba(96, 165, 250, 0.22) 0%, transparent 36%),
+        radial-gradient(circle at 80% 14%, rgba(196, 181, 253, 0.22) 0%, transparent 30%);
+      background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
       overflow-x: hidden;
-      background:
-        radial-gradient(circle at 18% 12%, #FFFFFF 0%, transparent 45%),
-        radial-gradient(circle at 85% 20%, #FFE4F2 0%, transparent 50%),
-        radial-gradient(circle at 50% 85%, #FBCFE8 0%, transparent 60%),
-        linear-gradient(165deg, #FFF5F9 0%, #FCE7F3 52%, #FBD5EA 100%);
-      font-family: 'Quicksand', sans-serif;
-      color: #4A1530;
+      user-select: none;
     }
 
-    /* Ambient Glowing Aurora Orbs */
-    .aurora-orb {
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    /* Ambient background stickers */
+    .bg-decor {
       position: fixed;
-      border-radius: 9999px;
-      filter: blur(55px);
+      inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.55;
-      animation: auroraFloat 14s ease-in-out infinite alternate;
-    }
-    @keyframes auroraFloat {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(24px, -28px) scale(1.15); }
+      overflow: hidden;
     }
 
-    /* Frosted Pink Glass */
-    .pink-glass {
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1.5px solid rgba(255, 255, 255, 0.96);
+    .bg-float {
+      position: absolute;
+      opacity: 0.42;
+      animation: bgDrift 7s ease-in-out infinite alternate;
+      filter: drop-shadow(0 3px 0 rgba(31, 36, 48, 0.14));
     }
 
-    .pink-soft-arena {
-      background: linear-gradient(155deg, rgba(255, 245, 250, 0.92), rgba(252, 231, 243, 0.78));
-      border: 1.5px solid rgba(244, 114, 182, 0.35);
+    @keyframes bgDrift {
+      0% { transform: translateY(0) rotate(-6deg); }
+      100% { transform: translateY(-14px) rotate(8deg); }
     }
 
-    /* Intro Veil */
-    #intro-veil {
-      background:
-        radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.92), rgba(253, 230, 242, 0.84) 55%, rgba(251, 207, 232, 0.82) 100%);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #intro-veil.veil-closing {
-      opacity: 0;
-      transform: scale(1.06);
-      pointer-events: none;
-    }
-
-    @keyframes sealPulse {
-      0%, 100% { transform: scale(1) rotate(-2deg); box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.45); }
-      50% { transform: scale(1.07) rotate(2deg); box-shadow: 0 0 0 18px rgba(236, 72, 153, 0); }
-    }
-    .seal-breathe {
-      animation: sealPulse 2.3s ease-in-out infinite;
+    /* Main container */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 14px 14px 36px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    @keyframes forgiveGlow {
-      0%, 100% { box-shadow: 0 10px 25px -5px rgba(236, 72, 153, 0.45), 0 0 0 0 rgba(244, 114, 182, 0.55); }
-      50% { box-shadow: 0 14px 32px -4px rgba(236, 72, 153, 0.55), 0 0 0 10px rgba(244, 114, 182, 0); }
-    }
-    .forgive-pulse {
-      animation: forgiveGlow 2.2s infinite ease-in-out;
+    /* Top HUD */
+    .hud-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 0 5px 0 var(--ink);
+      padding: 8px 12px;
+      position: sticky;
+      top: 10px;
+      z-index: 30;
     }
 
-    /* Music Equalizer Bars */
-    .eq-bar {
-      width: 3.5px;
-      height: 14px;
+    .hud-left {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .hud-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .step-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .step-pill {
+      width: 24px;
+      height: 8px;
       border-radius: 999px;
-      background: linear-gradient(to top, #DB2777, #F472B6);
-      transform-origin: bottom;
-      animation: eqDance 0.85s infinite ease-in-out alternate;
-    }
-    .eq-paused .eq-bar {
-      animation-play-state: paused;
-      transform: scaleY(0.35);
-      opacity: 0.45;
-    }
-    @keyframes eqDance {
-      0% { transform: scaleY(0.28); opacity: 0.6; }
-      100% { transform: scaleY(1.1); opacity: 1; }
+      border: 2px solid var(--ink);
+      background: #EFECE6;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    /* Ambient Falling Petals */
-    .ambient-petal {
-      position: fixed;
+    .step-pill.active {
+      width: 34px;
+      background: var(--yellow);
+    }
+
+    .step-pill.done {
+      background: var(--mint);
+    }
+
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .hud-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      background: var(--lavender);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .sound-btn {
+      width: 38px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--yellow);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      box-shadow: 0 3px 0 var(--ink);
+      cursor: pointer;
+      font-size: 1.05rem;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease;
+    }
+
+    .sound-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .sound-btn.muted {
+      background: #E5E7EB;
+    }
+
+    /* Die-Cut Sticker Card */
+    .sticker-card {
+      position: relative;
+      background: var(--surface);
+      border: 3px solid var(--ink);
+      border-radius: 24px;
+      box-shadow: 0 7px 0 var(--ink);
+      padding: 20px 18px;
+      animation: cardPopIn 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes cardPopIn {
+      0% { opacity: 0; transform: translateY(16px) scale(0.95) rotate(-1deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    }
+
+    .stage {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stage.active {
+      display: flex;
+    }
+
+    /* Sticker Tape / Tag */
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 5px 12px;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: 0 3px 0 var(--ink);
+      background: var(--yellow);
+    }
+
+    .tag-sky { background: var(--sky); color: #fff; text-shadow: 0 1px 0 var(--ink); }
+    .tag-coral { background: var(--coral); color: #fff; }
+    .tag-mint { background: var(--mint); }
+    .tag-lavender { background: var(--lavender); }
+
+    /* Buttons */
+    .btn {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.2;
+      padding: 13px 16px;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 0 5px 0 var(--ink);
+      cursor: pointer;
+      color: var(--ink);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      filter: brightness(1.03);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .btn:disabled {
+      opacity: 0.62;
+      cursor: default;
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .btn-yellow { background: var(--yellow); }
+    .btn-mint { background: var(--mint); }
+    .btn-coral { background: var(--coral); color: #FFFFFF; }
+    .btn-sky { background: var(--sky); color: #FFFFFF; }
+    .btn-lavender { background: var(--lavender); }
+
+    .btn-full { width: 100%; }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 400px) {
+      .btn-row { grid-template-columns: 1fr; }
+    }
+
+    /* Cat Sticker Stage */
+    .cat-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 4px 0 2px;
+      min-height: 158px;
+    }
+
+    .cat-sticker-wrap {
+      width: 158px;
+      height: 158px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cat-sticker-wrap:active {
+      transform: scale(0.92) rotate(-4deg);
+    }
+
+    .cat-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 6px 0 rgba(31, 36, 48, 0.22));
+    }
+
+    /* Cat SVG Animations */
+    .anim-float {
+      animation: catBob 2.6s ease-in-out infinite;
+    }
+    @keyframes catBob {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+
+    .anim-shades-drop {
+      animation: shadesDrop 0.85s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+    }
+    @keyframes shadesDrop {
+      0% { transform: translateY(-48px) rotate(-12deg) scale(1.1); opacity: 0; }
+      65% { transform: translateY(4px) rotate(2deg) scale(1); opacity: 1; }
+      100% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 1; }
+    }
+
+    .anim-glint {
+      animation: glintSweep 2.8s ease-in-out infinite;
+    }
+    @keyframes glintSweep {
+      0%, 60% { transform: translateX(-28px); opacity: 0; }
+      75% { opacity: 0.9; }
+      100% { transform: translateX(34px); opacity: 0; }
+    }
+
+    .anim-shock {
+      animation: catJitter 0.38s ease-in-out infinite alternate;
+    }
+    @keyframes catJitter {
+      0% { transform: translate(-2px, 0) rotate(-3deg); }
+      100% { transform: translate(2px, -3px) rotate(3deg); }
+    }
+
+    .anim-sweat {
+      animation: sweatDrop 1.2s ease-in infinite;
+    }
+    @keyframes sweatDrop {
+      0% { transform: translateY(0); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(14px); opacity: 0; }
+    }
+
+    .anim-halo {
+      animation: haloFloat 1.8s ease-in-out infinite alternate;
+    }
+    @keyframes haloFloat {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-5px) scale(1.05); }
+    }
+
+    .anim-dance {
+      animation: catDance 0.65s ease-in-out infinite alternate;
+      transform-origin: center bottom;
+    }
+    @keyframes catDance {
+      0% { transform: translateY(0) rotate(-6deg) scale(1, 1); }
+      50% { transform: translateY(-10px) rotate(0deg) scale(0.97, 1.04); }
+      100% { transform: translateY(0) rotate(6deg) scale(1.02, 0.98); }
+    }
+
+    .anim-paw-wave {
+      animation: pawWave 1.1s ease-in-out infinite alternate;
+      transform-origin: 138px 136px;
+    }
+    @keyframes pawWave {
+      0% { transform: rotate(-6deg); }
+      100% { transform: rotate(10deg); }
+    }
+
+    /* WhatsApp Quote Mini Sticker */
+    .wa-quote-sticker {
+      background: #131B20;
+      color: #E9EDEF;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 10px 12px;
+      box-shadow: 0 4px 0 var(--ink);
+      transform: rotate(-1.1deg);
+      font-size: 0.88rem;
+    }
+
+    .wa-quoted-box {
+      background: #1D282F;
+      border-left: 4px solid #F97316;
+      border-radius: 8px;
+      padding: 6px 9px;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+      color: #CBD5E1;
+    }
+
+    .wa-quoted-sender {
+      color: #FB923C;
+      font-weight: 800;
+      font-size: 0.74rem;
+      display: block;
+      margin-bottom: 1px;
+    }
+
+    .wa-reply-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .wa-time {
+      font-size: 0.7rem;
+      color: #8696A0;
+      flex-shrink: 0;
+    }
+
+    /* Speech Bubble */
+    .speech-bubble {
+      position: relative;
+      background: #FFF7D6;
+      border: 2.5px solid var(--ink);
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.45;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 16px;
+      height: 16px;
+      background: #FFF7D6;
+      border-left: 2.5px solid var(--ink);
+      border-top: 2.5px solid var(--ink);
+    }
+
+    .protest-box {
+      background: #FFE4E6;
+      border: 2.5px dashed var(--ink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-align: center;
+      display: none;
+      animation: cardPopIn 0.25s ease;
+    }
+    .protest-box.show { display: block; }
+
+    /* Innocence Meter */
+    .meter-card {
+      background: var(--surface);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 0 5px 0 var(--ink);
+      padding: 12px 14px;
+    }
+
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 7px;
+    }
+
+    .meter-track {
+      height: 18px;
+      background: #F3EFE6;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 50%;
+      border-radius: 999px;
+      background: var(--yellow);
+      border-right: 2px solid var(--ink);
+      transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
+    }
+
+    /* Rubber Stamp */
+    .stamp-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 5px 12px;
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      box-shadow: 0 3px 0 var(--ink);
+      transform: rotate(9deg) scale(0);
+      opacity: 0;
       pointer-events: none;
-      z-index: 2;
-      animation: petalFall linear infinite;
-    }
-    @keyframes petalFall {
-      0% { transform: translateY(-8vh) translateX(0) rotate(0deg) scale(0.85); opacity: 0; }
-      15% { opacity: 0.85; }
-      85% { opacity: 0.85; }
-      100% { transform: translateY(108vh) translateX(42px) rotate(320deg) scale(1.05); opacity: 0; }
+      z-index: 5;
     }
 
-    /* Burst Flowers (Opening, Tap, Dodge Smoke) */
-    .flower-burst {
+    .stamp-badge.stamped {
+      animation: stampSlam 0.38s cubic-bezier(0.22, 1.55, 0.36, 1) forwards;
+    }
+
+    @keyframes stampSlam {
+      0% { transform: rotate(20deg) scale(2.1); opacity: 0; }
+      70% { transform: rotate(7deg) scale(0.92); opacity: 1; }
+      100% { transform: rotate(9deg) scale(1); opacity: 1; }
+    }
+
+    .stamp-ok { background: var(--mint); color: var(--ink); }
+    .stamp-sus { background: var(--coral); color: #fff; }
+
+    /* Scratch Canvas Arena */
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      height: 235px;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 5px 0 var(--ink);
+      background: linear-gradient(145deg, #EFF6FF 0%, #FFE4E6 100%);
+    }
+
+    .scratch-under {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .scratch-under-cat {
+      width: 112px;
+      height: 112px;
+    }
+
+    .scratch-ribbon {
+      background: var(--yellow);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      z-index: 4;
+      transition: opacity 0.55s ease;
+    }
+
+    #scratch-canvas.cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scratch-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .mini-link-btn {
+      background: none;
+      border: none;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: #2563EB;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    /* Runaway Button Arena */
+    .dodge-arena {
+      position: relative;
+      width: 100%;
+      height: 155px;
+      overflow: hidden;
+      background: repeating-linear-gradient(
+        -45deg,
+        #F8FAFC,
+        #F8FAFC 12px,
+        #F1F5F9 12px,
+        #F1F5F9 24px
+      );
+      border: 2.5px dashed var(--ink);
+      border-radius: 18px;
+      margin-top: 4px;
+    }
+
+    #runaway-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: auto;
+      min-width: 220px;
+      max-width: calc(100% - 16px);
+      white-space: nowrap;
+      transition: left 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 3;
+    }
+
+    /* Final Certificate */
+    .certificate-box {
+      position: relative;
+      background: #FFFDF7;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: inset 0 0 0 4px var(--yellow), 0 5px 0 var(--ink);
+      text-align: center;
+    }
+
+    .cert-header {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--yellow);
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .cert-verdict {
+      font-weight: 800;
+      font-size: 0.98rem;
+      background: #DCFCE7;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+    }
+
+    .cannon-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    /* Tap-to-spawn floating stickers */
+    .spawned-sticker {
       position: fixed;
       pointer-events: none;
       z-index: 9999;
-      left: 0;
-      top: 0;
-      animation: burstFly var(--dur, 1.15s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transform: translate(-50%, -50%);
+      animation: stickerBurst 0.95s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
     }
-    @keyframes burstFly {
+
+    .spawned-badge {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 5px 11px;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: 0 3px 0 var(--ink), 0 0 0 3px #FFFFFF;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    @keyframes stickerBurst {
       0% {
         opacity: 0;
-        transform: translate(calc(var(--sx) - 50%), calc(var(--sy) - 50%)) scale(0.25) rotate(0deg);
+        transform: translate(-50%, -50%) scale(0.35) rotate(var(--rot-start, -14deg));
       }
-      18% {
+      22% {
         opacity: 1;
-        transform: translate(calc(var(--sx) + var(--dx) * 0.35 - 50%), calc(var(--sy) + var(--dy) * 0.35 - 50%)) scale(1.2) rotate(var(--rot));
+        transform: translate(-50%, -78%) scale(1.14) rotate(var(--rot-mid, 8deg));
       }
       100% {
         opacity: 0;
-        transform: translate(calc(var(--sx) + var(--dx) - 50%), calc(var(--sy) + var(--dy) - 50%)) scale(0.75) rotate(calc(var(--rot) * 2));
+        transform: translate(calc(-50% + var(--drift-x, 0px)), -145%) scale(0.92) rotate(var(--rot-end, -6deg));
       }
     }
 
-    /* Tap Float Bubble */
-    .tap-flower {
-      position: fixed;
-      pointer-events: none;
-      z-index: 9998;
-      animation: tapBloom 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .tap-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
     }
-    @keyframes tapBloom {
-      0% { opacity: 0; transform: translate(-50%, -20%) scale(0.3) rotate(-15deg); }
-      28% { opacity: 1; transform: translate(-50%, -65%) scale(1.22) rotate(8deg); }
-      100% { opacity: 0; transform: translate(-50%, -140%) scale(0.85) rotate(22deg); }
-    }
-
-    /* Three.js Stage */
-    #three-stage-wrapper {
-      position: relative;
-      width: 100%;
-      height: 365px;
-      touch-action: pan-y;
-      background: radial-gradient(circle at 50% 52%, rgba(244, 114, 182, 0.16) 0%, rgba(251, 207, 232, 0.08) 52%, transparent 74%);
-      border-radius: 24px;
-    }
-    @media (min-width: 640px) {
-      #three-stage-wrapper {
-        height: 395px;
-      }
-    }
-    #three-container {
-      width: 100%;
-      height: 100%;
-      cursor: grab;
-    }
-    #three-container:active {
-      cursor: grabbing;
-    }
-
-    /* VIP Cinema Ticket Perforations */
-    .ticket-card {
-      position: relative;
-      background: linear-gradient(135deg, #FFF8FB 0%, #FCE7F3 55%, #FDF2F8 100%);
-      border: 2px dashed rgba(236, 72, 153, 0.48);
-    }
-    .ticket-notch-left, .ticket-notch-right {
-      position: absolute;
-      top: 50%;
-      width: 22px;
-      height: 22px;
-      border-radius: 9999px;
-      background: #FDF2F8;
-      border: 1.5px solid rgba(236, 72, 153, 0.35);
-      transform: translateY(-50%);
-    }
-    .ticket-notch-left { left: -12px; }
-    .ticket-notch-right { right: -12px; }
-
-    /* Ticket Confirmed Stamp */
-    @keyframes stampDrop {
-      0% { opacity: 0; transform: scale(2.1) rotate(-14deg); }
-      70% { opacity: 1; transform: scale(0.92) rotate(-5deg); }
-      100% { opacity: 1; transform: scale(1) rotate(-6deg); }
-    }
-    .stamp-active {
-      animation: stampDrop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .pt-safe { padding-top: max(10px, env(safe-area-inset-top)); }
-    .pb-safe { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
   </style>
 </head>
-<body class="relative">
-
-  <!-- Background Soft Aurora Blobs & Ambient Petals -->
-  <div class="aurora-orb w-64 h-64 bg-pink-300/60 -top-16 -left-16"></div>
-  <div class="aurora-orb w-72 h-72 bg-rose-300/50 top-1/3 -right-20" style="animation-delay: -5s;"></div>
-  <div class="aurora-orb w-64 h-64 bg-fuchsia-200/60 bottom-0 left-1/4" style="animation-delay: -9s;"></div>
-  <div id="ambient-petals" class="fixed inset-0 pointer-events-none overflow-hidden z-[1]"></div>
-
-  <!-- Local Chorus Audio ("Nikah masasına oturdun işte...") -->
-  <audio id="nikah-audio" src="nikah-masasi.mp3" preload="auto" loop playsinline></audio>
-
-  <!-- INTRO VEIL (Unlocks mobile autoplay cleanly on tap & blossoms immediately) -->
-  <div id="intro-veil" role="button" tabindex="0" aria-label="Sürprizi Aç" class="fixed inset-0 z-50 flex items-center justify-center p-5 cursor-pointer">
-    <div class="pink-glass rounded-[34px] max-w-sm w-full p-6 sm:p-7 text-center shadow-pink-glow border-2 border-pink-200 space-y-5 relative overflow-hidden">
-      <div class="absolute -top-6 -right-6 text-5xl opacity-25 rotate-12 pointer-events-none">🌸</div>
-      <div class="absolute -bottom-5 -left-5 text-5xl opacity-25 -rotate-12 pointer-events-none">🌷</div>
-
-      <div class="flex justify-center">
-        <div class="seal-breathe w-24 h-24 rounded-full bg-gradient-to-tr from-pink-500 via-rose-400 to-pink-300 flex items-center justify-center text-5xl shadow-lg border-4 border-white">
-          💐
-        </div>
-      </div>
-
-      <div class="space-y-2">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100 text-pink-700 font-fredoka text-[11px] font-bold tracking-wide">
-          <span>💌</span>
-          <span>Sana Özel Minik Bir Özür Paketi</span>
-          <span>🌸</span>
-        </span>
-        <h1 class="font-script text-4xl font-bold text-pink-700 leading-tight">
-          Kapıda Çiçeklerin Var...
-        </h1>
-        <p class="text-xs sm:text-sm text-pink-900/80 font-semibold leading-relaxed">
-          İşim olduğu için seni ihmal ettiğimde içim hiç rahat etmedi. Küçük bir sürpriz hazırladım; <b>sesini açmayı unutma</b>, dokunduğun an başlıyor! 🔊✨
-        </p>
-      </div>
-
-      <button id="open-surprise-btn" type="button" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-500 text-white font-fredoka font-bold text-base shadow-soft-btn active:scale-95 transition-transform flex items-center justify-center gap-2">
-        <span>🌸</span>
-        <span>Dokun ve Sürprizi Aç</span>
-        <span>💐</span>
-      </button>
-
-      <p class="text-[11px] text-pink-500 font-fredoka font-medium">
-        👆 Ekrana dokununca müzik ve çiçekler açılacak
-      </p>
-    </div>
+<body>
+  <!-- Decorative floating background stickers -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="bg-float" style="top: 8%; left: 6%; font-size: 26px;">🐾</span>
+    <span class="bg-float" style="top: 18%; right: 8%; font-size: 24px; animation-delay: 1s;">😎</span>
+    <span class="bg-float" style="top: 48%; left: 4%; font-size: 22px; animation-delay: 2s;">❄️</span>
+    <span class="bg-float" style="top: 66%; right: 6%; font-size: 26px; animation-delay: 0.7s;">✨</span>
+    <span class="bg-float" style="bottom: 10%; left: 10%; font-size: 24px; animation-delay: 1.6s;">🐱</span>
   </div>
 
-  <!-- STICKY MUSIC & LIVE LYRICS HEADER -->
-  <header class="sticky top-0 z-40 pt-safe px-3 sm:px-4 pb-2">
-    <div class="max-w-md mx-auto pink-glass rounded-2xl px-3 py-2 shadow-sm border border-pink-200/90 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div id="eq-wrap" class="eq-paused flex items-end gap-[3px] h-4 shrink-0 px-1">
-          <span class="eq-bar" style="animation-delay: 0s;"></span>
-          <span class="eq-bar" style="animation-delay: 0.2s;"></span>
-          <span class="eq-bar" style="animation-delay: 0.4s;"></span>
-          <span class="eq-bar" style="animation-delay: 0.15s;"></span>
+  <main class="app-shell">
+    <!-- Persistent Top Mini HUD -->
+    <header class="hud-bar">
+      <div class="hud-left">
+        <div class="hud-title">📂 Beren vs. Masumiyet</div>
+        <div class="step-pills" aria-label="İlerleme">
+          <span class="step-pill active" id="pill-0"></span>
+          <span class="step-pill" id="pill-1"></span>
+          <span class="step-pill" id="pill-2"></span>
+          <span class="step-pill" id="pill-3"></span>
         </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-1 text-[10px] font-fredoka font-bold text-pink-500 uppercase tracking-wider truncate">
-            <span>🎹</span>
-            <span class="truncate">Ümit Besen – Nikah Masası</span>
+      </div>
+      <div class="hud-right">
+        <div class="hud-chip" id="sticker-count-chip" title="Fırlatılan Sticker">🐱 <span id="sticker-count">0</span></div>
+        <button type="button" class="sound-btn" id="sound-toggle-btn" aria-label="Sesi aç veya kapat">🔊</button>
+      </div>
+    </header>
+
+    <!-- STAGE 0: AÇILIŞ -->
+    <section class="stage active" id="stage-0">
+      <div class="sticker-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <span class="tag-pill tag-coral">🚨 ACİL SAVUNMA DOSYASI</span>
+          <span class="tag-pill tag-lavender">No: #DKKDKD</span>
+        </div>
+
+        <div class="cat-stage">
+          <div class="cat-sticker-wrap" id="stage0-cat" title="Tıkla!"></div>
+        </div>
+
+        <div class="wa-quote-sticker" style="margin: 6px 0 14px;">
+          <div class="wa-quoted-box">
+            <span class="wa-quoted-sender">Siz</span>
+            <span>🖼️ Ne güzel yapmışım bak hele hele ❄️🤍</span>
           </div>
-          <p id="live-lyric" class="text-xs font-fredoka font-semibold text-pink-800 truncate">
-            🎵 "Nikah masasına oturdun işteee..." 💐
-          </p>
+          <div class="wa-reply-line">
+            <span>La yavsama diyom dkkdkdkd</span>
+            <span class="wa-time">06:21</span>
+          </div>
+        </div>
+
+        <div class="speech-bubble" id="stage0-bubble">
+          Beren Hanım, <strong>'la yavşama diyom'</strong> diyerek masum bir vatandaşı ağır zan altında bırakmışsınız. <strong>Ne yavşaması kardeşim ya?! 😎</strong>
+        </div>
+
+        <div class="protest-box" id="stage0-protest" style="margin-top:10px;"></div>
+
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+          <button type="button" class="btn btn-yellow btn-full" id="start-defense-btn">
+            Savunmanı Dinliyorum Bakalım 🤨
+          </button>
+          <button type="button" class="btn btn-coral btn-full" id="stage0-accuse-btn">
+            Yok Ya Yavşadın İşte 😂
+          </button>
         </div>
       </div>
-
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="replay-chorus-btn" type="button" title="Nakaratı Baştan Çal" class="px-2.5 py-1.5 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-700 font-fredoka font-semibold text-[11px] active:scale-95 transition-all flex items-center gap-1">
-          <span>🔁</span>
-          <span class="hidden sm:inline">Nakarat</span>
-        </button>
-        <button id="mute-btn" type="button" title="Sesi Aç / Kapat" class="w-8 h-8 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 flex items-center justify-center text-sm active:scale-90 transition-all">
-          🔊
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- MAIN CONTENT -->
-  <main id="main-content" class="relative z-10 w-full max-w-md mx-auto px-3.5 sm:px-4 pb-safe space-y-4 transition-all duration-700 opacity-0 translate-y-4">
-
-    <!-- SECTION 1: THREE.JS 3D BLOOMING PINK BOUQUET -->
-    <section class="pink-glass rounded-[32px] p-4 shadow-pink-glow relative overflow-hidden">
-      <div class="text-center space-y-1">
-        <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-pink-100 border border-pink-200 text-[11px] font-fredoka font-bold text-pink-700">
-          <span>🌹</span>
-          <span>Sana Özel Kırmızı &amp; Pembe Gül Buketi</span>
-          <span>✨</span>
-        </span>
-        <h2 class="font-script text-3xl sm:text-4xl font-bold text-pink-700 leading-tight">
-          Çiçeğim, Kusura Bakma...
-        </h2>
-      </div>
-
-      <!-- Flower Speech Bubble -->
-      <div class="relative z-20 mx-auto max-w-[95%] mt-2">
-        <div id="flower-speech-box" class="bg-white/95 border-2 border-pink-200 rounded-2xl px-3.5 py-2 text-center shadow-sm transition-transform duration-200">
-          <p id="flower-speech" class="text-xs font-fredoka font-semibold text-pink-700 leading-snug">
-            "Bu kırmızı ve pembe güller senin gülüşün gibi açsın diye... Kederimden arkada Nikah Masası bile açtım bak! 🌹🌸🎹"
-          </p>
-        </div>
-        <div class="w-3 h-3 bg-white border-r-2 border-b-2 border-pink-200 rotate-45 mx-auto -mt-1.5"></div>
-      </div>
-
-      <!-- 3D Canvas Stage -->
-      <div id="three-stage-wrapper" class="-my-1">
-        <div id="three-container"></div>
-      </div>
-
-      <!-- 3D Action Controls -->
-      <div class="flex items-center justify-center gap-2 pt-1">
-        <button id="shower-flowers-btn" type="button" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-400 to-fuchsia-500 text-white font-fredoka font-semibold text-xs shadow-sm active:scale-95 transition-transform flex items-center gap-1.5">
-          <span>🌸</span>
-          <span>Çiçek Yağdır &amp; Yeniden Açtır</span>
-        </button>
-      </div>
-      <p class="text-[10px] text-center text-pink-500/80 font-semibold mt-1.5">
-        👆 3D buketi parmağınla çevirebilir, üstüne dokunup yaprak uçurabilirsin
-      </p>
+      <div class="tap-hint">İpucu: Ekranda istediğin yere dokun, sticker patlasın! ✨</div>
     </section>
 
-    <!-- SECTION 2: SINCERE APOLOGY & RUNAWAY TRIP BUTTON / RECONCILIATION CELEBRATION -->
-    <section id="apology-card" class="pink-glass rounded-[32px] p-5 shadow-pink-glow border-2 border-pink-200/95 relative overflow-hidden">
-
-      <!-- STATE A: QUESTION & RUNAWAY BUTTON -->
-      <div id="question-view" class="space-y-4 text-center">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 text-rose-700 font-fredoka text-[11px] font-bold">
-          <span>🥺</span>
-          <span>Özür Buketi &amp; Barışma Teklifi</span>
-          <span>🌸</span>
+    <!-- STAGE 1: İNTERAKTİF KANIT KARTLARI -->
+    <section class="stage" id="stage-1">
+      <div class="meter-card">
+        <div class="meter-head">
+          <span>⚖️ Masumiyet Ölçer</span>
+          <span id="meter-label">50% — Şüpheli Bakış 🤨</span>
         </div>
-
-        <h3 class="font-fredoka text-xl sm:text-2xl font-bold text-pink-900 leading-snug">
-          İşim Olduğu İçin Kusura Bakma... <br />
-          <span class="text-pink-600">Seni Üzmek Hiç İstemedim 🥺💗</span>
-        </h3>
-
-        <p class="text-xs sm:text-[13px] text-pink-900/80 font-semibold leading-relaxed max-w-sm mx-auto">
-          Gerçekten işim olduğu ve koşturmacaya daldığım için öyle oldu; yoksa seni üzmek ya da kırmak isteyeceğim en son şey bile değil... Sensiz kalınca efkârdan arkada Ümit Besen açtım bak! 🎹🌸 Bu çiçeklerin hatrına küslüğü bitirip barışalım mı?
-        </p>
-
-        <!-- Dodge Counter Badge -->
-        <div id="dodge-badge" class="hidden items-center justify-center">
-          <span class="px-3.5 py-1 rounded-full bg-rose-100 border border-rose-300 text-[11px] font-fredoka font-bold text-rose-700">
-            🙈 Kaçan Trip Denemesi: <span id="dodge-count">0</span>
-          </span>
-        </div>
-
-        <!-- Choice Arena -->
-        <div id="choice-arena" class="relative w-full min-h-[225px] rounded-3xl pink-soft-arena p-4 flex flex-col items-center justify-start gap-4 overflow-hidden">
-          <!-- POSITIVE BUTTON -->
-          <button id="forgive-btn" type="button" class="forgive-pulse relative z-20 w-full max-w-[310px] py-3.5 px-4 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-500 text-white font-fredoka font-bold text-xs sm:text-sm transition-transform duration-300 active:scale-95 flex items-center justify-center gap-2 leading-snug">
-            <span class="text-base shrink-0">🎬</span>
-            <span id="forgive-btn-text">Tamam Barıştık, Yarın Görüntülü Film İzleriz! 🍿💖</span>
-          </button>
-
-          <!-- UNCLICKABLE RUNAWAY TRIP BUTTON -->
-          <button id="trip-btn" type="button" tabindex="-1" aria-disabled="true" class="z-30 py-2.5 px-5 rounded-2xl bg-white text-rose-600 border-2 border-rose-200 font-fredoka font-semibold text-xs sm:text-[13px] shadow-sm transition-all duration-150 flex items-center justify-center gap-1.5 whitespace-nowrap">
-            <span>😤</span>
-            <span id="trip-btn-text">Hayır, Trip Atacağım!</span>
-          </button>
+        <div class="meter-track">
+          <div class="meter-fill" id="meter-fill"></div>
         </div>
       </div>
 
-      <!-- STATE B: CELEBRATION & MOVIE NIGHT TICKET -->
-      <div id="celebration-view" class="hidden space-y-4 text-center py-1">
-        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-fredoka text-xs font-bold">
-          <span>🥳</span>
-          <span>BARIŞMA &amp; FİLM GECESİ ONAYLANDI!</span>
-          <span>💖</span>
+      <div class="sticker-card" id="evidence-card">
+        <div class="stamp-badge" id="evidence-stamp"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+          <span class="tag-pill tag-sky" id="evidence-counter">Kanıt 1 / 3</span>
+          <span class="tag-pill" id="evidence-topic-pill">🧥 Kültürel Sohbet</span>
         </div>
 
-        <h3 class="font-script text-4xl font-bold text-pink-700 leading-tight">
-          Yaşasın Barıştık! <span class="font-fredoka not-italic text-2xl align-middle">🥰💐</span>
-        </h3>
+        <h2 id="evidence-title" style="margin: 8px 0 4px; font-size: 1.28rem;"></h2>
 
-        <p class="text-xs sm:text-[13px] text-pink-900/85 font-semibold leading-relaxed">
-          Biliyordum o güzel kalbinin beni affedeceğini! 🌸 Seni üzdüğüm her anı telafi edeceğim. Sözümüz söz: <b>yarın mısırını, çayını hazırla; görüntülü aramada birlikte film izliyoruz!</b> 🎬🍿💗
+        <div class="cat-stage" style="min-height:146px;">
+          <div class="cat-sticker-wrap" id="evidence-cat" style="width:146px; height:146px;"></div>
+        </div>
+
+        <div class="speech-bubble" id="evidence-text"></div>
+
+        <div class="protest-box" id="evidence-reaction" style="margin-top:10px; background:#ECFEFF;"></div>
+
+        <div class="btn-row" id="evidence-vote-row" style="margin-top:14px;">
+          <button type="button" class="btn btn-mint" id="vote-ok-btn"></button>
+          <button type="button" class="btn btn-coral" id="vote-sus-btn"></button>
+        </div>
+
+        <button type="button" class="btn btn-yellow btn-full" id="next-evidence-btn" style="display:none; margin-top:12px;">
+          Sonraki Kanıt →
+        </button>
+      </div>
+    </section>
+
+    <!-- STAGE 2: KAR KAZIMA MİNİ OYUNU -->
+    <section class="stage" id="stage-2">
+      <div class="sticker-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <span class="tag-pill tag-sky">❄️ İNTERAKTİF KANIT</span>
+          <span class="tag-pill tag-lavender">Kar Testi</span>
+        </div>
+
+        <h2 style="margin: 4px 0 6px; font-size: 1.25rem;">Madem Beğenmedin, Kazı da Gör! ❄️</h2>
+        <p style="margin: 0 0 12px; font-size: 0.94rem; font-weight: 700; color: var(--muted);">
+          Parmağınla karı kazı bakalım altından ne çıkacak?
         </p>
 
-        <!-- VIP Cinema Ticket Card -->
-        <div id="vip-ticket" class="ticket-card rounded-3xl p-4 sm:p-5 text-center space-y-3 shadow-sm">
-          <div class="ticket-notch-left"></div>
-          <div class="ticket-notch-right"></div>
-
-          <div class="flex items-center justify-between text-[11px] font-fredoka font-bold text-pink-600 border-b border-dashed border-pink-300 pb-2">
-            <span>🎟️ VIP GÖRÜNTÜLÜ FİLM BİLETİ</span>
-            <span>2 KİŞİLİK ÖZEL ✨</span>
-          </div>
-
-          <p class="text-xs font-fredoka font-bold text-pink-800">
-            Yarın hangi tarz film izleyelim? Seç bakalım 👇
-          </p>
-
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-genre="💕 Romantik Komedi" class="genre-btn py-2.5 px-2 rounded-xl bg-white/90 border border-pink-200 text-pink-700 font-fredoka font-semibold text-xs active:scale-95 transition-all">
-              💕 Romantik Komedi
-            </button>
-            <button type="button" data-genre="😂 Bol Kahkahalı Komedi" class="genre-btn py-2.5 px-2 rounded-xl bg-white/90 border border-pink-200 text-pink-700 font-fredoka font-semibold text-xs active:scale-95 transition-all">
-              😂 Komedi
-            </button>
-            <button type="button" data-genre="😱 Korku & Gerilim" class="genre-btn py-2.5 px-2 rounded-xl bg-white/90 border border-pink-200 text-pink-700 font-fredoka font-semibold text-xs active:scale-95 transition-all">
-              😱 Korku / Gerilim
-            </button>
-            <button type="button" data-genre="✨ Animasyon / Fantastik" class="genre-btn py-2.5 px-2 rounded-xl bg-white/90 border border-pink-200 text-pink-700 font-fredoka font-semibold text-xs active:scale-95 transition-all">
-              ✨ Animasyon
-            </button>
-          </div>
-
-          <div id="ticket-stamp" class="hidden pt-1">
-            <div class="inline-block px-4 py-1.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-700 font-fredoka font-bold text-xs tracking-wide stamp-active">
-              ✅ RANDEVU ONAYLANDI 💖
+        <div class="scratch-wrapper" id="scratch-wrapper">
+          <div class="scratch-under">
+            <div class="scratch-under-cat" id="scratch-cat"></div>
+            <div class="scratch-ribbon">Tamam tamam... azıcık güzel yapmışım kabul et 😎🤍</div>
+            <div style="font-size:0.84rem; font-weight:800; color:var(--muted);">
+              Yine de ne yavşaması kardeşim ya!
             </div>
-            <p id="ticket-result-msg" class="text-xs font-fredoka font-semibold text-pink-700 mt-2 leading-snug"></p>
           </div>
+          <canvas id="scratch-canvas"></canvas>
         </div>
 
-        <button id="rebloom-celebration-btn" type="button" class="px-4 py-2 rounded-2xl bg-pink-100 hover:bg-pink-200 text-pink-700 font-fredoka font-semibold text-xs active:scale-95 transition-all inline-flex items-center gap-1.5">
-          <span>🌸</span>
-          <span>Kutlama Çiçeklerini Tekrar Açtır</span>
+        <div class="scratch-meta" style="margin-top:10px;">
+          <span id="scratch-percent-label">Kazınan kar: %0</span>
+          <button type="button" class="mini-link-btn" id="melt-snow-btn">Karı hemen erit ☀️</button>
+        </div>
+
+        <div class="meter-track" style="margin-top:6px; height:12px;">
+          <div class="meter-fill" id="scratch-progress-fill" style="width:0%; background:var(--sky);"></div>
+        </div>
+
+        <button type="button" class="btn btn-yellow btn-full" id="to-verdict-btn" style="display:none; margin-top:14px;">
+          Final Kararına Geç ⚖️ →
         </button>
       </div>
     </section>
 
-    <footer class="text-center text-[11px] font-fredoka font-semibold text-pink-600/80 pb-2">
-      💐 Biraz pembe, biraz çiçek, arkada Ümit Besen ve kocaman bir özür... 💗
-    </footer>
+    <!-- STAGE 3: FİNAL KARAR & KAÇAN BUTON -->
+    <section class="stage" id="stage-3">
+      <div class="sticker-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+          <span class="tag-pill tag-lavender">⚖️ BÜYÜK JÜRİ KARARI</span>
+          <span class="tag-pill tag-mint" id="verdict-score-tag">Skor: 50%</span>
+        </div>
+
+        <div class="cat-stage" style="min-height:146px;">
+          <div class="cat-sticker-wrap" id="verdict-cat" style="width:146px; height:146px;"></div>
+        </div>
+
+        <p id="verdict-recap" style="margin: 0 0 10px; text-align:center; font-weight:800; font-size:0.9rem; color:var(--muted);"></p>
+
+        <div class="speech-bubble" id="verdict-question">
+          Son Karar Senin Beren: Bu tamamen masum bir <strong>'bak hele hele'</strong> paylaşımı mıydı?
+        </div>
+
+        <div class="protest-box" id="dodge-excuse-box" style="margin-top:10px;"></div>
+
+        <div style="margin-top:14px; display:flex; flex-direction:column; gap:10px;">
+          <button type="button" class="btn btn-mint btn-full" id="innocent-btn">
+            Evet, masumsun kardeşim 😎
+          </button>
+
+          <div class="dodge-arena" id="dodge-arena">
+            <button type="button" class="btn btn-coral" id="runaway-btn">
+              Yok ya, bildiğin yavşadın 😂
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: FİNAL KUTLAMA & STICKER FIRLATMA PANELİ -->
+    <section class="stage" id="stage-4">
+      <div class="sticker-card">
+        <div style="display:flex; justify-content:center; margin-bottom:6px;">
+          <span class="tag-pill tag-mint">🏆 DOSYA KAPANDI!</span>
+        </div>
+
+        <div class="cat-stage" style="min-height:152px;">
+          <div class="cat-sticker-wrap" id="final-cat"></div>
+        </div>
+
+        <div class="certificate-box">
+          <div class="cert-header" id="cert-title">RESMİ BERAAT & KARDEŞLİK BELGESİ</div>
+          <div class="cert-verdict" id="cert-verdict-line">
+            Ne yavşaması kardeşim ya — %100 Masum & Sanatsever (Beren Onaylı ✅)
+          </div>
+          <p style="margin:0; font-size:0.93rem; font-weight:700; line-height:1.48;">
+            Şaka bir yana, gülüşün yeter Beren. Bir dahaki sefere kardan gözlüklü kedi çizerim, ona da yavşama deme sakın 😎🐱
+          </p>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div style="font-family:'Fredoka',sans-serif; font-weight:700; font-size:0.95rem; margin-bottom:8px; text-align:center;">
+            🎉 Sticker Topunu Ateşle!
+          </div>
+          <div class="cannon-grid">
+            <button type="button" class="btn btn-yellow cannon-btn" data-cannon="shades">😎 Gözlük At</button>
+            <button type="button" class="btn btn-lavender cannon-btn" data-cannon="laugh">😂 Dkkdkdkd</button>
+            <button type="button" class="btn btn-sky cannon-btn" data-cannon="snow">❄️ Bak Hele Hele</button>
+            <button type="button" class="btn btn-mint cannon-btn" data-cannon="yoruk">🧥 Goca Yörük</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-full" id="replay-btn" style="margin-top:14px; background:#F3F4F6;">
+          Baştan Oyna 🔄
+        </button>
+      </div>
+    </section>
   </main>
 
   <script>
-    /********************************************************************
-     * 1. WEB AUDIO CUTE SFX + LOCAL "NİKAH MASASI" CHORUS SYNC
-     ********************************************************************/
-    const nikahAudio = document.getElementById('nikah-audio');
-    const eqWrap = document.getElementById('eq-wrap');
-    const muteBtn = document.getElementById('mute-btn');
-    const liveLyricEl = document.getElementById('live-lyric');
+    (function () {
+      'use strict';
 
-    let audioCtx = null;
-    function getAudioCtx() {
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) audioCtx = new AC();
+      /* ---------------- WEB AUDIO SYNTHESIZER ---------------- */
+      const SoundFX = {
+        ctx: null,
+        muted: false,
+        lastScratchAt: 0,
+
+        ensureCtx() {
+          if (this.muted) return null;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          if (!this.ctx) {
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        },
+
+        pop() {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        },
+
+        shadesDrop() {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            const t = now + idx * 0.06;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.12, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.19);
+          });
+        },
+
+        stampOk() {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          [523.25, 783.99].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            const t = now + idx * 0.09;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.16, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.19);
+          });
+        },
+
+        stampSus() {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(290, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.24);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.27);
+        },
+
+        scratch() {
+          const nowMs = Date.now();
+          if (nowMs - this.lastScratchAt < 75) return;
+          this.lastScratchAt = nowMs;
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const bufferSize = Math.floor(ctx.sampleRate * 0.045);
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * 0.4;
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1800, now);
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start(now);
+        },
+
+        dodge() {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(300, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        },
+
+        fanfare() {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            const t = now + idx * 0.085;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.15, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.32);
+          });
+        }
+      };
+
+      /* ---------------- SVG DIE-CUT CAT STICKERS ---------------- */
+      function getCatStickerSVG(variant) {
+        const uid = 'c' + Math.random().toString(36).slice(2, 7);
+
+        const baseBody = `
+          <!-- Die-cut white outer sticker outline -->
+          <g stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M52 68 L44 26 L82 48 Q100 43 118 48 L156 26 L148 68 Q166 86 164 114 Q162 152 100 156 Q38 152 36 114 Q34 86 52 68 Z"/>
+            <ellipse cx="100" cy="148" rx="46" ry="26"/>
+          </g>
+          <!-- Body -->
+          <ellipse cx="100" cy="148" rx="46" ry="26" fill="#FDBA74" stroke="#1F2430" stroke-width="4.5"/>
+          <ellipse cx="100" cy="153" rx="26" ry="16" fill="#FFF7ED"/>
+          <!-- Head + Ears -->
+          <path d="M52 68 L44 26 L82 48 Q100 43 118 48 L156 26 L148 68 Q166 86 164 114 Q162 150 100 152 Q38 150 36 114 Q34 86 52 68 Z" fill="#FDBA74" stroke="#1F2430" stroke-width="4.5" stroke-linejoin="round"/>
+          <!-- Inner Ears -->
+          <polygon points="55,60 51,37 73,50" fill="#FDA4AF" stroke="#1F2430" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="145,60 149,37 127,50" fill="#FDA4AF" stroke="#1F2430" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Tabby forehead stripes -->
+          <path d="M92 50 L92 62 M100 47 L100 63 M108 50 L108 62" stroke="#EA580C" stroke-width="4" stroke-linecap="round"/>
+          <!-- Cheeks -->
+          <ellipse cx="61" cy="116" rx="9" ry="5.5" fill="#FB7185" opacity="0.55"/>
+          <ellipse cx="139" cy="116" rx="9" ry="5.5" fill="#FB7185" opacity="0.55"/>
+          <!-- Whiskers -->
+          <path d="M26 106 L48 110 M24 116 L47 116 M174 106 L152 110 M176 116 L153 116" stroke="#1F2430" stroke-width="3" stroke-linecap="round"/>
+        `;
+
+        const sunglasses = (glintId, crooked = false) => `
+          <g transform="${crooked ? 'translate(0, 9) rotate(-8 100 95)' : ''}">
+            <rect x="52" y="81" width="42" height="26" rx="8" fill="#111827" stroke="#1F2430" stroke-width="3.5"/>
+            <rect x="106" y="81" width="42" height="26" rx="8" fill="#111827" stroke="#1F2430" stroke-width="3.5"/>
+            <path d="M94 90 Q100 86 106 90" fill="none" stroke="#1F2430" stroke-width="4" stroke-linecap="round"/>
+            <path d="M40 88 L52 90 M148 90 L160 88" stroke="#1F2430" stroke-width="3.5" stroke-linecap="round"/>
+            <clipPath id="${glintId}-l"><rect x="54" y="83" width="38" height="22" rx="6"/></clipPath>
+            <clipPath id="${glintId}-r"><rect x="108" y="83" width="38" height="22" rx="6"/></clipPath>
+            <g clip-path="url(#${glintId}-l)">
+              <polygon class="anim-glint" points="58,82 68,82 56,106 46,106" fill="#FFFFFF" opacity="0.55"/>
+            </g>
+            <g clip-path="url(#${glintId}-r)">
+              <polygon class="anim-glint" points="112,82 122,82 110,106 100,106" fill="#FFFFFF" opacity="0.55"/>
+            </g>
+          </g>
+        `;
+
+        if (variant === 'cat-cool') {
+          return `
+            <svg viewBox="0 0 200 190" class="cat-svg anim-float" aria-label="Gözlüklü havalı kedi">
+              ${baseBody}
+              <!-- Cool smirk + nose -->
+              <polygon points="95,112 105,112 100,118" fill="#FB7185" stroke="#1F2430" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M90 125 Q102 132 113 123" fill="none" stroke="#1F2430" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Dropping shades -->
+              <g class="anim-shades-drop">
+                ${sunglasses(uid)}
+              </g>
+              <!-- Thumbs-up / peace paw -->
+              <g class="anim-paw-wave">
+                <circle cx="155" cy="144" r="14" fill="#FDBA74" stroke="#1F2430" stroke-width="4"/>
+                <path d="M150 132 L147 119 M158 131 L162 118" stroke="#1F2430" stroke-width="4.5" stroke-linecap="round"/>
+              </g>
+              <text x="166" y="46" font-size="22">✨</text>
+            </svg>
+          `;
+        }
+
+        if (variant === 'cat-shock') {
+          return `
+            <svg viewBox="0 0 200 190" class="cat-svg anim-shock" aria-label="Şok olmuş gözlüklü kedi">
+              ${baseBody}
+              <!-- Wide shocked eyes peeking above slipped shades -->
+              <circle cx="74" cy="83" r="11" fill="#FFFFFF" stroke="#1F2430" stroke-width="3"/>
+              <circle cx="126" cy="83" r="11" fill="#FFFFFF" stroke="#1F2430" stroke-width="3"/>
+              <circle cx="75" cy="83" r="4.5" fill="#1F2430"/>
+              <circle cx="125" cy="83" r="4.5" fill="#1F2430"/>
+              <!-- Crooked shades -->
+              ${sunglasses(uid, true)}
+              <!-- Shocked O mouth -->
+              <polygon points="95,112 105,112 100,117" fill="#FB7185" stroke="#1F2430" stroke-width="2"/>
+              <ellipse cx="100" cy="130" rx="8" ry="10" fill="#EF4444" stroke="#1F2430" stroke-width="3.5"/>
+              <!-- Sweat drop -->
+              <path class="anim-sweat" d="M156 54 Q165 68 156 74 Q147 68 156 54 Z" fill="#60A5FA" stroke="#1F2430" stroke-width="2.5"/>
+              <text x="20" y="54" font-size="22" font-weight="900">❗</text>
+            </svg>
+          `;
+        }
+
+        if (variant === 'cat-angel') {
+          return `
+            <svg viewBox="0 0 200 190" class="cat-svg anim-float" aria-label="Masum melek kedi">
+              <!-- Golden Halo -->
+              <ellipse class="anim-halo" cx="100" cy="20" rx="34" ry="9" fill="none" stroke="#FFD84D" stroke-width="7"/>
+              <ellipse class="anim-halo" cx="100" cy="20" rx="34" ry="9" fill="none" stroke="#1F2430" stroke-width="2"/>
+              ${baseBody}
+              <!-- Sparkling innocent eyes -->
+              <circle cx="74" cy="96" r="9.5" fill="#1F2430"/>
+              <circle cx="126" cy="96" r="9.5" fill="#1F2430"/>
+              <circle cx="71" cy="92" r="3.5" fill="#FFFFFF"/>
+              <circle cx="123" cy="92" r="3.5" fill="#FFFFFF"/>
+              <circle cx="78" cy="100" r="2" fill="#FFFFFF"/>
+              <circle cx="130" cy="100" r="2" fill="#FFFFFF"/>
+              <!-- Sunglasses pushed onto forehead -->
+              <g transform="translate(0,-22) scale(0.84) translate(19, 14)">
+                ${sunglasses(uid)}
+              </g>
+              <!-- Cute ":3" mouth -->
+              <polygon points="95,112 105,112 100,117" fill="#FB7185" stroke="#1F2430" stroke-width="2"/>
+              <path d="M90 123 Q95 129 100 123 Q105 129 110 123" fill="none" stroke="#1F2430" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- Innocent paws together -->
+              <ellipse cx="86" cy="150" rx="13" ry="11" fill="#FFF7ED" stroke="#1F2430" stroke-width="3.5"/>
+              <ellipse cx="114" cy="150" rx="13" ry="11" fill="#FFF7ED" stroke="#1F2430" stroke-width="3.5"/>
+            </svg>
+          `;
+        }
+
+        if (variant === 'cat-artist') {
+          return `
+            <svg viewBox="0 0 200 190" class="cat-svg anim-float" aria-label="Ressam kedi">
+              ${baseBody}
+              <!-- Beret -->
+              <ellipse cx="104" cy="40" rx="38" ry="16" transform="rotate(-10 104 40)" fill="#EF4444" stroke="#1F2430" stroke-width="4"/>
+              <path d="M106 23 L110 15" stroke="#1F2430" stroke-width="4" stroke-linecap="round"/>
+              ${sunglasses(uid)}
+              <polygon points="95,112 105,112 100,117" fill="#FB7185" stroke="#1F2430" stroke-width="2"/>
+              <path d="M91 124 Q100 131 110 124" fill="none" stroke="#1F2430" stroke-width="3.3" stroke-linecap="round"/>
+              <!-- Stick & Snow-heart doodle -->
+              <line x1="142" y1="154" x2="174" y2="118" stroke="#92400E" stroke-width="5" stroke-linecap="round"/>
+              <path d="M174 96 C174 88 186 88 186 96 C186 105 174 111 174 111 C174 111 162 105 162 96 C162 88 174 88 174 96 Z" fill="#E0F2FE" stroke="#1F2430" stroke-width="3"/>
+            </svg>
+          `;
+        }
+
+        if (variant === 'cat-lawyer') {
+          return `
+            <svg viewBox="0 0 200 190" class="cat-svg anim-float" aria-label="Avukat kedi">
+              ${baseBody}
+              ${sunglasses(uid)}
+              <polygon points="95,112 105,112 100,117" fill="#FB7185" stroke="#1F2430" stroke-width="2"/>
+              <path d="M89 124 L111 124" fill="none" stroke="#1F2430" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Red tie -->
+              <polygon points="94,142 106,142 108,164 100,172 92,164" fill="#EF4444" stroke="#1F2430" stroke-width="3" stroke-linejoin="round"/>
+              <!-- MASUMUM mini sign -->
+              <g transform="rotate(-7 160 120)">
+                <rect x="134" y="102" width="60" height="28" rx="8" fill="#FFD84D" stroke="#1F2430" stroke-width="3.5"/>
+                <text x="164" y="121" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="11" font-weight="700" fill="#1F2430">MASUMUM</text>
+              </g>
+            </svg>
+          `;
+        }
+
+        /* cat-party */
+        return `
+          <svg viewBox="0 0 200 190" class="cat-svg anim-dance" aria-label="Dans eden parti kedisi">
+            ${baseBody}
+            <!-- Rainbow cool shades -->
+            <rect x="52" y="81" width="42" height="26" rx="8" fill="#3B82F6" stroke="#1F2430" stroke-width="3.5"/>
+            <rect x="106" y="81" width="42" height="26" rx="8" fill="#EC4899" stroke="#1F2430" stroke-width="3.5"/>
+            <path d="M94 90 Q100 86 106 90" fill="none" stroke="#1F2430" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="95,112 105,112 100,117" fill="#FB7185" stroke="#1F2430" stroke-width="2"/>
+            <path d="M86 122 Q100 138 114 122 Z" fill="#EF4444" stroke="#1F2430" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Raised party paws -->
+            <circle cx="34" cy="126" r="13" fill="#FDBA74" stroke="#1F2430" stroke-width="4"/>
+            <circle cx="166" cy="126" r="13" fill="#FDBA74" stroke="#1F2430" stroke-width="4"/>
+            <text x="20" y="54" font-size="22">🎉</text>
+            <text x="162" y="52" font-size="22">⭐</text>
+          </svg>
+        `;
       }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
-      return audioCtx;
-    }
 
-    function playSparkleChime() {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      [784, 987.77, 1174.66, 1567.98].forEach((freq, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now + idx * 0.045);
-        gain.gain.setValueAtTime(0.06, now + idx * 0.045);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.045 + 0.35);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + idx * 0.045);
-        osc.stop(now + idx * 0.045 + 0.37);
-      });
-    }
+      /* ---------------- GLOBAL TAP-TO-SPAWN STICKER TOY ---------------- */
+      const BADGE_POOL = [
+        { text: 'NE YAVŞAMASI', bg: '#FFD84D' },
+        { text: 'BAK HELE HELE', bg: '#60A5FA' },
+        { text: 'DKKDKDKD 😂', bg: '#C4B5FD' },
+        { text: 'GOCA YÖRÜK', bg: '#4ADE80' },
+        { text: 'MASUMUM 😎', bg: '#FF6B6B' }
+      ];
 
-    function playDodgePop() {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(520, now);
-      osc.frequency.exponentialRampToValueAtTime(920, now + 0.09);
-      gain.gain.setValueAtTime(0.09, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.15);
-    }
+      let spawnedCount = 0;
+      const stickerCountEl = document.getElementById('sticker-count');
 
-    // Verified LRC chorus timestamps shifted relative to trim start (236.60s)
-    const chorusLyrics = [
-      { t: 0.0,  text: '🎵 "Nikah masasına oturdun işteee..." 😭💐' },
-      { t: 6.3,  text: '🎵 "Dayanmak çok zormuş böyle sevince..." 🥺💗' },
-      { t: 11.8, text: '🎵 "Sana mutluluklar, sözüm kardeşçe..." 🌸' },
-      { t: 17.4, text: '🎵 "At artık imzanı, git bir an önce..." 💔🎹' },
-      { t: 22.8, text: '🎵 "Nikah masasına oturdun işteee..." 😭💐' },
-      { t: 27.9, text: '🎵 "Dayanmak çok zormuş böyle sevince..." 🥺💗' },
-      { t: 33.2, text: '🎵 "Sana mutluluklar, sözüm kardeşçe..." 🌸' },
-      { t: 39.0, text: '🎵 "At artık imzanı, git bir an önce..." 💞' }
-    ];
-
-    function syncAudioUI() {
-      const playing = !nikahAudio.paused && !nikahAudio.muted;
-      if (playing) {
-        eqWrap.classList.remove('eq-paused');
-      } else {
-        eqWrap.classList.add('eq-paused');
-      }
-      muteBtn.textContent = nikahAudio.muted || nikahAudio.paused ? '🔇' : '🔊';
-    }
-
-    nikahAudio.addEventListener('play', syncAudioUI);
-    nikahAudio.addEventListener('pause', syncAudioUI);
-    nikahAudio.addEventListener('volumechange', syncAudioUI);
-    nikahAudio.addEventListener('timeupdate', () => {
-      const ct = nikahAudio.currentTime || 0;
-      let current = chorusLyrics[0].text;
-      for (let i = 0; i < chorusLyrics.length; i++) {
-        if (ct >= chorusLyrics[i].t) current = chorusLyrics[i].text;
-      }
-      if (liveLyricEl.textContent !== current) {
-        liveLyricEl.textContent = current;
-      }
-    });
-
-    muteBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (nikahAudio.paused) {
-        nikahAudio.muted = false;
-        nikahAudio.play().catch(() => {});
-      } else {
-        nikahAudio.muted = !nikahAudio.muted;
-      }
-      syncAudioUI();
-    });
-
-    document.getElementById('replay-chorus-btn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      nikahAudio.muted = false;
-      nikahAudio.currentTime = 0;
-      nikahAudio.play().catch(() => {});
-      syncAudioUI();
-      burstFlowersAt(e.clientX || window.innerWidth / 2, e.clientY || 60, 14);
-    });
-
-    /********************************************************************
-     * 2. AMBIENT PETALS & FLOWER BURSTS
-     ********************************************************************/
-    const ambientEl = document.getElementById('ambient-petals');
-    const petalChars = ['🌸', '🌷', '💮', '🌺', '🩷', '✨'];
-    for (let i = 0; i < 18; i++) {
-      const p = document.createElement('div');
-      p.className = 'ambient-petal';
-      p.textContent = petalChars[i % petalChars.length];
-      p.style.left = `${Math.random() * 96}vw`;
-      p.style.fontSize = `${13 + Math.random() * 11}px`;
-      p.style.animationDuration = `${8 + Math.random() * 8}s`;
-      p.style.animationDelay = `${-Math.random() * 14}s`;
-      ambientEl.appendChild(p);
-    }
-
-    function burstFlowersAt(x, y, count = 22) {
-      const icons = ['🌸', '🌷', '🌺', '💮', '🌹', '💖', '✨'];
-      for (let i = 0; i < count; i++) {
+      function spawnStickerAt(x, y, forcedItem = null) {
         const el = document.createElement('div');
-        el.className = 'flower-burst';
-        el.textContent = icons[i % icons.length];
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
-        const dist = 55 + Math.random() * 140;
-        el.style.setProperty('--sx', `${x}px`);
-        el.style.setProperty('--sy', `${y}px`);
-        el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-        el.style.setProperty('--dy', `${Math.sin(angle) * dist - 25}px`);
-        el.style.setProperty('--rot', `${(Math.random() - 0.5) * 180}deg`);
-        el.style.setProperty('--dur', `${0.85 + Math.random() * 0.6}s`);
-        el.style.fontSize = `${17 + Math.random() * 14}px`;
+        el.className = 'spawned-sticker';
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+
+        const rotStart = (Math.random() * 28 - 14).toFixed(1) + 'deg';
+        const rotMid = (Math.random() * 24 - 12).toFixed(1) + 'deg';
+        const rotEnd = (Math.random() * 24 - 12).toFixed(1) + 'deg';
+        const driftX = (Math.random() * 44 - 22).toFixed(0) + 'px';
+        el.style.setProperty('--rot-start', rotStart);
+        el.style.setProperty('--rot-mid', rotMid);
+        el.style.setProperty('--rot-end', rotEnd);
+        el.style.setProperty('--drift-x', driftX);
+
+        if (forcedItem) {
+          el.innerHTML = `<div class="spawned-badge" style="background:${forcedItem.bg};">${forcedItem.text}</div>`;
+        } else {
+          const roll = Math.random();
+          if (roll < 0.32) {
+            el.innerHTML = `
+              <svg width="46" height="42" viewBox="0 0 100 90" style="filter:drop-shadow(0 3px 0 #1F2430);">
+                <path d="M24 34 L20 14 L40 24 Q50 21 60 24 L80 14 L76 34 Q86 44 84 60 Q82 78 50 80 Q18 78 16 60 Q14 44 24 34 Z" fill="#FDBA74" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+                <path d="M24 34 L20 14 L40 24 Q50 21 60 24 L80 14 L76 34 Q86 44 84 60 Q82 78 50 80 Q18 78 16 60 Q14 44 24 34 Z" fill="#FDBA74" stroke="#1F2430" stroke-width="4" stroke-linejoin="round"/>
+                <rect x="24" y="38" width="22" height="14" rx="5" fill="#111827"/>
+                <rect x="54" y="38" width="22" height="14" rx="5" fill="#111827"/>
+                <line x1="46" y1="44" x2="54" y2="44" stroke="#111827" stroke-width="3.5"/>
+              </svg>`;
+          } else if (roll < 0.52) {
+            el.innerHTML = `
+              <svg width="48" height="24" viewBox="0 0 110 44" style="filter:drop-shadow(0 3px 0 #1F2430);">
+                <rect x="8" y="6" width="40" height="28" rx="8" fill="#111827" stroke="#FFFFFF" stroke-width="7"/>
+                <rect x="62" y="6" width="40" height="28" rx="8" fill="#111827" stroke="#FFFFFF" stroke-width="7"/>
+                <rect x="8" y="6" width="40" height="28" rx="8" fill="#111827" stroke="#1F2430" stroke-width="3"/>
+                <rect x="62" y="6" width="40" height="28" rx="8" fill="#111827" stroke="#1F2430" stroke-width="3"/>
+                <line x1="48" y1="16" x2="62" y2="16" stroke="#1F2430" stroke-width="4"/>
+              </svg>`;
+          } else {
+            const badge = BADGE_POOL[Math.floor(Math.random() * BADGE_POOL.length)];
+            el.innerHTML = `<div class="spawned-badge" style="background:${badge.bg};">${badge.text}</div>`;
+          }
+        }
+
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 1550);
-      }
-    }
-
-    function spawnTapFlower(x, y) {
-      const icons = ['🌸', '🌷', '💮', '🌺', '💗'];
-      const el = document.createElement('div');
-      el.className = 'tap-flower';
-      el.textContent = icons[Math.floor(Math.random() * icons.length)];
-      el.style.left = `${x}px`;
-      el.style.top = `${y}px`;
-      el.style.fontSize = `${20 + Math.random() * 10}px`;
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 1200);
-    }
-
-    function launchPinkConfetti(particleCount = 70) {
-      if (typeof confetti === 'function') {
-        confetti({
-          particleCount,
-          spread: 85,
-          origin: { y: 0.58 },
-          colors: ['#EC4899', '#F472B6', '#FBCFE8', '#FB7185', '#FDE047', '#FFFFFF']
-        });
-      }
-    }
-
-    /********************************************************************
-     * 3. THREE.JS 3D BLOOMING PINK BOUQUET & FLOATING SAKURA PETALS
-     ********************************************************************/
-    const stageEl = document.getElementById('three-container');
-    let scene, camera, renderer, bouquetGroup, heartBonusGroup;
-    const bloomingPetals = [];
-    const floating3DPetals = [];
-    const floatingHearts = [];
-    let bloomTarget = 0.08;
-    let bloomProgress = 0.08;
-    let petalStormBoost = 1;
-    let celebrateHeartActive = false;
-    let isDragging = false;
-    let prevX = 0;
-    let targetRotY = 0;
-
-    function createHeartShape(scale = 1) {
-      const s = new THREE.Shape();
-      s.moveTo(0, 0.35 * scale);
-      s.bezierCurveTo(0, 0.35 * scale, -0.35 * scale, 0.85 * scale, -0.75 * scale, 0.35 * scale);
-      s.bezierCurveTo(-1.15 * scale, -0.15 * scale, -0.35 * scale, -0.7 * scale, 0, -1.05 * scale);
-      s.bezierCurveTo(0.35 * scale, -0.7 * scale, 1.15 * scale, -0.15 * scale, 0.75 * scale, 0.35 * scale);
-      s.bezierCurveTo(0.35 * scale, 0.85 * scale, 0, 0.35 * scale, 0, 0.35 * scale);
-      return s;
-    }
-
-    function createRoseBloom(petalGeo, paletteHexList, scale = 1.0) {
-      const rose = new THREE.Group();
-      const petalCount = 44;
-      const goldenAngle = 137.508 * (Math.PI / 180);
-
-      const materials = paletteHexList.map((hex) => new THREE.MeshStandardMaterial({
-        color: hex,
-        roughness: 0.42,
-        metalness: 0.04,
-        side: THREE.DoubleSide
-      }));
-
-      for (let i = 0; i < petalCount; i++) {
-        const t = i / (petalCount - 1);
-        const angle = i * goldenAngle;
-        const radius = 0.025 + Math.pow(t, 0.85) * 0.34;
-
-        const matIndex = Math.min(materials.length - 1, Math.floor(t * materials.length));
-        const pivot = new THREE.Group();
-        pivot.position.set(Math.cos(angle) * radius, (1 - t) * 0.12, Math.sin(angle) * radius);
-        pivot.rotation.y = -angle + Math.PI / 2;
-
-        const petal = new THREE.Mesh(petalGeo, materials[matIndex]);
-        petal.castShadow = true;
-        petal.receiveShadow = true;
-
-        const s = (0.42 + t * 0.78) * scale;
-        petal.scale.set(s, s, s);
-
-        const closedTilt = 0.08 + t * 0.18;
-        const openTilt = 0.28 + t * 0.96;
-        petal.rotation.x = closedTilt;
-
-        pivot.add(petal);
-        rose.add(pivot);
-        bloomingPetals.push({ mesh: petal, closedTilt, openTilt, delay: t * 0.24 });
+        spawnedCount += 1;
+        stickerCountEl.textContent = String(spawnedCount);
+        setTimeout(() => el.remove(), 960);
       }
 
-      return rose;
-    }
-
-    function createAccentBlossom(colorHex, innerHex, scale = 1.0) {
-      const blossom = new THREE.Group();
-      const petalMat = new THREE.MeshStandardMaterial({
-        color: colorHex,
-        roughness: 0.38,
-        metalness: 0.05,
-        side: THREE.DoubleSide
-      });
-      const innerMat = new THREE.MeshStandardMaterial({
-        color: innerHex,
-        roughness: 0.40,
-        side: THREE.DoubleSide
+      document.addEventListener('pointerdown', (e) => {
+        if (e.target && e.target.id === 'scratch-canvas') return;
+        const x = e.clientX || window.innerWidth / 2;
+        const y = e.clientY || window.innerHeight / 2;
+        spawnStickerAt(x, y);
+        if (!e.target.closest('button')) {
+          SoundFX.pop();
+        }
       });
 
-      const pGeo = new THREE.SphereGeometry(0.15 * scale, 10, 8);
-      pGeo.scale(0.75, 0.25, 1.35);
+      /* ---------------- APP STATE & STAGE NAVIGATION ---------------- */
+      const state = {
+        stage: 0,
+        stage0Clicks: 0,
+        evidenceIndex: 0,
+        innocenceScore: 50,
+        susVotes: 0,
+        scratchCleared: false,
+        dodgeCount: 0,
+        caughtEnding: false
+      };
 
-      for (let i = 0; i < 5; i++) {
-        const a = (i / 5) * Math.PI * 2;
-        const pPivot = new THREE.Group();
-        pPivot.rotation.y = -a + Math.PI / 2;
+      const pills = [0, 1, 2, 3].map((i) => document.getElementById('pill-' + i));
+      const stages = [0, 1, 2, 3, 4].map((i) => document.getElementById('stage-' + i));
 
-        const pMesh = new THREE.Mesh(pGeo, i % 2 === 0 ? petalMat : innerMat);
-        pMesh.position.set(0, 0.02, 0.14 * scale);
-        const closedTilt = 0.12;
-        const openTilt = 0.42;
-        pMesh.rotation.x = closedTilt;
-        pPivot.add(pMesh);
-        blossom.add(pPivot);
-        bloomingPetals.push({ mesh: pMesh, closedTilt, openTilt, delay: 0.18 });
-      }
-
-      const pistil = new THREE.Mesh(
-        new THREE.SphereGeometry(0.05 * scale, 8, 8),
-        new THREE.MeshStandardMaterial({ color: 0xFDE047, roughness: 0.45 })
-      );
-      pistil.position.y = 0.04;
-      blossom.add(pistil);
-      return blossom;
-    }
-
-    function initThreeScene() {
-      try {
-        scene = new THREE.Scene();
-
-        const w = stageEl.clientWidth || 340;
-        const h = stageEl.clientHeight || 365;
-        camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
-        camera.position.set(0, 1.35, 7.5);
-        camera.lookAt(0, -0.15, 0);
-
-        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-        renderer.setSize(w, h);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-        stageEl.appendChild(renderer.domElement);
-
-        // Balanced Natural Lighting (vivid red & pink roses, zero neon blow-out)
-        scene.add(new THREE.AmbientLight(0xFFF5F8, 0.72));
-
-        const keyLight = new THREE.DirectionalLight(0xFFFFFF, 0.76);
-        keyLight.position.set(4, 7, 6);
-        keyLight.castShadow = true;
-        keyLight.shadow.mapSize.set(1024, 1024);
-        keyLight.shadow.bias = -0.0015;
-        scene.add(keyLight);
-
-        const fillLight = new THREE.DirectionalLight(0xFFE4EC, 0.28);
-        fillLight.position.set(-4, -2, 3);
-        scene.add(fillLight);
-
-        bouquetGroup = new THREE.Group();
-        bouquetGroup.position.set(0, -0.12, 0);
-        bouquetGroup.rotation.x = 0.16;
-        scene.add(bouquetGroup);
-
-        // 1. Multi-Layered Korean Style Bouquet Wrap & Fan Backing
-        const wrapMatOuter = new THREE.MeshStandardMaterial({
-          color: 0xE11D48,
-          roughness: 0.48,
-          side: THREE.DoubleSide
+      function goToStage(index) {
+        state.stage = index;
+        stages.forEach((el, i) => {
+          el.classList.toggle('active', i === index);
         });
-        const wrapMatInner = new THREE.MeshStandardMaterial({
-          color: 0xFFE4E6,
-          roughness: 0.55,
-          side: THREE.DoubleSide
-        });
-        const wrapMatFanPink = new THREE.MeshStandardMaterial({
-          color: 0xFBCFE8,
-          roughness: 0.52,
-          side: THREE.DoubleSide
-        });
-        const wrapMatHandle = new THREE.MeshStandardMaterial({
-          color: 0xBE123C,
-          roughness: 0.46,
-          side: THREE.DoubleSide
-        });
-
-        // Outer red florist cone (top rim at y = +0.16)
-        const outerCone = new THREE.Mesh(new THREE.ConeGeometry(1.30, 1.88, 32, 1, true), wrapMatOuter);
-        outerCone.rotation.x = Math.PI;
-        outerCone.position.y = -0.78;
-        outerCone.castShadow = true;
-        outerCone.receiveShadow = true;
-        bouquetGroup.add(outerCone);
-
-        // Inner blush-cream tissue frill cone (top collar rim at y = +0.26)
-        const innerCone = new THREE.Mesh(new THREE.ConeGeometry(1.38, 1.88, 28, 1, true), wrapMatInner);
-        innerCone.rotation.x = Math.PI;
-        innerCone.rotation.y = 0.3;
-        innerCone.position.y = -0.68;
-        innerCone.receiveShadow = true;
-        bouquetGroup.add(innerCone);
-
-        // Back tall curved florist fan sheets (Korean bouquet style)
-        for (let i = -2; i <= 2; i++) {
-          const sheetGeo = new THREE.PlaneGeometry(1.15, 1.85, 8, 8);
-          const pos = sheetGeo.attributes.position;
-          for (let k = 0; k < pos.count; k++) {
-            const px = pos.getX(k);
-            const py = pos.getY(k);
-            pos.setZ(k, -Math.pow(px, 2) * 0.25 + (py > 0 ? py * 0.08 : 0));
+        const activePillIdx = Math.min(index, 3);
+        pills.forEach((pill, i) => {
+          pill.classList.remove('active', 'done');
+          if (index === 4 || i < activePillIdx) {
+            pill.classList.add('done');
+          } else if (i === activePillIdx) {
+            pill.classList.add('active');
           }
-          sheetGeo.computeVertexNormals();
-          const sheet = new THREE.Mesh(sheetGeo, i % 2 === 0 ? wrapMatOuter : wrapMatFanPink);
-          sheet.position.set(i * 0.42, 0.80 - Math.abs(i) * 0.07, -0.68 - Math.abs(i) * 0.07);
-          sheet.rotation.z = -i * 0.22;
-          sheet.rotation.x = -0.18;
-          sheet.receiveShadow = true;
-          bouquetGroup.add(sheet);
-        }
-
-        // Bottom handle wrap + protruding green stems
-        const handleMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.34, 0.92, 20), wrapMatHandle);
-        handleMesh.position.y = -1.62;
-        bouquetGroup.add(handleMesh);
-
-        const stemMat = new THREE.MeshStandardMaterial({ color: 0x15803D, roughness: 0.55 });
-        const stemGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.45, 8);
-        [[-0.06, -2.06, 0.03], [0.05, -2.08, -0.02], [0, -2.10, 0.04], [-0.03, -2.05, -0.04]].forEach(([sx, sy, sz], idx) => {
-          const stem = new THREE.Mesh(stemGeo, stemMat);
-          stem.position.set(sx, sy, sz);
-          stem.rotation.z = (idx - 1.5) * 0.07;
-          bouquetGroup.add(stem);
         });
 
-        // 2. 3D Satin Ribbon Bow & Flowing Tails at Waist
-        const ribbonGroup = new THREE.Group();
-        ribbonGroup.position.set(0, -1.16, 0.34);
-        bouquetGroup.add(ribbonGroup);
-
-        const ribbonMat = new THREE.MeshStandardMaterial({
-          color: 0x9F1239,
-          roughness: 0.34,
-          metalness: 0.12,
-          side: THREE.DoubleSide
-        });
-
-        const waistRing = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.055, 12, 28), ribbonMat);
-        waistRing.rotation.x = Math.PI / 2;
-        waistRing.position.set(0, 0, -0.34);
-        ribbonGroup.add(waistRing);
-
-        const knotGeo = new THREE.SphereGeometry(0.15, 16, 16);
-        knotGeo.scale(1.2, 0.9, 0.8);
-        ribbonGroup.add(new THREE.Mesh(knotGeo, ribbonMat));
-
-        [-1, 1].forEach((dir) => {
-          const loopGeo = new THREE.TorusGeometry(0.28, 0.08, 14, 28);
-          loopGeo.scale(1.25, 0.78, 0.6);
-          const loopMesh = new THREE.Mesh(loopGeo, ribbonMat);
-          loopMesh.position.set(dir * 0.31, 0.04, -0.02);
-          loopMesh.rotation.z = dir * -0.25;
-          loopMesh.rotation.y = dir * 0.25;
-          ribbonGroup.add(loopMesh);
-
-          const tailGeo = new THREE.PlaneGeometry(0.18, 0.92, 4, 12);
-          const tPos = tailGeo.attributes.position;
-          for (let k = 0; k < tPos.count; k++) {
-            const py = tPos.getY(k);
-            tPos.setZ(k, Math.sin(py * 5) * 0.06);
-            tPos.setX(k, tPos.getX(k) + dir * (0.5 - py) * 0.14);
-          }
-          tailGeo.computeVertexNormals();
-          const tailMesh = new THREE.Mesh(tailGeo, ribbonMat);
-          tailMesh.position.set(dir * 0.15, -0.46, 0.05);
-          ribbonGroup.add(tailMesh);
-        });
-
-        // 3. 12 Lush 44-Petal Velvet Red & Romantic Pink Dome Roses seated cleanly above cone collar
-        const petalGeo = new THREE.SphereGeometry(0.26, 12, 10, 0, Math.PI * 0.62, 0.15, Math.PI * 0.58);
-        petalGeo.scale(1.0, 1.22, 0.68);
-
-        const rosePalettes = [
-          [0x7F1D1D, 0xB91C1C, 0xDC2626, 0xEF4444], // Classic Velvet Red Rose
-          [0x9D174D, 0xDB2777, 0xF472B6, 0xF9A8D4], // Romantic Pink Rose
-          [0x881337, 0xBE123C, 0xE11D48, 0xFB7185], // Ruby Crimson Rose
-          [0xBE185D, 0xEC4899, 0xF9A8D4, 0xFCE7F3]  // Soft Sakura Pink Rose
-        ];
-
-        const rosePlacements = [
-          { pos: [0, 1.08, 0.12],      rot: [0.28, 0, 0],        scale: 1.22, pal: 0 },
-          { pos: [0, 0.60, 0.72],      rot: [0.70, 0, 0],        scale: 1.10, pal: 1 },
-          { pos: [-0.60, 0.82, 0.42],  rot: [0.46, 0.18, 0.36],  scale: 1.06, pal: 2 },
-          { pos: [0.60, 0.82, 0.42],   rot: [0.46, -0.18, -0.36],scale: 1.06, pal: 3 },
-          { pos: [-0.48, 0.48, 0.80],  rot: [0.80, 0.22, 0.34],  scale: 0.96, pal: 3 },
-          { pos: [0.48, 0.48, 0.80],   rot: [0.80, -0.22, -0.34],scale: 0.96, pal: 0 },
-          { pos: [-0.94, 0.58, 0.20],  rot: [0.48, 0.32, 0.66],  scale: 0.96, pal: 0 },
-          { pos: [0.94, 0.58, 0.20],   rot: [0.48, -0.32, -0.66],scale: 0.96, pal: 1 },
-          { pos: [-0.50, 0.98, -0.22], rot: [0.06, 0.12, 0.32],  scale: 1.02, pal: 1 },
-          { pos: [0.50, 0.98, -0.22],  rot: [0.06, -0.12, -0.32],scale: 1.02, pal: 2 },
-          { pos: [0, 1.16, -0.28],     rot: [-0.08, 0, 0],       scale: 1.02, pal: 0 },
-          { pos: [0, 0.82, -0.50],     rot: [-0.22, 0, 0],       scale: 0.96, pal: 3 }
-        ];
-
-        rosePlacements.forEach((cfg) => {
-          const bloom = createRoseBloom(petalGeo, rosePalettes[cfg.pal], cfg.scale);
-          bloom.position.set(cfg.pos[0], cfg.pos[1], cfg.pos[2]);
-          bloom.rotation.set(cfg.rot[0], cfg.rot[1], cfg.rot[2]);
-          bouquetGroup.add(bloom);
-        });
-
-        // 4. 8 Mini 5-Petal Accent Blossoms tucked between roses
-        const accentCoords = [
-          [-0.32, 0.96, 0.56], [0.34, 0.96, 0.56],
-          [-0.78, 0.72, 0.54], [0.78, 0.72, 0.54],
-          [0, 0.86, 0.66],     [-0.24, 1.16, 0.06],
-          [0.26, 1.16, 0.06],  [0, 0.46, 0.94]
-        ];
-        accentCoords.forEach((pt, idx) => {
-          const ab = createAccentBlossom(idx % 2 === 0 ? 0xEC4899 : 0xE11D48, 0xFBCFE8, 0.92);
-          ab.position.set(pt[0], pt[1], pt[2]);
-          ab.lookAt(pt[0] * 2.5, pt[1] + 1.5, pt[2] * 2.5);
-          bouquetGroup.add(ab);
-        });
-
-        // 5. 46 White & Soft Pink Baby's Breath (Cipso) Clusters
-        const babyGeo = new THREE.SphereGeometry(0.052, 8, 8);
-        const babyWhiteMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.45 });
-        const babyPinkMat = new THREE.MeshStandardMaterial({ color: 0xFCE7F3, roughness: 0.45 });
-
-        for (let i = 0; i < 46; i++) {
-          const theta = (i / 46) * Math.PI * 2 * 3.1 + (Math.random() - 0.5) * 0.4;
-          const r = 0.25 + Math.random() * 1.05;
-          const bx = Math.cos(theta) * r;
-          const bz = Math.sin(theta) * r * 0.85 + 0.14;
-          const by = 0.46 + (1.10 - r * 0.50) + (Math.random() - 0.5) * 0.18;
-
-          const puff = new THREE.Mesh(babyGeo, i % 3 === 0 ? babyPinkMat : babyWhiteMat);
-          puff.position.set(bx, by, bz);
-          bouquetGroup.add(puff);
-        }
-
-        // 6. 18 Botanical Green Rose Leaves around Bouquet Crown
-        const leafMats = [
-          new THREE.MeshStandardMaterial({ color: 0x16A34A, roughness: 0.48, side: THREE.DoubleSide }),
-          new THREE.MeshStandardMaterial({ color: 0x15803D, roughness: 0.52, side: THREE.DoubleSide })
-        ];
-        const leafGeo = new THREE.SphereGeometry(0.22, 10, 8);
-        leafGeo.scale(0.65, 0.12, 1.45);
-
-        for (let i = 0; i < 18; i++) {
-          const a = (i / 18) * Math.PI * 2;
-          const leaf = new THREE.Mesh(leafGeo, leafMats[i % 2]);
-          const rad = 1.16 + (i % 2) * 0.12;
-          leaf.position.set(Math.cos(a) * rad, 0.36 + (i % 3) * 0.09, Math.sin(a) * rad * 0.85 + 0.06);
-          leaf.rotation.y = -a + Math.PI / 2;
-          leaf.rotation.x = 0.45;
-          bouquetGroup.add(leaf);
-        }
-
-        // 7. Hidden Celebration 3D Heart (pops up when "Tamam Barıştık" is clicked)
-        heartBonusGroup = new THREE.Group();
-        heartBonusGroup.position.set(0, 1.88, 0.18);
-        heartBonusGroup.scale.setScalar(0.001);
-        const heartGeo = new THREE.ExtrudeGeometry(createHeartShape(0.45), {
-          depth: 0.14,
-          bevelEnabled: true,
-          bevelThickness: 0.06,
-          bevelSize: 0.05,
-          bevelSegments: 5
-        });
-        heartGeo.center();
-        const heartMesh = new THREE.Mesh(
-          heartGeo,
-          new THREE.MeshStandardMaterial({
-            color: 0xE11D48,
-            roughness: 0.28,
-            metalness: 0.08
-          })
-        );
-        heartBonusGroup.add(heartMesh);
-        bouquetGroup.add(heartBonusGroup);
-
-        // 8. 140 Flying 3D Red & Pink Rose Petals Swirling Around the Bouquet
-        const floatPetalGeo = new THREE.SphereGeometry(0.11, 8, 8, 0, Math.PI * 0.65, 0.15, Math.PI * 0.6);
-        floatPetalGeo.scale(1.0, 1.25, 0.65);
-        const floatPalette = [0xDC2626, 0xE11D48, 0xEC4899, 0xF472B6, 0xF9A8D4, 0xFB7185];
-        for (let i = 0; i < 140; i++) {
-          const fMat = new THREE.MeshStandardMaterial({
-            color: floatPalette[i % floatPalette.length],
-            side: THREE.DoubleSide,
-            roughness: 0.55,
-            metalness: 0.03
-          });
-          const fm = new THREE.Mesh(floatPetalGeo, fMat);
-          const radius = 1.35 + Math.random() * 2.15;
-          const angle = Math.random() * Math.PI * 2;
-          const y = -2.2 + Math.random() * 4.8;
-          fm.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius - 0.25);
-          fm.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
-          const sc = 0.72 + Math.random() * 0.65;
-          fm.scale.set(sc, sc, sc);
-          scene.add(fm);
-          floating3DPetals.push({
-            mesh: fm,
-            radius,
-            angle,
-            y,
-            speed: 0.28 + Math.random() * 0.58,
-            rise: 0.24 + Math.random() * 0.45,
-            wobble: Math.random() * 6.28
-          });
-        }
-
-        // 9. 22 Floating 3D Mini Hearts in Background
-        const miniHeartGeo = new THREE.ExtrudeGeometry(createHeartShape(0.16), {
-          depth: 0.03,
-          bevelEnabled: true,
-          bevelThickness: 0.01,
-          bevelSize: 0.01
-        });
-        const miniHeartMats = [
-          new THREE.MeshStandardMaterial({ color: 0xE11D48, roughness: 0.35 }),
-          new THREE.MeshStandardMaterial({ color: 0xEC4899, roughness: 0.35 }),
-          new THREE.MeshStandardMaterial({ color: 0xF472B6, roughness: 0.35 })
-        ];
-        for (let i = 0; i < 22; i++) {
-          const hm = new THREE.Mesh(miniHeartGeo, miniHeartMats[i % miniHeartMats.length]);
-          hm.position.set(
-            (Math.random() - 0.5) * 6.2,
-            -2.4 + Math.random() * 5.0,
-            -1.4 - Math.random() * 1.8
-          );
-          hm.rotation.z = (Math.random() - 0.5) * 0.5;
-          const sc = 0.45 + Math.random() * 0.65;
-          hm.scale.set(sc, sc, sc);
-          scene.add(hm);
-          floatingHearts.push({
-            mesh: hm,
-            speedY: 0.25 + Math.random() * 0.35,
-            rotSpeed: (Math.random() - 0.5) * 0.9,
-            phase: Math.random() * Math.PI * 2
-          });
-        }
-
-        // Pointer drag + tap interaction
-        let dragMoved = false;
-        stageEl.addEventListener('pointerdown', (e) => {
-          isDragging = true;
-          dragMoved = false;
-          prevX = e.clientX;
-        });
-        window.addEventListener('pointermove', (e) => {
-          if (!isDragging) return;
-          const dx = e.clientX - prevX;
-          if (Math.abs(dx) > 3) dragMoved = true;
-          prevX = e.clientX;
-          targetRotY += dx * 0.015;
-        });
-        window.addEventListener('pointerup', () => {
-          isDragging = false;
-        });
-
-        stageEl.addEventListener('click', (e) => {
-          if (dragMoved) return;
-          triggerFlowerRebloom('🌹 Bak senin için yeniden taptaze açtılar! Küslük biter mi artık? 🥺💗', e.clientX, e.clientY);
-        });
-
-        const clock = new THREE.Clock();
-        function animate() {
-          requestAnimationFrame(animate);
-          const dt = Math.min(clock.getDelta(), 0.05);
-          const t = clock.getElapsedTime();
-
-          // Smooth spring bloom progress
-          bloomProgress += (bloomTarget - bloomProgress) * 0.065;
-          petalStormBoost += (1 - petalStormBoost) * 0.04;
-
-          for (let i = 0; i < bloomingPetals.length; i++) {
-            const p = bloomingPetals[i];
-            const localP = Math.max(0, Math.min(1, (bloomProgress - p.delay) / (1 - p.delay)));
-            const sway = Math.sin(t * 2.1 + i * 0.35) * 0.025 * localP;
-            p.mesh.rotation.x = p.closedTilt + (p.openTilt - p.closedTilt) * localP + sway;
-          }
-
-          if (!isDragging) {
-            targetRotY += dt * 0.34;
-          }
-          bouquetGroup.rotation.y += (targetRotY - bouquetGroup.rotation.y) * 0.1;
-          bouquetGroup.position.y = -0.12 + Math.sin(t * 1.8) * 0.06;
-
-          if (celebrateHeartActive) {
-            const targetSc = 1 + Math.sin(t * 4) * 0.08;
-            heartBonusGroup.scale.lerp(new THREE.Vector3(targetSc, targetSc, targetSc), 0.12);
-            heartBonusGroup.rotation.y = t * 1.8;
-            heartBonusGroup.position.y = 1.92 + Math.sin(t * 2.5) * 0.08;
-          }
-
-          for (let i = 0; i < floating3DPetals.length; i++) {
-            const fp = floating3DPetals[i];
-            fp.angle += dt * fp.speed * petalStormBoost;
-            fp.y += dt * fp.rise * petalStormBoost;
-            if (fp.y > 2.6) fp.y = -2.2;
-            fp.mesh.position.set(
-              Math.cos(fp.angle) * fp.radius,
-              fp.y + Math.sin(t * 2 + fp.wobble) * 0.10,
-              Math.sin(fp.angle) * fp.radius - 0.25
-            );
-            fp.mesh.rotation.x += dt * 1.2 * petalStormBoost;
-            fp.mesh.rotation.y += dt * 0.8 * petalStormBoost;
-            fp.mesh.rotation.z += dt * 1.0 * petalStormBoost;
-          }
-
-          for (let i = 0; i < floatingHearts.length; i++) {
-            const fh = floatingHearts[i];
-            fh.mesh.position.y += dt * fh.speedY * petalStormBoost;
-            fh.mesh.rotation.y += dt * fh.rotSpeed;
-            fh.mesh.position.x += Math.sin(t * 1.4 + fh.phase) * 0.002;
-            if (fh.mesh.position.y > 2.7) fh.mesh.position.y = -2.4;
-          }
-
-          renderer.render(scene, camera);
-        }
-        animate();
-
-        window.addEventListener('resize', () => {
-          const nw = stageEl.clientWidth || 340;
-          const nh = stageEl.clientHeight || 365;
-          camera.aspect = nw / nh;
-          camera.updateProjectionMatrix();
-          renderer.setSize(nw, nh);
-        });
-      } catch (err) {
-        console.warn('WebGL fallback:', err);
-      }
-    }
-
-    initThreeScene();
-
-    const speechEl = document.getElementById('flower-speech');
-    const speechBoxEl = document.getElementById('flower-speech-box');
-    function updateFlowerSpeech(text) {
-      speechBoxEl.classList.add('scale-95');
-      setTimeout(() => {
-        speechEl.textContent = text;
-        speechBoxEl.classList.remove('scale-95');
-      }, 110);
-    }
-
-    function triggerFlowerRebloom(msg, x, y) {
-      playSparkleChime();
-      bloomProgress = 0.18;
-      bloomTarget = 1.0;
-      petalStormBoost = 3.8;
-      if (msg) updateFlowerSpeech(msg);
-      burstFlowersAt(x || window.innerWidth / 2, y || window.innerHeight * 0.36, 18);
-    }
-
-    document.getElementById('shower-flowers-btn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      triggerFlowerRebloom(
-        '"Bütün kırmızı ve pembe güller yeniden senin için açtı! 🌹🌸 Hadi küs kalmayalım artık... 🥺💖"',
-        e.clientX,
-        e.clientY
-      );
-      launchPinkConfetti(45);
-    });
-
-    /********************************************************************
-     * 4. INTRO VEIL OPENING -> INSTANT "NİKAH MASASI" + BLOOMING
-     ********************************************************************/
-    const introVeil = document.getElementById('intro-veil');
-    const mainContent = document.getElementById('main-content');
-    let hasOpened = false;
-
-    function openSurprise(e) {
-      if (hasOpened) return;
-      hasOpened = true;
-
-      // Start Nikah Masası chorus right on user gesture (no autoplay block)
-      nikahAudio.muted = false;
-      nikahAudio.volume = 0.92;
-      nikahAudio.currentTime = 0;
-      nikahAudio.play().catch(() => {});
-      syncAudioUI();
-
-      // Flower burst at tap point + full pink confetti
-      const cx = (e && e.clientX) || window.innerWidth / 2;
-      const cy = (e && e.clientY) || window.innerHeight / 2;
-      burstFlowersAt(cx, cy, 32);
-      setTimeout(() => burstFlowersAt(window.innerWidth * 0.25, window.innerHeight * 0.35, 16), 220);
-      setTimeout(() => burstFlowersAt(window.innerWidth * 0.75, window.innerHeight * 0.35, 16), 360);
-      launchPinkConfetti(85);
-      playSparkleChime();
-
-      // Bloom the 3D bouquet from tight bud to full bloom
-      bloomProgress = 0.08;
-      bloomTarget = 1.0;
-      petalStormBoost = 4.6;
-
-      // Fade out intro veil and reveal main cards
-      introVeil.classList.add('veil-closing');
-      mainContent.classList.remove('opacity-0', 'translate-y-4');
-      setTimeout(() => {
-        introVeil.style.display = 'none';
-      }, 650);
-    }
-
-    introVeil.addEventListener('click', openSurprise);
-    document.getElementById('open-surprise-btn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      openSurprise(e);
-    });
-    introVeil.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openSurprise(e);
-      }
-    });
-
-    /********************************************************************
-     * 5. UNCLICKABLE RUNAWAY "HAYIR, TRİP ATACAĞIM!" BUTTON
-     ********************************************************************/
-    const choiceArena = document.getElementById('choice-arena');
-    const forgiveBtn = document.getElementById('forgive-btn');
-    const tripBtn = document.getElementById('trip-btn');
-    const tripBtnText = document.getElementById('trip-btn-text');
-    const dodgeBadge = document.getElementById('dodge-badge');
-    const dodgeCountEl = document.getElementById('dodge-count');
-
-    let dodgeAttempts = 0;
-    const runawayCaptions = [
-      'Trip Butonu Bozuk, Basılmaz! 🙈',
-      'Ümit Besen Ağlıyor Yapma! 🎹😭',
-      'İşim Vardı Vallahi Kusura Bakma! 🥺',
-      'Çiçeklerin Hatrına Affet! 🌸',
-      'Yarın Görüntülü Film Sözü Var! 🍿',
-      'Yakalayamazsın Ki, Barışalım! 🏃‍♀️💨',
-      'Üstteki Pembe Buton Çok Tatlı Bak! 💖'
-    ];
-
-    function dodgeTripButton(e) {
-      if (e) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-      playDodgePop();
-      dodgeAttempts++;
-
-      dodgeBadge.classList.remove('hidden');
-      dodgeBadge.classList.add('flex');
-      dodgeCountEl.textContent = dodgeAttempts;
-      tripBtnText.textContent = runawayCaptions[(dodgeAttempts - 1) % runawayCaptions.length];
-
-      // Spawn small flower puff at current trip button center
-      const prevRect = tripBtn.getBoundingClientRect();
-      spawnTapFlower(prevRect.left + prevRect.width / 2, prevRect.top + prevRect.height / 2);
-
-      // Gentle grow on forgive button without overflowing card
-      const scale = Math.min(1.1, 1 + dodgeAttempts * 0.02);
-      forgiveBtn.style.transform = `scale(${scale})`;
-
-      // Switch trip button to absolute positioning inside choiceArena
-      tripBtn.style.position = 'absolute';
-      const arenaRect = choiceArena.getBoundingClientRect();
-      const posRect = forgiveBtn.getBoundingClientRect();
-      const bw = tripBtn.offsetWidth || 170;
-      const bh = tripBtn.offsetHeight || 40;
-      const pad = 10;
-
-      const minX = pad;
-      const maxX = Math.max(pad + 4, arenaRect.width - bw - pad);
-      const minY = pad;
-      const maxY = Math.max(pad + 4, arenaRect.height - bh - pad);
-
-      // Positive button bounds relative to arena + safety gap
-      const fLeft = posRect.left - arenaRect.left - 10;
-      const fRight = posRect.right - arenaRect.left + 10;
-      const fTop = posRect.top - arenaRect.top - 10;
-      const fBottom = posRect.bottom - arenaRect.top + 10;
-
-      const ptrX = ((e && (e.clientX || (e.touches && e.touches[0] && e.touches[0].clientX))) || (prevRect.left + bw / 2)) - arenaRect.left;
-      const ptrY = ((e && (e.clientY || (e.touches && e.touches[0] && e.touches[0].clientY))) || (prevRect.top + bh / 2)) - arenaRect.top;
-
-      let bestX = minX;
-      let bestY = maxY;
-      let bestScore = -1;
-
-      for (let i = 0; i < 28; i++) {
-        const cx = minX + Math.random() * (maxX - minX);
-        const cy = minY + Math.random() * (maxY - minY);
-        const overlapsForgive = !(cx + bw < fLeft || cx > fRight || cy + bh < fTop || cy > fBottom);
-        const dist = Math.hypot((cx + bw / 2) - ptrX, (cy + bh / 2) - ptrY);
-        const score = (overlapsForgive ? -10000 : 0) + dist;
-        if (score > bestScore) {
-          bestScore = score;
-          bestX = cx;
-          bestY = cy;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (index === 2) {
+          setTimeout(initScratchCanvas, 60);
+        } else if (index === 3) {
+          prepareVerdictStage();
         }
       }
 
-      tripBtn.style.left = `${Math.round(bestX)}px`;
-      tripBtn.style.top = `${Math.round(bestY)}px`;
-
-      updateFlowerSpeech('"Hop, trip butonu kaçtı! 🥺🌸 Gerçekten seni üzmek istemedim, yukardaki film butonuna bas barışalım! 🎬💖"');
-    }
-
-    ['touchstart', 'pointerdown', 'pointerenter', 'mouseenter', 'focus', 'click'].forEach((evtName) => {
-      tripBtn.addEventListener(evtName, dodgeTripButton, { passive: false });
-    });
-
-    /********************************************************************
-     * 6. FORGIVE CELEBRATION & VIP VIDEO MOVIE NIGHT TICKET
-     ********************************************************************/
-    const questionView = document.getElementById('question-view');
-    const celebrationView = document.getElementById('celebration-view');
-
-    forgiveBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      playSparkleChime();
-      launchPinkConfetti(95);
-      setTimeout(() => launchPinkConfetti(65), 350);
-      burstFlowersAt(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight * 0.6, 28);
-
-      celebrateHeartActive = true;
-      petalStormBoost = 4.8;
-      updateFlowerSpeech('"YAŞASIN BARIŞTIK! 🌸💖 Yarın görüntülü aramada en güzel filmi birlikte izliyoruz, söz! 🎬🍿"');
-
-      questionView.classList.add('hidden');
-      celebrationView.classList.remove('hidden');
-
-      if (nikahAudio.paused) {
-        nikahAudio.muted = false;
-        nikahAudio.play().catch(() => {});
-      }
-    });
-
-    const genreBtns = document.querySelectorAll('.genre-btn');
-    const ticketStamp = document.getElementById('ticket-stamp');
-    const ticketResultMsg = document.getElementById('ticket-result-msg');
-
-    genreBtns.forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        playSparkleChime();
-        const genre = btn.getAttribute('data-genre');
-
-        genreBtns.forEach((b) => {
-          b.classList.remove('bg-pink-500', 'text-white', 'border-pink-500');
-          b.classList.add('bg-white/90', 'text-pink-700', 'border-pink-200');
-        });
-        btn.classList.remove('bg-white/90', 'text-pink-700', 'border-pink-200');
-        btn.classList.add('bg-pink-500', 'text-white', 'border-pink-500');
-
-        ticketStamp.classList.remove('hidden');
-        ticketResultMsg.textContent = `Seçilen tür: ${genre} 🎬 Ekran görüntüsü alıp bana at, yarın tam olarak bunu izliyoruz! 📸💗`;
-        burstFlowersAt(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight * 0.65, 16);
-        launchPinkConfetti(40);
+      /* Sound Toggle */
+      const soundBtn = document.getElementById('sound-toggle-btn');
+      soundBtn.addEventListener('click', () => {
+        SoundFX.muted = !SoundFX.muted;
+        soundBtn.textContent = SoundFX.muted ? '🔇' : '🔊';
+        soundBtn.classList.toggle('muted', SoundFX.muted);
+        if (!SoundFX.muted) SoundFX.pop();
       });
-    });
 
-    document.getElementById('rebloom-celebration-btn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      triggerFlowerRebloom('"Barıştık diye bütün çiçekler bayram ediyor! 🌸🎬💖"', e.clientX, e.clientY);
-      launchPinkConfetti(55);
-    });
+      /* ---------------- STAGE 0 LOGIC ---------------- */
+      const stage0CatEl = document.getElementById('stage0-cat');
+      const stage0ProtestEl = document.getElementById('stage0-protest');
+      const stage0Protests = [
+        'Hemen yargısız infaz! Önce kanıtları gör 😤',
+        'Avukat kedim yolda, bi dinle kardeşim!',
+        'Tamam gülüyorsun ama kanıtlar çok sağlam, bas artık şu sarı butona 😂'
+      ];
 
-    // Global tap anywhere blooms a floating flower
-    document.addEventListener('click', (e) => {
-      if (!hasOpened) return;
-      if (e.target.closest('button')) return;
-      spawnTapFlower(e.clientX, e.clientY);
-    });
+      function resetStage0UI() {
+        stage0CatEl.innerHTML = getCatStickerSVG('cat-cool');
+        stage0ProtestEl.classList.remove('show');
+        stage0ProtestEl.textContent = '';
+      }
+
+      resetStage0UI();
+
+      document.getElementById('start-defense-btn').addEventListener('click', () => {
+        SoundFX.shadesDrop();
+        spawnStickerAt(window.innerWidth * 0.5, window.innerHeight * 0.45, { text: 'SAVUNMA BAŞLIYOR 😎', bg: '#FFD84D' });
+        state.evidenceIndex = 0;
+        renderEvidenceCard();
+        goToStage(1);
+      });
+
+      document.getElementById('stage0-accuse-btn').addEventListener('click', () => {
+        SoundFX.stampSus();
+        stage0CatEl.innerHTML = getCatStickerSVG('cat-shock');
+        const msg = stage0Protests[state.stage0Clicks % stage0Protests.length];
+        state.stage0Clicks += 1;
+        stage0ProtestEl.textContent = msg;
+        stage0ProtestEl.classList.add('show');
+      });
+
+      /* ---------------- STAGE 1: EVIDENCE CARDS ---------------- */
+      const EVIDENCES = [
+        {
+          topic: '🧥 Kültürel Sohbet',
+          title: 'Goca Yörük & Gocuk Muhabbeti 🧥',
+          cat: 'cat-angel',
+          text: "Biz orada ciddi ciddi yerel sözlük çalışması yapıyorduk. 'Bizim burada gocuk denir' derken neresi yavşama kardeşim ya? Tamamen kültürel belgesel tadında sohbetti.",
+          okBtn: 'Mantıklı, inandım 😌',
+          susBtn: 'Heee kesin öyledir 😒',
+          okDelta: 20,
+          susDelta: -15,
+          okStamp: 'ONAYLANDI ✓',
+          susStamp: 'ŞÜPHELİ 👀',
+          okReply: 'Oh be! Sözlük çalışmamızın kıymeti bilindi 😌📖',
+          susReply: 'İftira! Gocuk kelimesi tamamen masumdur!'
+        },
+        {
+          topic: '❄️ Yüksek Sanat',
+          title: 'O Kalp Değildi, Yüksek Sanattı ❄️🎨',
+          cat: 'cat-artist',
+          text: "Karın üstüne şekil çizmişim, 'ne güzel yapmışım bak hele hele' diye gururlanmışım. Mimar Sinan bile bu kadar yargılanmadı Beren...",
+          okBtn: 'Tamam güzel sanatmış 😌',
+          susBtn: 'Bildiğin kalp çizmişsin 😂',
+          okDelta: 20,
+          susDelta: -15,
+          okStamp: 'SANAT ESERİ ✓',
+          susStamp: 'ŞÜPHELİ 👀',
+          okReply: 'Sanattan anlayan insanın hali başka oluyor 😎🎨',
+          susReply: 'Şekil kalbe benziyor olabilir ama tamamen aerodinamik tesadüf!'
+        },
+        {
+          topic: '😎 Savunma Kapanışı',
+          title: 'Ne Yavşaması Kardeşim Ya?! 😎',
+          cat: 'cat-lawyer',
+          text: "Yavşama dediğin ciddi bir suçlamadır. Bizimki tamamen samimi, yüksek enerjili, sıfır art niyetli 'bak hele hele' coşkusudur. Dkkdkdkd gülüşün bile bunu kanıtlıyor.",
+          okBtn: 'Güldürdün, ikna oldum 😎',
+          susBtn: 'Avukatın bile kurtaramaz 😂',
+          okDelta: 25,
+          susDelta: -10,
+          okStamp: 'BERAAT YAKIN ✓',
+          susStamp: 'ŞÜPHELİ 👀',
+          okReply: 'Adalet yerini buluyor! Son bir kar testimiz kaldı ❄️',
+          susReply: 'Tamam son bir kozum var, karı kazı da gör!'
+        }
+      ];
+
+      const meterFill = document.getElementById('meter-fill');
+      const meterLabel = document.getElementById('meter-label');
+      const evidenceCounter = document.getElementById('evidence-counter');
+      const evidenceTopicPill = document.getElementById('evidence-topic-pill');
+      const evidenceTitle = document.getElementById('evidence-title');
+      const evidenceCat = document.getElementById('evidence-cat');
+      const evidenceText = document.getElementById('evidence-text');
+      const evidenceStamp = document.getElementById('evidence-stamp');
+      const evidenceReaction = document.getElementById('evidence-reaction');
+      const voteOkBtn = document.getElementById('vote-ok-btn');
+      const voteSusBtn = document.getElementById('vote-sus-btn');
+      const nextEvidenceBtn = document.getElementById('next-evidence-btn');
+
+      function updateInnocenceMeter() {
+        const score = Math.max(0, Math.min(100, state.innocenceScore));
+        state.innocenceScore = score;
+        meterFill.style.width = score + '%';
+        let label = 'Şüpheli Bakış 🤨';
+        let color = '#FFD84D';
+        if (score >= 75) {
+          label = 'Melek Gibi Masum 😇';
+          color = '#4ADE80';
+        } else if (score <= 35) {
+          label = 'Kırmızı Alarm 🚨';
+          color = '#FF6B6B';
+        }
+        meterFill.style.backgroundColor = color;
+        meterLabel.textContent = `${score}% — ${label}`;
+      }
+
+      function renderEvidenceCard() {
+        const item = EVIDENCES[state.evidenceIndex];
+        evidenceCounter.textContent = `Kanıt ${state.evidenceIndex + 1} / ${EVIDENCES.length}`;
+        evidenceTopicPill.textContent = item.topic;
+        evidenceTitle.textContent = item.title;
+        evidenceCat.innerHTML = getCatStickerSVG(item.cat);
+        evidenceText.textContent = item.text;
+
+        evidenceStamp.className = 'stamp-badge';
+        evidenceStamp.textContent = '';
+        evidenceReaction.classList.remove('show');
+        evidenceReaction.textContent = '';
+
+        voteOkBtn.textContent = item.okBtn;
+        voteSusBtn.textContent = item.susBtn;
+        voteOkBtn.disabled = false;
+        voteSusBtn.disabled = false;
+
+        nextEvidenceBtn.style.display = 'none';
+        nextEvidenceBtn.textContent = state.evidenceIndex === EVIDENCES.length - 1
+          ? 'Son Kanıta Geç ❄️ →'
+          : 'Sonraki Kanıt →';
+
+        updateInnocenceMeter();
+      }
+
+      function handleEvidenceVote(isPositive) {
+        const item = EVIDENCES[state.evidenceIndex];
+        voteOkBtn.disabled = true;
+        voteSusBtn.disabled = true;
+
+        if (isPositive) {
+          SoundFX.stampOk();
+          state.innocenceScore += item.okDelta;
+          evidenceStamp.textContent = item.okStamp;
+          evidenceStamp.className = 'stamp-badge stamp-ok stamped';
+          evidenceReaction.textContent = item.okReply;
+          evidenceReaction.style.background = '#DCFCE7';
+        } else {
+          SoundFX.stampSus();
+          state.susVotes += 1;
+          state.innocenceScore += item.susDelta;
+          evidenceCat.innerHTML = getCatStickerSVG('cat-shock');
+          evidenceStamp.textContent = item.susStamp;
+          evidenceStamp.className = 'stamp-badge stamp-sus stamped';
+          evidenceReaction.textContent = item.susReply;
+          evidenceReaction.style.background = '#FFE4E6';
+        }
+
+        evidenceReaction.classList.add('show');
+        updateInnocenceMeter();
+        nextEvidenceBtn.style.display = 'inline-flex';
+      }
+
+      voteOkBtn.addEventListener('click', () => handleEvidenceVote(true));
+      voteSusBtn.addEventListener('click', () => handleEvidenceVote(false));
+
+      nextEvidenceBtn.addEventListener('click', () => {
+        SoundFX.pop();
+        if (state.evidenceIndex < EVIDENCES.length - 1) {
+          state.evidenceIndex += 1;
+          renderEvidenceCard();
+        } else {
+          goToStage(2);
+        }
+      });
+
+      /* ---------------- STAGE 2: SNOW SCRATCH CANVAS ---------------- */
+      const scratchCatEl = document.getElementById('scratch-cat');
+      const scratchCanvas = document.getElementById('scratch-canvas');
+      const scratchPercentLabel = document.getElementById('scratch-percent-label');
+      const scratchProgressFill = document.getElementById('scratch-progress-fill');
+      const meltSnowBtn = document.getElementById('melt-snow-btn');
+      const toVerdictBtn = document.getElementById('to-verdict-btn');
+
+      scratchCatEl.innerHTML = getCatStickerSVG('cat-cool');
+
+      let scratchCtx = null;
+      let isScratching = false;
+      let scratchStrokeCount = 0;
+
+      function initScratchCanvas() {
+        const rect = scratchCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        scratchCanvas.width = Math.round(rect.width * dpr);
+        scratchCanvas.height = Math.round(rect.height * dpr);
+        scratchCanvas.classList.remove('cleared');
+
+        scratchCtx = scratchCanvas.getContext('2d', { willReadFrequently: true });
+        scratchCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const w = rect.width;
+        const h = rect.height;
+
+        // Frosted snow cover
+        const grad = scratchCtx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#FFFFFF');
+        grad.addColorStop(0.5, '#E2EEFF');
+        grad.addColorStop(1, '#CFE2FA');
+        scratchCtx.fillStyle = grad;
+        scratchCtx.fillRect(0, 0, w, h);
+
+        // Snowflake dots
+        for (let i = 0; i < 48; i++) {
+          const sx = Math.random() * w;
+          const sy = Math.random() * h;
+          const sr = Math.random() * 3 + 1.5;
+          scratchCtx.fillStyle = 'rgba(255,255,255,0.85)';
+          scratchCtx.beginPath();
+          scratchCtx.arc(sx, sy, sr, 0, Math.PI * 2);
+          scratchCtx.fill();
+        }
+
+        // Faint sketched snow-heart outline
+        scratchCtx.save();
+        scratchCtx.translate(w / 2, h / 2 - 6);
+        scratchCtx.strokeStyle = 'rgba(96, 165, 250, 0.55)';
+        scratchCtx.lineWidth = 4;
+        scratchCtx.setLineDash([7, 5]);
+        scratchCtx.beginPath();
+        scratchCtx.moveTo(0, 28);
+        scratchCtx.bezierCurveTo(-45, -2, -40, -40, 0, -16);
+        scratchCtx.bezierCurveTo(40, -40, 45, -2, 0, 28);
+        scratchCtx.stroke();
+        scratchCtx.restore();
+
+        // Instruction text
+        scratchCtx.fillStyle = '#1F2430';
+        scratchCtx.font = '700 15px Fredoka, sans-serif';
+        scratchCtx.textAlign = 'center';
+        scratchCtx.fillText('Karı kazımak için parmağını sürükle 👆❄️', w / 2, h - 22);
+
+        state.scratchCleared = false;
+        scratchStrokeCount = 0;
+        scratchPercentLabel.textContent = 'Kazınan kar: %0';
+        scratchProgressFill.style.width = '0%';
+        toVerdictBtn.style.display = 'none';
+      }
+
+      function computeScratchedRatio() {
+        if (!scratchCtx) return 0;
+        const pixels = scratchCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+        let cleared = 0;
+        let total = 0;
+        // Sample every 16th pixel for fast mobile performance
+        for (let i = 3; i < pixels.length; i += 64) {
+          total += 1;
+          if (pixels[i] < 128) cleared += 1;
+        }
+        return total > 0 ? Math.round((cleared / total) * 100) : 0;
+      }
+
+      function revealScratchCard() {
+        if (state.scratchCleared) return;
+        state.scratchCleared = true;
+        scratchCanvas.classList.add('cleared');
+        scratchPercentLabel.textContent = 'Kazınan kar: %100 ✨';
+        scratchProgressFill.style.width = '100%';
+        toVerdictBtn.style.display = 'inline-flex';
+        SoundFX.shadesDrop();
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 45, spread: 60, origin: { y: 0.58 } });
+        }
+      }
+
+      function scratchAtPointer(e) {
+        if (!scratchCtx || state.scratchCleared) return;
+        const rect = scratchCanvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        scratchCtx.save();
+        scratchCtx.globalCompositeOperation = 'destination-out';
+        scratchCtx.beginPath();
+        scratchCtx.arc(x, y, 25, 0, Math.PI * 2);
+        scratchCtx.fill();
+        scratchCtx.restore();
+
+        SoundFX.scratch();
+        scratchStrokeCount += 1;
+
+        if (scratchStrokeCount % 5 === 0) {
+          const pct = computeScratchedRatio();
+          const shownPct = Math.min(100, Math.round((pct / 45) * 100));
+          scratchPercentLabel.textContent = `Kazınan kar: %${shownPct}`;
+          scratchProgressFill.style.width = shownPct + '%';
+          if (pct >= 45) {
+            revealScratchCard();
+          }
+        }
+      }
+
+      scratchCanvas.addEventListener('pointerdown', (e) => {
+        isScratching = true;
+        if (scratchCanvas.setPointerCapture) {
+          try { scratchCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        scratchAtPointer(e);
+      });
+
+      scratchCanvas.addEventListener('pointermove', (e) => {
+        if (!isScratching) return;
+        scratchAtPointer(e);
+      });
+
+      window.addEventListener('pointerup', () => {
+        isScratching = false;
+      });
+
+      meltSnowBtn.addEventListener('click', revealScratchCard);
+      toVerdictBtn.addEventListener('click', () => {
+        SoundFX.pop();
+        goToStage(3);
+      });
+
+      /* ---------------- STAGE 3: VERDICT & RUNAWAY BUTTON ---------------- */
+      const verdictCatEl = document.getElementById('verdict-cat');
+      const verdictScoreTag = document.getElementById('verdict-score-tag');
+      const verdictRecapEl = document.getElementById('verdict-recap');
+      const dodgeExcuseBox = document.getElementById('dodge-excuse-box');
+      const innocentBtn = document.getElementById('innocent-btn');
+      const dodgeArena = document.getElementById('dodge-arena');
+      const runawayBtn = document.getElementById('runaway-btn');
+
+      const DODGE_EXCUSES = [
+        'Hop hop nereye basıyorsun?! İftira bu! 😤',
+        'Kar soğuktu, elim kaydı da kalp oldu diyorum ya! ❄️',
+        'Tamam belki %3,5 tatlılık payı olabilir ama yavşama değil! 🧐',
+        'Goca Yörük şahidimdir, basma o butona 😂',
+        'Dkkdkdkd bırak artık şu butonu, kabul et masumum 😎'
+      ];
+      const DODGE_CATS = ['cat-shock', 'cat-angel', 'cat-cool', 'cat-shock', 'cat-lawyer'];
+
+      function prepareVerdictStage() {
+        state.dodgeCount = 0;
+        state.caughtEnding = false;
+        verdictCatEl.innerHTML = getCatStickerSVG('cat-lawyer');
+        verdictScoreTag.textContent = `Masumiyet: %${state.innocenceScore}`;
+
+        if (state.susVotes === 0) {
+          verdictRecapEl.textContent = 'Tüm kanıtlara ikna oldun, beraat çok yakın 😎';
+        } else if (state.susVotes === 3) {
+          verdictRecapEl.textContent = 'Hepsine şüpheli bastın ama savunma hala dimdik ayakta 😂';
+        } else {
+          verdictRecapEl.textContent = `Şimdiye kadar ${state.susVotes} şüpheli oy verdin, son karar senin! 🧐`;
+        }
+
+        innocentBtn.style.transform = 'scale(1)';
+        dodgeExcuseBox.classList.remove('show');
+        dodgeExcuseBox.textContent = '';
+
+        runawayBtn.textContent = 'Yok ya, bildiğin yavşadın 😂';
+        runawayBtn.style.left = '50%';
+        runawayBtn.style.top = '50%';
+        runawayBtn.style.transform = 'translate(-50%, -50%)';
+      }
+
+      innocentBtn.addEventListener('click', () => {
+        state.caughtEnding = false;
+        showFinalCelebration();
+      });
+
+      runawayBtn.addEventListener('click', () => {
+        if (state.dodgeCount >= 6) {
+          state.caughtEnding = true;
+          showFinalCelebration();
+          return;
+        }
+
+        if (state.dodgeCount === 5) {
+          state.dodgeCount = 6;
+          SoundFX.stampOk();
+          verdictCatEl.innerHTML = getCatStickerSVG('cat-cool');
+          dodgeExcuseBox.textContent = 'Tamam pes! Yakaladın butonu, tıkla da belgeni al 😂';
+          dodgeExcuseBox.classList.add('show');
+          runawayBtn.textContent = 'Tamam yakalandın ama çok güldürdün 😂';
+          runawayBtn.style.left = '50%';
+          runawayBtn.style.top = '50%';
+          runawayBtn.style.transform = 'translate(-50%, -50%)';
+          return;
+        }
+
+        const idx = state.dodgeCount;
+        state.dodgeCount += 1;
+        SoundFX.dodge();
+
+        verdictCatEl.innerHTML = getCatStickerSVG(DODGE_CATS[idx % DODGE_CATS.length]);
+        dodgeExcuseBox.textContent = DODGE_EXCUSES[idx];
+        dodgeExcuseBox.classList.add('show');
+
+        // Grow the innocent button slightly with each dodge
+        const scale = (1 + state.dodgeCount * 0.035).toFixed(3);
+        innocentBtn.style.transform = `scale(${scale})`;
+
+        const arenaRect = dodgeArena.getBoundingClientRect();
+        const btnRect = runawayBtn.getBoundingClientRect();
+        const pad = 8;
+        const maxLeft = Math.max(pad, arenaRect.width - btnRect.width - pad);
+        const maxTop = Math.max(pad, arenaRect.height - btnRect.height - pad);
+
+        const curLeft = btnRect.left - arenaRect.left;
+        const curTop = btnRect.top - arenaRect.top;
+
+        let nextLeft = pad + Math.random() * (maxLeft - pad);
+        let nextTop = pad + Math.random() * (maxTop - pad);
+        for (let attempt = 0; attempt < 6; attempt++) {
+          if (Math.hypot(nextLeft - curLeft, nextTop - curTop) > 55) break;
+          nextLeft = pad + Math.random() * (maxLeft - pad);
+          nextTop = pad + Math.random() * (maxTop - pad);
+        }
+
+        runawayBtn.style.transform = 'translate(0, 0)';
+        runawayBtn.style.left = Math.round(nextLeft) + 'px';
+        runawayBtn.style.top = Math.round(nextTop) + 'px';
+      });
+
+      /* ---------------- STAGE 4: FINAL CELEBRATION & STICKER CANNON ---------------- */
+      const finalCatEl = document.getElementById('final-cat');
+      const certTitleEl = document.getElementById('cert-title');
+      const certVerdictLineEl = document.getElementById('cert-verdict-line');
+
+      function showFinalCelebration() {
+        goToStage(4);
+        SoundFX.fanfare();
+        finalCatEl.innerHTML = getCatStickerSVG('cat-party');
+
+        if (state.caughtEnding) {
+          certTitleEl.textContent = "RESMİ 'AZICIK YAKALANDIN AMA GÜLDÜRDÜN' BELGESİ";
+          certVerdictLineEl.textContent = 'İtiraz reddedildi ama kahkaha indirimi uygulandı (Beren Onaylı ✅)';
+          certVerdictLineEl.style.background = '#FEF3C7';
+        } else {
+          certTitleEl.textContent = 'RESMİ BERAAT & KARDEŞLİK BELGESİ';
+          certVerdictLineEl.textContent = 'Ne yavşaması kardeşim ya — %100 Masum & Sanatsever (Beren Onaylı ✅)';
+          certVerdictLineEl.style.background = '#DCFCE7';
+        }
+
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 85, spread: 80, origin: { y: 0.6 } });
+        }
+      }
+
+      const CANNON_ITEMS = {
+        shades: [
+          { text: '😎 GÖZLÜK TAK', bg: '#FFD84D' },
+          { text: 'NE YAVŞAMASI 😎', bg: '#60A5FA' },
+          { text: 'COOL KEDİ 🐱', bg: '#C4B5FD' }
+        ],
+        laugh: [
+          { text: 'DKKDKDKD 😂', bg: '#FFD84D' },
+          { text: 'SESLİ GÜLDÜM 😂', bg: '#FF6B6B' },
+          { text: 'YAVŞAMA DİYOM 🤣', bg: '#C4B5FD' }
+        ],
+        snow: [
+          { text: 'BAK HELE HELE ❄️', bg: '#60A5FA' },
+          { text: 'KAR SANATI 🤍', bg: '#FFFFFF' },
+          { text: 'SOĞUKTU ELİM KAYDI ❄️', bg: '#C4B5FD' }
+        ],
+        yoruk: [
+          { text: 'GOCA YÖRÜK 🧥', bg: '#4ADE80' },
+          { text: 'BİZİM BURDA GOCUK DENİR', bg: '#FFD84D' },
+          { text: 'BELGESEL TADINDA 🎥', bg: '#60A5FA' }
+        ]
+      };
+
+      document.querySelectorAll('.cannon-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const type = btn.getAttribute('data-cannon');
+          const list = CANNON_ITEMS[type] || BADGE_POOL;
+          SoundFX.pop();
+          for (let i = 0; i < 6; i++) {
+            setTimeout(() => {
+              const rx = window.innerWidth * (0.18 + Math.random() * 0.64);
+              const ry = window.innerHeight * (0.28 + Math.random() * 0.45);
+              spawnStickerAt(rx, ry, list[i % list.length]);
+            }, i * 55);
+          }
+          if (typeof confetti === 'function') {
+            confetti({ particleCount: 24, spread: 55, origin: { y: 0.72 } });
+          }
+        });
+      });
+
+      /* ---------------- REPLAY / RESET ---------------- */
+      document.getElementById('replay-btn').addEventListener('click', () => {
+        SoundFX.shadesDrop();
+        state.stage0Clicks = 0;
+        state.evidenceIndex = 0;
+        state.innocenceScore = 50;
+        state.susVotes = 0;
+        state.scratchCleared = false;
+        state.dodgeCount = 0;
+        state.caughtEnding = false;
+        resetStage0UI();
+        updateInnocenceMeter();
+        goToStage(0);
+      });
+    })();
   </script>
 </body>
 </html>
