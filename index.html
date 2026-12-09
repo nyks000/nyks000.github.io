@@ -3,33 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#070B14" />
-  <title>Helin'e · Konya'dan Ağrı'ya Yağmurlu Bir İtiraf</title>
-  <meta name="description" content="Fırıldak Hanım'a, iki günlük sessizliğin ardından Konya'dan Ağrı'ya uzanan samimi bir itiraf ve özür." />
+  <meta name="theme-color" content="#090814" />
+  <title>Yıldızname • Kozmik Nasip Sorgulama</title>
+  <meta name="description" content="Burç uyumu, tarot ve kahve falıyla alnına yazılan kişiyi keşfet." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   <style>
     :root {
-      --bg-top: #060a13;
-      --bg-mid: #0c1424;
-      --bg-bot: #101b30;
-      --glass: rgba(14, 21, 37, 0.68);
-      --glass-strong: rgba(18, 27, 46, 0.84);
-      --border: rgba(255, 255, 255, 0.13);
-      --border-warm: rgba(244, 176, 132, 0.36);
-      --ink: #f4efe6;
-      --ink-soft: rgba(244, 239, 230, 0.74);
-      --ink-muted: rgba(244, 239, 230, 0.48);
-      --amber: #f4b084;
-      --amber-glow: rgba(244, 176, 132, 0.35);
-      --gold: #fbd38d;
-      --crimson: #e05263;
-      --crimson-soft: rgba(224, 82, 99, 0.18);
-      --rose: #e89aa5;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --bg-deep: #090814;
+      --bg-mid: #141029;
+      --card-bg: rgba(22, 17, 42, 0.84);
+      --card-bg-solid: #181330;
+      --card-border: rgba(232, 197, 116, 0.28);
+      --gold: #E8C574;
+      --gold-light: #F7E3A8;
+      --gold-dim: rgba(232, 197, 116, 0.14);
+      --rose: #E8799B;
+      --rose-dim: rgba(232, 121, 155, 0.16);
+      --text-main: #F6F1E7;
+      --text-muted: #B6ADC9;
+      --success: #7EE0B5;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-celestial: 0 18px 46px rgba(4, 3, 12, 0.72), 0 0 0 1px rgba(232, 197, 116, 0.12);
     }
 
     * {
@@ -42,2293 +42,1845 @@
       padding: 0;
       min-height: 100dvh;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--ink);
-      background: #060a13;
+      color: var(--text-main);
+      background: radial-gradient(circle at 50% 0%, #1d153d 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
     }
 
-    /* Fullscreen Dynamic Sky + Rain Canvas */
-    #sky-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      background: radial-gradient(circle at 50% 18%, #15223d 0%, #09101f 52%, #050811 100%);
-      transition: background 1.8s var(--ease-out);
-      pointer-events: none;
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      letter-spacing: -0.01em;
     }
 
-    body[data-stage="3"] #sky-backdrop {
-      background: radial-gradient(circle at 50% 25%, #24263f 0%, #11182b 58%, #090d19 100%);
-    }
-
-    body[data-stage="4"] #sky-backdrop {
-      background: radial-gradient(circle at 50% 22%, #2b2443 0%, #161932 58%, #0b0e1e 100%);
-    }
-
-    body[data-stage="5"] #sky-backdrop {
-      background: radial-gradient(circle at 50% 82%, rgba(164, 89, 86, 0.42) 0%, rgba(73, 46, 63, 0.72) 40%, #1c172b 82%, #110f1d 100%);
-    }
-
-    #rain-canvas {
+    /* Starfield canvas */
+    #starfield {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 1;
       pointer-events: none;
+      z-index: 0;
     }
 
-    /* Subtle film grain vignette */
-    .vignette-layer {
+    /* Ambient glow */
+    .nebula-glow {
       position: fixed;
       inset: 0;
-      z-index: 2;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 50%, transparent 48%, rgba(3, 5, 11, 0.58) 100%);
+      z-index: 0;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(232, 121, 155, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 82% 76%, rgba(232, 197, 116, 0.08) 0%, transparent 42%);
     }
 
-    /* Main Shell */
-    .cinema-shell {
+    /* Astrolabe ornament */
+    .astrolabe-bg {
+      position: fixed;
+      top: -110px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 420px;
+      height: 420px;
+      opacity: 0.14;
+      pointer-events: none;
+      z-index: 0;
+      animation: slowSpin 90s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: translateX(-50%) rotate(0deg); }
+      to { transform: translateX(-50%) rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .astrolabe-bg { animation: none; }
+    }
+
+    .app-shell {
       position: relative;
-      z-index: 3;
-      max-width: 490px;
-      margin: 0 auto;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
       min-height: 100dvh;
-      padding: calc(14px + env(safe-area-inset-top)) 16px calc(38px + env(safe-area-inset-bottom));
+      margin: 0 auto;
+      padding: 16px 16px 40px;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
+      gap: 14px;
     }
 
-    /* Top HUD */
-    .hud {
-      position: fixed;
-      top: calc(12px + env(safe-area-inset-top));
-      left: 50%;
-      transform: translateX(-50%) translateY(-16px);
-      width: min(460px, calc(100% - 28px));
-      min-height: 48px;
-      z-index: 40;
+    /* Top bar */
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 8px 14px;
-      background: rgba(9, 14, 26, 0.86);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
+      gap: 8px;
+      padding: 10px 14px;
+      background: rgba(16, 12, 33, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
       border-radius: 999px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    .hud.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .hud-route {
+    .brand-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
+      gap: 7px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      color: var(--gold-light);
       text-transform: uppercase;
-      color: var(--ink-soft);
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .hud-route .dot-live {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--amber);
-      box-shadow: 0 0 10px var(--amber);
-      animation: pulseSoft 2.4s ease-in-out infinite;
+    @media (max-width: 400px) {
+      .brand-pill {
+        font-size: 0.63rem;
+        letter-spacing: 0.04em;
+      }
     }
 
-    .hud-steps {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .hud-dot {
+    .brand-dot {
       width: 7px;
       height: 7px;
-      padding: 0;
-      border: 0;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22);
-      cursor: default;
-      transition: width 0.35s var(--ease-out), background 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    .hud-dot.done {
-      background: rgba(244, 176, 132, 0.68);
-      cursor: pointer;
-    }
-
-    .hud-dot.active {
-      width: 22px;
-      background: var(--amber);
-      box-shadow: 0 0 12px var(--amber-glow);
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+      flex-shrink: 0;
     }
 
     .sound-btn {
-      width: 32px;
-      height: 32px;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--ink);
+      gap: 5px;
+      background: rgba(232, 197, 116, 0.1);
+      border: 1px solid rgba(232, 197, 116, 0.3);
+      color: var(--gold-light);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      transition: background 0.2s, transform 0.15s;
+      flex-shrink: 0;
     }
 
-    .sound-btn:active {
-      transform: scale(0.92);
+    .sound-btn:hover { background: rgba(232, 197, 116, 0.2); }
+    .sound-btn:active { transform: scale(0.96); }
+
+    /* Ticker */
+    .status-ticker {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      padding: 2px 6px;
     }
 
-    .sound-btn.active {
-      border-color: var(--border-warm);
-      background: rgba(244, 176, 132, 0.15);
-      color: var(--amber);
+    /* Glass Card */
+    .celestial-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      box-shadow: var(--shadow-celestial);
+      position: relative;
+      overflow: hidden;
     }
 
-    /* Stages */
+    .celestial-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(247, 227, 168, 0.32), transparent 45%, rgba(232, 121, 155, 0.2));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Stage visibility */
     .stage {
       display: none;
       flex-direction: column;
-      gap: 16px;
-      width: 100%;
-      margin: auto 0;
-      padding-top: calc(74px + env(safe-area-inset-top));
-    }
-
-    .stage#stage-0 {
-      margin: auto 0;
-      padding-top: 0;
+      gap: 14px;
+      animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .stage.active {
       display: flex;
-      animation: stageEnter 0.72s var(--ease-out) both;
     }
 
-    @keyframes stageEnter {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes pulseSoft {
-      0%, 100% { opacity: 0.55; transform: scale(0.92); }
-      50% { opacity: 1; transform: scale(1.12); }
-    }
-
-    /* Typography */
-    .serif {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-    }
-
-    .handwriting {
-      font-family: 'Caveat', cursive;
+    /* Hero header */
+    .hero-head {
+      text-align: center;
+      margin-bottom: 6px;
     }
 
     .eyebrow {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--amber);
-      opacity: 0.9;
+      color: var(--gold);
+      margin-bottom: 8px;
     }
 
-    .display-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.4rem, 9vw, 3.25rem);
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: 1.85rem;
+      line-height: 1.18;
+      color: var(--text-main);
+      background: linear-gradient(180deg, #FFFDF8 0%, #F7E3A8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* Form Controls */
+    .field-block {
+      margin-top: 16px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
       font-weight: 600;
-      line-height: 1.04;
-      margin: 0;
-      letter-spacing: -0.01em;
+      color: var(--gold-light);
+      margin-bottom: 8px;
     }
 
-    .section-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1.7rem, 6vw, 2.15rem);
-      font-weight: 600;
-      line-height: 1.15;
-      margin: 0;
+    .field-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 400;
     }
 
-    .lead-copy {
-      font-size: 0.94rem;
-      line-height: 1.68;
-      color: var(--ink-soft);
-      margin: 0;
-    }
-
-    /* Frosted Glass Panel */
-    .glass-card {
-      position: relative;
-      background: var(--glass);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 24px 20px;
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-
-    .glass-card.warm-border {
-      border-color: var(--border-warm);
-    }
-
-    /* Buttons */
-    .btn-primary {
+    .text-input {
       width: 100%;
-      display: inline-flex;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 9, 24, 0.76);
+      border: 1px solid rgba(232, 197, 116, 0.28);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .text-input::placeholder {
+      color: rgba(182, 173, 201, 0.52);
+    }
+
+    .text-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(232, 197, 116, 0.15);
+    }
+
+    /* Vibe Pills */
+    .vibe-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .vibe-pill {
+      flex: 1 1 auto;
+      min-width: 120px;
+      padding: 9px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(232, 197, 116, 0.22);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .vibe-pill:hover {
+      border-color: rgba(232, 197, 116, 0.5);
+      color: var(--text-main);
+    }
+
+    .vibe-pill.selected {
+      background: linear-gradient(135deg, rgba(232, 197, 116, 0.22), rgba(232, 121, 155, 0.16));
+      border-color: var(--gold);
+      color: var(--gold-light);
+      box-shadow: 0 0 14px rgba(232, 197, 116, 0.18);
+    }
+
+    /* 12-Zodiac 3x4 Grid */
+    .zodiac-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .zodiac-btn {
+      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 15px 20px;
-      border-radius: 16px;
-      border: 1px solid rgba(251, 211, 141, 0.55);
-      background: linear-gradient(135deg, rgba(244, 176, 132, 0.95) 0%, rgba(226, 142, 121, 0.95) 100%);
-      color: #181118;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.95rem;
+      gap: 3px;
+      padding: 10px 6px;
+      border-radius: var(--radius-md);
+      background: rgba(12, 10, 26, 0.72);
+      border: 1px solid rgba(232, 197, 116, 0.18);
+      color: var(--text-main);
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .zodiac-btn:hover {
+      border-color: rgba(232, 197, 116, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .zodiac-btn.selected {
+      background: linear-gradient(160deg, rgba(232, 197, 116, 0.24), rgba(232, 121, 155, 0.14));
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(232, 197, 116, 0.24);
+    }
+
+    .zodiac-glyph {
+      font-size: 1.35rem;
+      line-height: 1;
+      color: var(--gold-light);
+    }
+
+    .zodiac-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .zodiac-dates {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+    }
+
+    .trait-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(232, 197, 116, 0.08);
+      border: 1px dashed rgba(232, 197, 116, 0.32);
+      font-size: 0.79rem;
+      line-height: 1.45;
+      color: var(--gold-light);
+      display: none;
+    }
+
+    .trait-box.visible {
+      display: block;
+      animation: fadeSlideUp 0.25s ease;
+    }
+
+    .inline-error {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(232, 121, 155, 0.14);
+      border: 1px solid rgba(232, 121, 155, 0.45);
+      color: #FFD2E0;
+      font-size: 0.8rem;
+      text-align: center;
+      display: none;
+    }
+
+    .inline-error.visible {
+      display: block;
+      animation: fadeSlideUp 0.2s ease;
+    }
+
+    /* Primary & Secondary Buttons */
+    .btn-gold {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px 18px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #F7E3A8 0%, #E8C574 52%, #D4A64A 100%);
+      color: #161026;
+      font-family: inherit;
+      font-size: 0.96rem;
       font-weight: 700;
       letter-spacing: 0.01em;
       cursor: pointer;
-      box-shadow: 0 12px 30px rgba(244, 176, 132, 0.24);
-      transition: transform 0.18s var(--ease-out), box-shadow 0.25s ease, opacity 0.3s ease;
-      text-decoration: none;
+      box-shadow: 0 10px 26px rgba(232, 197, 116, 0.28);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s;
     }
 
-    .btn-primary:hover {
-      box-shadow: 0 14px 36px rgba(244, 176, 132, 0.34);
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba(232, 197, 116, 0.36);
     }
 
-    .btn-primary:active {
-      transform: scale(0.98);
+    .btn-gold:active {
+      transform: scale(0.985);
     }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      color: var(--ink-soft);
-      border-radius: 14px;
+      width: 100%;
       padding: 12px 16px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
-    }
-
-    .btn-ghost:active {
-      transform: scale(0.97);
-    }
-
-    .btn-text-subtle {
-      background: none;
-      border: 0;
-      color: var(--ink-muted);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-      padding: 8px 12px;
-      align-self: center;
-      transition: color 0.2s ease;
-    }
-
-    .btn-text-subtle:hover {
-      color: var(--ink-soft);
-    }
-
-    .reveal-next {
-      display: none;
-      margin-top: 12px;
-    }
-
-    .reveal-next.unlocked {
-      display: block;
-      animation: stageEnter 0.55s var(--ease-out) both;
-    }
-
-    /* Prologue */
-    .prologue-card {
-      text-align: center;
-      padding: 34px 24px 28px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .prologue-rain-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
+      border-radius: var(--radius-md);
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      font-size: 0.72rem;
+      border: 1px solid rgba(232, 197, 116, 0.3);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
       font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--amber);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
     }
 
-    .prologue-divider {
-      width: 44px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--amber), transparent);
-      margin: 2px 0;
+    .btn-ghost:hover {
+      background: rgba(232, 197, 116, 0.11);
+      border-color: var(--gold);
     }
 
-    /* Act 1: Word Shatter */
-    .shatter-box {
+    .btn-ghost:active { transform: scale(0.985); }
+
+    .btn-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      padding: 6px;
+      align-self: center;
+    }
+
+    .btn-link:hover { color: var(--gold-light); }
+
+    /* Stage 2: Tarot Cards & Fincan */
+    .ritual-step-title {
+      font-size: 1.32rem;
+      margin: 0 0 6px;
+      text-align: center;
+      color: var(--gold-light);
+    }
+
+    .ritual-sub {
+      margin: 0 0 16px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .tarot-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      perspective: 1000px;
+    }
+
+    .tarot-card {
       position: relative;
-      min-height: 158px;
+      height: 162px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+    }
+
+    .tarot-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .tarot-card.dimmed {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .tarot-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 15px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px 12px;
-      border-radius: 20px;
-      background: rgba(7, 11, 20, 0.56);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      margin-top: 8px;
-      overflow: hidden;
+      padding: 10px 8px;
+      text-align: center;
     }
 
-    .word-shards {
+    .tarot-back {
+      background: linear-gradient(155deg, #211847 0%, #100C23 100%);
+      border: 1.5px solid rgba(232, 197, 116, 0.55);
+      box-shadow: inset 0 0 18px rgba(232, 197, 116, 0.14), 0 10px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .tarot-filigree {
+      width: 100%;
+      height: 100%;
+      border: 1px dashed rgba(232, 197, 116, 0.35);
+      border-radius: 10px;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--gold);
+    }
+
+    .tarot-front {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, #2B1F54 0%, #171130 100%);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 24px rgba(232, 197, 116, 0.26);
+      color: var(--text-main);
+      gap: 6px;
+    }
+
+    .tarot-icon {
+      font-size: 1.65rem;
+      line-height: 1;
+    }
+
+    .tarot-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.2;
+    }
+
+    .tarot-mini {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .tarot-omen {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(232, 197, 116, 0.1);
+      border: 1px solid rgba(232, 197, 116, 0.35);
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: var(--gold-light);
+      display: none;
+    }
+
+    .tarot-omen.visible {
+      display: block;
+      animation: fadeSlideUp 0.3s ease;
+    }
+
+    /* Step 2B: Fincan / Orb */
+    .fincan-panel {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(232, 197, 116, 0.18);
+      text-align: center;
+      display: none;
+    }
+
+    .fincan-panel.visible {
+      display: block;
+      animation: fadeSlideUp 0.35s ease;
+    }
+
+    .fincan-orb-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
       gap: 10px;
-      z-index: 2;
-      transition: opacity 0.45s ease;
-    }
-
-    .word-shard {
-      position: relative;
-      padding: 11px 18px;
-      border-radius: 14px;
-      border: 1px solid rgba(224, 82, 99, 0.45);
-      background: linear-gradient(145deg, rgba(224, 82, 99, 0.22), rgba(24, 15, 24, 0.72));
-      color: #ffdce1;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.55rem;
-      font-weight: 600;
+      width: 100%;
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 35%, rgba(232, 197, 116, 0.22), rgba(22, 17, 42, 0.92));
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+      font-family: inherit;
       cursor: pointer;
-      user-select: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      transition: transform 0.35s var(--ease-out), opacity 0.4s ease, filter 0.35s ease;
+      box-shadow: 0 0 30px rgba(232, 197, 116, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .word-shard:active {
-      transform: scale(0.94);
+    .fincan-orb-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 38px rgba(232, 197, 116, 0.34);
     }
 
-    .word-shard.dissolved {
-      opacity: 0;
-      transform: translateY(-24px) scale(1.18) rotate(-4deg);
-      filter: blur(8px);
-      pointer-events: none;
+    .fincan-orb-btn:active { transform: scale(0.98); }
+
+    .fincan-pulse {
+      animation: orbFloat 2.8s ease-in-out infinite;
     }
 
-    .shard-hint {
-      margin-top: 14px;
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      text-align: center;
-      transition: opacity 0.3s ease;
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
     }
 
-    .truth-bloom {
-      display: none;
+    /* Stage 3: Cosmic Scan */
+    .scan-wrapper {
+      display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 18px 14px;
       text-align: center;
-      width: 100%;
-      border-radius: 16px;
-      background: radial-gradient(circle at 50% 50%, rgba(244, 176, 132, 0.16), transparent 76%);
-    }
-
-    .truth-bloom.visible {
-      display: flex;
-      animation: stageEnter 0.7s var(--ease-out) both;
-    }
-
-    .truth-bloom-quote {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: clamp(1.45rem, 5.4vw, 1.85rem);
-      line-height: 1.32;
-      color: var(--gold);
-      margin: 0;
-      text-shadow: 0 2px 24px rgba(244, 176, 132, 0.25);
-    }
-
-    .ember-particle {
-      position: absolute;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 10px var(--amber);
-      pointer-events: none;
-      z-index: 4;
-      animation: emberRise 0.85s var(--ease-out) forwards;
-    }
-
-    @keyframes emberRise {
-      0% { opacity: 1; transform: translate(0, 0) scale(1); }
-      100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, -48px)) scale(0.2); }
-    }
-
-    .accountability-note {
-      font-size: 0.85rem;
-      line-height: 1.6;
-      color: var(--ink-soft);
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border-left: 2px solid var(--crimson);
-      transition: border-color 0.6s ease, background 0.6s ease;
-    }
-
-    .accountability-note.healed {
-      border-left-color: var(--amber);
-      background: rgba(244, 176, 132, 0.07);
-    }
-
-    /* Act 2: Rewind Phone Memory */
-    .call-memory-panel {
-      border-radius: 20px;
-      padding: 18px 16px;
-      background: linear-gradient(165deg, rgba(16, 23, 40, 0.9), rgba(10, 14, 26, 0.92));
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      flex-direction: column;
+      padding: 12px 4px;
       gap: 14px;
     }
 
-    .call-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .caller-meta {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-      flex: 1 1 auto;
-    }
-
-    .caller-avatar {
-      width: 42px;
-      height: 42px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle at 30% 30%, rgba(244, 176, 132, 0.35), rgba(224, 82, 99, 0.2));
-      border: 1px solid rgba(244, 176, 132, 0.4);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--gold);
-    }
-
-    .caller-name {
-      font-weight: 600;
-      font-size: 0.96rem;
-      color: var(--ink);
-    }
-
-    .caller-sub {
-      font-size: 0.75rem;
-      color: var(--ink-muted);
-    }
-
-    .call-status-pill {
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--crimson-soft);
-      color: #ffadb7;
-      border: 1px solid rgba(224, 82, 99, 0.35);
-      white-space: nowrap;
-      transition: all 0.4s ease;
-    }
-
-    .call-status-pill.rewinding {
-      background: rgba(244, 176, 132, 0.16);
-      color: var(--amber);
-      border-color: rgba(244, 176, 132, 0.4);
-    }
-
-    .call-status-pill.restored {
-      background: rgba(251, 211, 141, 0.2);
-      color: var(--gold);
-      border-color: rgba(251, 211, 141, 0.55);
-    }
-
-    .waveform {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      height: 36px;
-      padding: 0 8px;
-    }
-
-    .wave-bar {
-      width: 4px;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(224, 82, 99, 0.5);
-      transition: height 0.2s ease, background 0.35s ease;
-    }
-
-    .rewind-quote-box {
-      min-height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .rewind-quote {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 1.24rem;
-      line-height: 1.38;
-      color: var(--ink);
-      margin: 0;
-      transition: opacity 0.25s ease;
-    }
-
-    .scrubber-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .scrubber-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-      font-weight: 500;
-    }
-
-    .rewind-range {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--amber) 0%, rgba(255, 255, 255, 0.14) 0%);
-      outline: none;
-      touch-action: none;
-      cursor: pointer;
-    }
-
-    .rewind-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fff5e8, var(--amber));
-      border: 2px solid #1a1218;
-      box-shadow: 0 0 18px rgba(244, 176, 132, 0.55);
-      cursor: grab;
-    }
-
-    .rewind-range::-moz-range-thumb {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fff5e8, var(--amber));
-      border: 2px solid #1a1218;
-      box-shadow: 0 0 18px rgba(244, 176, 132, 0.55);
-      cursor: grab;
-    }
-
-    /* Act 3: Foggy Window */
-    .window-frame {
+    .scan-ring {
       position: relative;
-      width: 100%;
-      min-height: 276px;
-      height: auto;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.14);
-      background:
-        radial-gradient(circle at 75% 24%, rgba(244, 176, 132, 0.2), transparent 52%),
-        linear-gradient(160deg, #161d31 0%, #101626 100%);
-      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.55);
-      user-select: none;
-    }
-
-    .window-mullion-v {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 2px;
-      background: rgba(255, 255, 255, 0.06);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .window-mullion-h {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 50%;
-      height: 2px;
-      background: rgba(255, 255, 255, 0.06);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .window-note {
-      position: relative;
-      z-index: 2;
-      min-height: 272px;
-      padding: 28px 20px;
+      width: 132px;
+      height: 132px;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      gap: 11px;
-      text-align: center;
     }
 
-    .window-note p {
-      margin: 0;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.16rem;
-      line-height: 1.44;
-      color: var(--ink);
-    }
-
-    .window-note .note-sign {
-      font-family: 'Caveat', cursive;
-      font-size: 1.45rem;
-      color: var(--gold);
-      margin-top: 4px;
-    }
-
-    #fog-canvas {
+    .scan-ring svg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 5;
-      touch-action: none;
-      cursor: crosshair;
-      transition: opacity 0.9s var(--ease-out);
+      animation: spinFast 5s linear infinite;
     }
 
-    #fog-canvas.cleared {
-      opacity: 0;
-      pointer-events: none;
+    @keyframes spinFast {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
-    .fog-hud-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 2px;
-    }
-
-    .fog-badge {
-      font-size: 0.76rem;
-      color: var(--ink-soft);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 12px;
-    }
-
-    /* Act 4: Konya - Agri Star Bridge */
-    .sky-map-card {
-      border-radius: 20px;
-      background: linear-gradient(180deg, rgba(13, 18, 38, 0.92), rgba(22, 20, 44, 0.88));
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 12px 10px 8px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    #sky-map-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      overflow: visible;
-    }
-
-    @keyframes starPulse {
-      0%, 100% { opacity: 0.6; }
-      50% { opacity: 1; }
-    }
-
-    .star-node {
-      cursor: pointer;
-    }
-
-    .star-node .star-halo {
-      fill: rgba(14, 20, 42, 0.88);
-      stroke: rgba(244, 176, 132, 0.82);
-      stroke-width: 1.6;
-      stroke-dasharray: 3 3;
-      transform-box: fill-box;
-      transform-origin: center;
-      transition: fill 0.35s ease, stroke 0.35s ease, stroke-width 0.35s ease, transform 0.35s var(--ease-out);
-      animation: starPulse 2.4s ease-in-out infinite;
-    }
-
-    .star-node .star-core {
-      fill: rgba(244, 239, 230, 0.72);
-      transform-box: fill-box;
-      transform-origin: center;
-      transition: fill 0.35s ease, filter 0.35s ease;
-    }
-
-    .star-node.lit .star-halo {
-      fill: rgba(251, 211, 141, 0.28);
-      stroke: var(--gold);
-      stroke-width: 2;
-      stroke-dasharray: none;
-      transform: scale(1.22);
-      animation: none;
-    }
-
-    .star-node.lit .star-core {
-      fill: #fff3d6;
-      filter: drop-shadow(0 0 8px rgba(251, 211, 141, 0.95));
-    }
-
-    .star-node.current .star-core {
-      fill: #fff6e5;
-    }
-
-    .star-note-box {
-      border-radius: 18px;
-      padding: 16px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      min-height: 112px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 6px;
-      transition: border-color 0.4s ease;
-    }
-
-    .star-note-box.active-lit {
-      border-color: var(--border-warm);
-    }
-
-    .star-note-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--amber);
-    }
-
-    .star-note-text {
-      margin: 0;
-      font-size: 0.92rem;
-      line-height: 1.58;
-      color: var(--ink);
-    }
-
-    /* Act 5: Wax Seal Envelope & Choices */
-    .envelope-box {
-      position: relative;
-      border-radius: 22px;
-      padding: 34px 20px;
-      text-align: center;
-      background: linear-gradient(155deg, rgba(36, 26, 40, 0.88), rgba(20, 17, 30, 0.92));
-      border: 1px solid rgba(244, 176, 132, 0.32);
-      cursor: pointer;
+    .plate-counter {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
-      transition: transform 0.25s var(--ease-out), opacity 0.5s ease;
+      gap: 2px;
+      z-index: 1;
     }
 
-    .envelope-box:active {
-      transform: scale(0.985);
-    }
-
-    .wax-seal {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle at 32% 30%, #e88e88, #b04651 68%, #7d2833 100%);
-      border: 2px solid rgba(251, 211, 141, 0.45);
-      box-shadow: 0 10px 26px rgba(176, 70, 81, 0.48), inset 0 2px 6px rgba(255, 255, 255, 0.28);
-      font-family: 'Cormorant Garamond', serif;
+    .plate-num {
+      font-family: 'Playfair Display', serif;
       font-size: 2rem;
       font-weight: 700;
-      font-style: italic;
-      color: #ffeedd;
-      animation: pulseSoft 2.6s ease-in-out infinite;
+      color: var(--gold-light);
+      line-height: 1;
     }
 
-    .letter-panel {
-      display: none;
-      flex-direction: column;
-      gap: 14px;
+    .plate-city {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--rose);
+      text-transform: uppercase;
     }
 
-    .letter-panel.open {
-      display: flex;
-      animation: stageEnter 0.8s var(--ease-out) both;
-    }
-
-    .letter-paper {
-      border-radius: 22px;
-      padding: 24px 20px;
-      background: linear-gradient(165deg, rgba(38, 28, 42, 0.82), rgba(22, 18, 32, 0.88));
-      border: 1px solid var(--border-warm);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .letter-salutation {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: var(--gold);
-      margin: 0;
-    }
-
-    .letter-body {
-      font-size: 0.92rem;
-      line-height: 1.72;
-      color: var(--ink-soft);
-      margin: 0;
-    }
-
-    .letter-sign {
-      font-family: 'Caveat', cursive;
-      font-size: 1.55rem;
-      color: var(--amber);
-      text-align: right;
-      margin-top: 4px;
-    }
-
-    .choice-section {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .choice-btn {
+    .progress-track {
       width: 100%;
-      text-align: left;
-      padding: 14px 16px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.045);
-      color: var(--ink);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.89rem;
-      font-weight: 600;
-      line-height: 1.4;
-      cursor: pointer;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      border: 1px solid rgba(232, 197, 116, 0.25);
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--rose), var(--gold));
+      transition: width 0.35s ease;
+    }
+
+    .scan-logs {
+      width: 100%;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      transition: all 0.25s var(--ease-out);
-    }
-
-    .choice-btn:hover {
-      border-color: var(--border-warm);
-      background: rgba(244, 176, 132, 0.09);
-    }
-
-    .choice-btn.selected {
-      border-color: var(--gold);
-      background: rgba(244, 176, 132, 0.16);
-      box-shadow: 0 10px 28px rgba(244, 176, 132, 0.16);
-    }
-
-    .choice-arrow {
-      color: var(--amber);
-      font-size: 1.05rem;
-      flex-shrink: 0;
-    }
-
-    .final-action-card {
-      display: none;
       flex-direction: column;
-      gap: 12px;
-      margin-top: 4px;
-      padding: 18px;
-      border-radius: 20px;
-      background: rgba(244, 176, 132, 0.1);
-      border: 1px solid var(--border-warm);
+      gap: 8px;
+      text-align: left;
     }
 
-    .final-action-card.visible {
-      display: flex;
-      animation: stageEnter 0.55s var(--ease-out) both;
+    .scan-log-item {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(11, 9, 24, 0.72);
+      border: 1px solid rgba(232, 197, 116, 0.18);
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
     }
 
-    .action-grid {
+    .scan-log-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scan-log-item.locked {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: rgba(232, 197, 116, 0.1);
+    }
+
+    /* Stage 4: Result Dossier */
+    .tried-banner {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(232, 121, 155, 0.14);
+      border: 1px solid rgba(232, 121, 155, 0.4);
+      color: #FFD8E4;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .tried-banner.visible {
+      display: block;
+      animation: fadeSlideUp 0.3s ease;
+    }
+
+    .match-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .match-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(232, 197, 116, 0.24), rgba(232, 121, 155, 0.18));
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .match-subtitle {
+      font-size: 0.78rem;
+      color: var(--rose);
+      font-style: italic;
+      margin: 0 0 10px;
+    }
+
+    .result-title {
+      margin: 0;
+      font-size: 1.55rem;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    /* Clue Grid */
+    .clue-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
+      margin: 14px 0;
     }
 
-    .direct-call-strip {
+    .clue-tile {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 9, 25, 0.74);
+      border: 1px solid rgba(232, 197, 116, 0.24);
       display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .clue-kicker {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .clue-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .clue-note {
+      font-size: 0.73rem;
+      line-height: 1.38;
+      color: var(--text-muted);
+    }
+
+    /* Wax Seal */
+    .seal-box {
+      margin: 14px 0;
+      padding: 14px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(232, 121, 155, 0.1), rgba(232, 197, 116, 0.08));
+      border: 1px solid rgba(232, 197, 116, 0.35);
+      text-align: center;
+    }
+
+    .wax-seal-btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding-top: 6px;
+      gap: 10px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 30% 30%, #B83358 0%, #7C1838 100%);
+      border: 1.5px solid #F3C47C;
+      color: #FFF4DC;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(124, 24, 56, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(184, 51, 88, 0.55);
+    }
+
+    .wax-seal-btn.cracked {
+      animation: sealCrack 0.4s ease forwards;
+      display: none;
+    }
+
+    @keyframes sealCrack {
+      0% { transform: scale(1); opacity: 1; }
+      40% { transform: scale(1.06) rotate(-2deg); }
+      100% { transform: scale(0.92); opacity: 0; }
+    }
+
+    .seal-reveal {
+      display: none;
+      text-align: center;
+    }
+
+    .seal-reveal.visible {
+      display: block;
+      animation: fadeSlideUp 0.4s ease;
+    }
+
+    .revealed-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .revealed-punchline {
+      margin: 0;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    /* Fortune reading section */
+    .fortune-section {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(232, 197, 116, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fortune-heading {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--gold-light);
+    }
+
+    .fortune-para {
+      margin: 0;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: #EAE3F4;
+    }
+
+    .fal-bullets {
+      list-style: none;
+      margin: 4px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fal-bullets li {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border-left: 3px solid var(--gold);
+      font-size: 0.81rem;
+      line-height: 1.48;
+      color: var(--text-muted);
+    }
+
+    .fal-bullets li strong {
+      color: var(--gold-light);
+    }
+
+    .proverb-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(232, 197, 116, 0.09);
+      border: 1px solid rgba(232, 197, 116, 0.3);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--gold-light);
+      text-align: center;
+    }
+
+    /* Retry Alert & Stamp */
+    .retry-alert {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(232, 121, 155, 0.14);
+      border: 1px solid rgba(232, 121, 155, 0.45);
+      color: #FFD9E5;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .retry-alert.visible {
+      display: block;
+      animation: fadeSlideUp 0.28s ease;
+    }
+
+    .accepted-stamp {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(126, 224, 181, 0.12);
+      border: 1.5px solid var(--success);
+      color: #C7F9E2;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+    }
+
+    .accepted-stamp.visible {
+      display: block;
+      animation: stampPop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes stampPop {
+      0% { transform: scale(1.18); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .action-stack .btn-gold {
+      margin-top: 0;
+    }
+
+    /* Re-scan mini overlay */
+    .rescan-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 8, 20, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 20px;
+    }
+
+    .rescan-overlay.visible {
+      display: flex;
+    }
+
+    .rescan-box {
+      width: 100%;
+      max-width: 340px;
+      padding: 24px 20px;
+      border-radius: 20px;
+      background: var(--card-bg-solid);
+      border: 1px solid var(--gold);
+      text-align: center;
+      box-shadow: var(--shadow-celestial);
+    }
+
+    .rescan-spinner {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      border: 3px solid rgba(232, 197, 116, 0.2);
+      border-top-color: var(--gold);
+      animation: spinFast 0.8s linear infinite;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #231A45;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 10px 16px;
+      border-radius: 999px;
       font-size: 0.8rem;
-      color: var(--ink-muted);
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 60;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
     }
 
-    .direct-call-strip a {
-      color: var(--amber);
-      text-decoration: none;
-      border-bottom: 1px dashed rgba(244, 176, 132, 0.45);
-      padding-bottom: 1px;
-    }
-
-    @media (max-width: 380px) {
-      .glass-card { padding: 20px 16px; }
-      .word-shard { font-size: 1.38rem; padding: 10px 14px; }
-      .window-frame { min-height: 264px; }
-      .window-note { min-height: 260px; padding: 22px 16px; }
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
-<body data-stage="0">
-  <div id="sky-backdrop"></div>
-  <canvas id="rain-canvas"></canvas>
-  <div class="vignette-layer"></div>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="nebula-glow" aria-hidden="true"></div>
 
-  <!-- Top Cinematic HUD -->
-  <header id="hud" class="hud" aria-label="İlerleme ve Ses">
-    <div class="hud-route">
-      <span class="dot-live"></span>
-      <span>KONYA ··· AĞRI</span>
-    </div>
+  <svg class="astrolabe-bg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <circle cx="100" cy="100" r="92" stroke="#E8C574" stroke-width="0.8" stroke-dasharray="4 4" />
+    <circle cx="100" cy="100" r="74" stroke="#E8C574" stroke-width="0.6" />
+    <circle cx="100" cy="100" r="52" stroke="#E8799B" stroke-width="0.6" stroke-dasharray="2 3" />
+    <polygon points="100,12 122,78 188,100 122,122 100,188 78,122 12,100 78,78" stroke="#E8C574" stroke-width="0.6" fill="none" />
+    <line x1="100" y1="4" x2="100" y2="196" stroke="#E8C574" stroke-width="0.4" />
+    <line x1="4" y1="100" x2="196" y2="100" stroke="#E8C574" stroke-width="0.4" />
+  </svg>
 
-    <div class="hud-steps" id="hud-steps">
-      <button type="button" class="hud-dot active" data-goto="1" aria-label="Bölüm 1"></button>
-      <button type="button" class="hud-dot" data-goto="2" aria-label="Bölüm 2"></button>
-      <button type="button" class="hud-dot" data-goto="3" aria-label="Bölüm 3"></button>
-      <button type="button" class="hud-dot" data-goto="4" aria-label="Bölüm 4"></button>
-      <button type="button" class="hud-dot" data-goto="5" aria-label="Bölüm 5"></button>
-    </div>
-
-    <button type="button" id="sound-toggle" class="sound-btn" aria-label="Sesi aç veya kapat" title="Ses">
-      <svg id="sound-icon-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-      </svg>
-      <svg id="sound-icon-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <line x1="23" y1="9" x2="17" y2="15"></line>
-        <line x1="17" y1="9" x2="23" y2="15"></line>
-      </svg>
-    </button>
-  </header>
-
-  <main class="cinema-shell">
-    <!-- STAGE 0: PROLOGUE -->
-    <section id="stage-0" class="stage active">
-      <div class="glass-card prologue-card warm-border">
-        <div class="prologue-rain-badge">
-          <span>Konya'dan Ağrı'ya · 48 Saat Sonra</span>
-        </div>
-
-        <h1 class="display-title serif" style="font-style: italic; color: #fff6ea;">
-          Helin...
-        </h1>
-
-        <div class="prologue-divider"></div>
-
-        <p class="lead-copy" style="max-width: 340px;">
-          Fırıldak Hanım'a, yağmurlu bir geceden küçük bir itiraf.
-          <br />
-          Lütfen birkaç dakikanı ayır.
-        </p>
-
-        <div style="width: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: 6px;">
-          <button type="button" id="btn-start-sound" class="btn-primary">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 18V5l12-2v13"></path>
-              <circle cx="6" cy="18" r="3"></circle>
-              <circle cx="18" cy="16" r="3"></circle>
-            </svg>
-            <span>Sesi Aç ve Başla</span>
-          </button>
-          <button type="button" id="btn-start-muted" class="btn-text-subtle">
-            Sessiz devam et
-          </button>
-        </div>
+  <main class="app-shell">
+    <header class="top-bar">
+      <div class="brand-pill">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Yıldızname • Kozmik Nasip Sorgulama</span>
       </div>
-    </section>
+      <button type="button" class="sound-btn" id="soundToggle" aria-pressed="false">
+        <span id="soundIcon">🔇</span>
+        <span id="soundLabel">Ses</span>
+      </button>
+    </header>
 
-    <!-- STAGE 1: THE SENTENCE TO TAKE BACK -->
-    <section id="stage-1" class="stage">
-      <div class="glass-card">
-        <span class="eyebrow">Bölüm I · İtiraf</span>
-        <h2 class="section-title" style="margin-top: 6px;">Geri almak istediğim o cümle</h2>
-        <p class="lead-copy" style="margin-top: 8px;">
-          İki gün önce, öfkenin tam ortasında ağzımdan çıkan en saçma cümle:
-        </p>
+    <div class="status-ticker">
+      Merkür Retrosu: Aktif &bull; 81 İl Tarama Hazır &bull; 12 Burç Uyumu
+    </div>
 
-        <div id="shatter-stage" class="shatter-box">
-          <div id="word-shards" class="word-shards">
-            <button type="button" class="word-shard" data-word="0">Bir</button>
-            <button type="button" class="word-shard" data-word="1">daha</button>
-            <button type="button" class="word-shard" data-word="2">beni</button>
-            <button type="button" class="word-shard" data-word="3">arama.</button>
+    <!-- STAGE 1 -->
+    <section id="stage1" class="stage active" aria-label="Giriş ve Burç Seçimi">
+      <div class="celestial-card">
+        <div class="hero-head">
+          <span class="eyebrow">✦ Yıldızname &amp; Kader Arşivi ✦</span>
+          <h1 class="hero-title">Alnına Yazılan Kişi Kim?</h1>
+          <p class="hero-sub">
+            Burcunu seç, aşk frekansını belirle; yıldız haritan ve kahve fincanın sana kaderindeki kişiyi bütün ipuçlarıyla çıkarsın.
+          </p>
+        </div>
+
+        <div class="field-block">
+          <label class="field-label" for="userName">
+            <span>Adın</span>
+            <span class="field-hint">Yıldız eşleşmesi için</span>
+          </label>
+          <input
+            type="text"
+            id="userName"
+            class="text-input"
+            maxlength="28"
+            autocomplete="off"
+            placeholder="Örn: Beren"
+          />
+        </div>
+
+        <div class="field-block">
+          <div class="field-label">
+            <span>Aşkta tarzın hangisi?</span>
+            <span class="field-hint">Frekans ayarı</span>
           </div>
-          <p id="shard-hint" class="shard-hint">Her kelimeye dokun — o cümleyi birlikte silelim.</p>
-
-          <div id="truth-bloom" class="truth-bloom">
-            <p class="truth-bloom-quote">
-              “İnat etmeyi bırakalım, gülüm.<br />Sesini çok özledim.”
-            </p>
+          <div class="vibe-pills" id="vibePills">
+            <button type="button" class="vibe-pill selected" data-vibe="mantik">Mantık &amp; Mesafe</button>
+            <button type="button" class="vibe-pill" data-vibe="hisler">Hisler &amp; Sezgi</button>
+            <button type="button" class="vibe-pill" data-vibe="olmaz">Önce "olmaz" deyip sonra düşünmek</button>
           </div>
         </div>
 
-        <p id="accountability-note" class="accountability-note" style="margin-top: 14px; margin-bottom: 0;">
-          İkimiz de gerildik ama o lafı söyleyen de, telefonu suratına kapatan da bendim. Yakışmadı bana, Fırıldak Hanım — o yüzden o cümleyi geri alıyorum.
-        </p>
-
-        <div id="next-wrap-1" class="reveal-next">
-          <button type="button" id="btn-next-1" class="btn-primary" style="margin-top: 10px;">
-            <span>O Saniyeye Dön</span>
-            <span>→</span>
-          </button>
+        <div class="field-block">
+          <div class="field-label">
+            <span>Burcunu Seç</span>
+            <span class="field-hint">12 Burç</span>
+          </div>
+          <div class="zodiac-grid" id="zodiacGrid"></div>
+          <div class="trait-box" id="traitBox"></div>
         </div>
+
+        <div class="inline-error" id="stage1Error">
+          Yıldızların kilidini açmak için önce burcunu seçmelisin ✨
+        </div>
+
+        <button type="button" class="btn-gold" id="toStage2Btn">
+          Yıldız Haritamı Çıkar ✦
+        </button>
       </div>
     </section>
 
-    <!-- STAGE 2: REWIND THE HUNG-UP MOMENT -->
-    <section id="stage-2" class="stage">
-      <div class="glass-card">
-        <span class="eyebrow">Bölüm II · Geri Sarma</span>
-        <h2 class="section-title" style="margin-top: 6px;">O saniyeyi geri sarabilseydim...</h2>
-        <p class="lead-copy" style="margin-top: 6px;">
-          Sürgüyü sağa çekerek telefonu kapattığım o anı geri sar.
+    <!-- STAGE 2 -->
+    <section id="stage2" class="stage" aria-label="Tarot ve Kahve Falı Ritüeli">
+      <div class="celestial-card">
+        <span class="eyebrow" style="display:block;text-align:center;">✦ 2. Adım: Fal &amp; Tarot Ritüeli ✦</span>
+        <h2 class="ritual-step-title">3 Kapalı Kader Kartından Birini Seç</h2>
+        <p class="ritual-sub" id="ritualIntro">
+          Aklından kimseyi geçirmemeye çalışsan bile niyetin karta yansır. İçinden gelen karta dokun.
         </p>
 
-        <div class="call-memory-panel" style="margin-top: 14px;">
-          <div class="call-top-row">
-            <div class="caller-meta">
-              <div class="caller-avatar">H</div>
-              <div>
-                <div class="caller-name">Fırıldak Hanım</div>
-                <div class="caller-sub">Ağrı · 2 gün önceki arama</div>
+        <div class="tarot-row" id="tarotRow">
+          <button type="button" class="tarot-card" data-card="wheel">
+            <div class="tarot-face tarot-back">
+              <div class="tarot-filigree">
+                <span style="font-size:1.4rem;">✦</span>
+                <span style="font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;">Kart I</span>
               </div>
             </div>
-            <span id="call-status-pill" class="call-status-pill">Kapatıldı</span>
+            <div class="tarot-face tarot-front">
+              <span class="tarot-icon">🎡</span>
+              <span class="tarot-name">Kader Çarkı</span>
+              <span class="tarot-mini">Dönüp dolaşıp aynı kapı</span>
+            </div>
+          </button>
+
+          <button type="button" class="tarot-card" data-card="moon">
+            <div class="tarot-face tarot-back">
+              <div class="tarot-filigree">
+                <span style="font-size:1.4rem;">☾</span>
+                <span style="font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;">Kart II</span>
+              </div>
+            </div>
+            <div class="tarot-face tarot-front">
+              <span class="tarot-icon">🌗</span>
+              <span class="tarot-name">Yarım Kalan Ay</span>
+              <span class="tarot-mini">2 günde kapanmayan hesap</span>
+            </div>
+          </button>
+
+          <button type="button" class="tarot-card" data-card="compass">
+            <div class="tarot-face tarot-back">
+              <div class="tarot-filigree">
+                <span style="font-size:1.4rem;">🧭</span>
+                <span style="font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;">Kart III</span>
+              </div>
+            </div>
+            <div class="tarot-face tarot-front">
+              <span class="tarot-icon">🧭</span>
+              <span class="tarot-name">42. Meridyen</span>
+              <span class="tarot-mini">Pusula tek şehri gösterir</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="tarot-omen" id="tarotOmen"></div>
+
+        <div class="fincan-panel" id="fincanPanel">
+          <p class="ritual-sub" style="margin-bottom:12px;">
+            Kartın mührü açıldı. Şimdi son dokunuş için niyetini tut ve fincanı aç:
+          </p>
+          <button type="button" class="fincan-orb-btn" id="openFincanBtn">
+            <svg class="fincan-pulse" width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="32" r="28" stroke="#E8C574" stroke-width="1.5" stroke-dasharray="3 3" />
+              <path d="M18 28H42V36C42 42.6274 36.6274 48 30 48C23.3726 48 18 42.6274 18 36V28Z" fill="rgba(232,197,116,0.22)" stroke="#F7E3A8" stroke-width="2"/>
+              <path d="M42 30H45.5C47.433 30 49 31.567 49 33.5C49 35.433 47.433 37 45.5 37H42" stroke="#F7E3A8" stroke-width="2" stroke-linecap="round"/>
+              <path d="M15 51H46" stroke="#E8C574" stroke-width="2" stroke-linecap="round"/>
+              <path d="M26 22C25 19 28 17 27 14" stroke="#E8799B" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M33 22C32 18.5 35 16.5 34 13" stroke="#F7E3A8" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span style="font-size:0.95rem;font-weight:700;">Niyetini Tut ve Fincanı Aç ✦</span>
+            <span style="font-size:0.74rem;color:var(--text-muted);">81 il &amp; yıldız haritası eşleştirilecek</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section id="stage3" class="stage" aria-label="Kozmik Tarama">
+      <div class="celestial-card">
+        <div class="scan-wrapper">
+          <span class="eyebrow" style="margin-bottom:0;">✦ Kozmik Tarama Aktif ✦</span>
+          <h2 class="ritual-step-title" style="margin-bottom:0;">Kader Haritan Taranıyor...</h2>
+
+          <div class="scan-ring">
+            <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <circle cx="60" cy="60" r="54" stroke="rgba(232,197,116,0.25)" stroke-width="2" />
+              <path d="M60 6 A54 54 0 0 1 114 60" stroke="#E8C574" stroke-width="3" stroke-linecap="round" />
+              <circle cx="60" cy="60" r="42" stroke="rgba(232,121,155,0.35)" stroke-width="1.5" stroke-dasharray="4 4" />
+            </svg>
+            <div class="plate-counter">
+              <span class="plate-num" id="plateNum">01</span>
+              <span class="plate-city" id="plateCity">TARANIYOR</span>
+            </div>
           </div>
 
-          <div id="call-waveform" class="waveform" aria-hidden="true"></div>
+          <div class="progress-track">
+            <div class="progress-fill" id="scanProgress"></div>
+          </div>
 
-          <div class="rewind-quote-box">
-            <p id="rewind-quote" class="rewind-quote">
-              “Telefonu suratına kapattığım o saniye... O an inat değil, kalp konuşmalıydı.”
+          <div class="scan-logs" id="scanLogs">
+            <div class="scan-log-item" id="log1"></div>
+            <div class="scan-log-item" id="log2">81 il plaka taraması başlatıldı...</div>
+            <div class="scan-log-item" id="log3">İsim titreşimi saptanıyor...</div>
+            <div class="scan-log-item" id="log4">Geçmiş zaman anomalisi taranıyor...</div>
+            <div class="scan-log-item" id="log5">Sonuç mühürleniyor...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section id="stage4" class="stage" aria-label="Resmi Nasip Sorgulama Belgesi">
+      <div class="tried-banner" id="triedBanner"></div>
+
+      <div class="celestial-card">
+        <div class="match-header">
+          <div class="match-badge">✦ KOZMİK EŞLEŞME: %99.9 ✦</div>
+          <p class="match-subtitle">(Kalan %0.1 senin "bizden olmaz" inadın)</p>
+          <h2 class="result-title" id="resultTitle">Resmi Nasip Sorgulama Belgesi</h2>
+        </div>
+
+        <div class="clue-grid">
+          <div class="clue-tile">
+            <span class="clue-kicker">İsim İpucu</span>
+            <span class="clue-value">İki İsimli</span>
+            <span class="clue-note">Baş harfleri <strong style="color:var(--gold-light);">O</strong> ve <strong style="color:var(--gold-light);">R</strong></span>
+          </div>
+          <div class="clue-tile">
+            <span class="clue-kicker">Yaş</span>
+            <span class="clue-value">19 Yaşında</span>
+            <span class="clue-note">Genç, enerjik, tam frekansın</span>
+          </div>
+          <div class="clue-tile">
+            <span class="clue-kicker">Şehir / Plaka</span>
+            <span class="clue-value">Konya (42)</span>
+            <span class="clue-note">Pusula nereye dönse 42'yi gösteriyor</span>
+          </div>
+          <div class="clue-tile">
+            <span class="clue-kicker">Geçmiş İzi</span>
+            <span class="clue-value">2 Günlük Fragman</span>
+            <span class="clue-note">"Bizden olmaz" deyip kapatılan ama kaderin silmediği dosya</span>
+          </div>
+        </div>
+
+        <div class="seal-box">
+          <button type="button" class="wax-seal-btn" id="waxSealBtn">
+            <span>✦ Gizli Mührü Kır — İkinci İsmi Gör</span>
+          </button>
+          <div class="seal-reveal" id="sealReveal">
+            <div class="revealed-name">O... Rıfat ✦</div>
+            <p class="revealed-punchline">
+              Tamam fazla gizeme gerek yok, yıldızlar direkt <strong>Rıfat</strong>'ı işaret ediyor. 2 günde kimseyi tanıyamazsın, fragmandan film iptal edilmez!
             </p>
           </div>
+        </div>
 
-          <div class="scrubber-wrap">
-            <div class="scrubber-labels">
-              <span>Kapatılan an</span>
-              <span id="rewind-pct">0%</span>
-              <span>Geri sar ↺</span>
-            </div>
-            <input id="rewind-slider" class="rewind-range" type="range" min="0" max="100" value="0" aria-label="O saniyeyi geri sar" />
+        <div class="fortune-section">
+          <h3 class="fortune-heading" id="fortuneHeading">Burç &amp; Kahve Falı Raporun</h3>
+          <p class="fortune-para" id="zodiacReading"></p>
+
+          <ul class="fal-bullets">
+            <li><strong>Fincandaki Yol (Konya 42):</strong> Telvesi iki kere dönüp aynı şehirde toplanmış; mesafe ya da bahane dinlemeden 42 numaralı frekansa bağlanıyor.</li>
+            <li><strong>Yarım Kalan 2 Gün:</strong> İki günlük deneme yıldız takviminde "iptal" değil, sadece "ilk bölüm tanıtımı" olarak kayıtlı görünüyor.</li>
+            <li><strong>Çift İsimli Kısmet (O &amp; R, 19 Yaşında):</strong> Baş harfleri O ve R olan 19 yaşındaki bu enerji, haritanda açık ara en yüksek uyumu veriyor.</li>
+          </ul>
+
+          <div class="proverb-box">
+            “Kaderde yazıldıysa kaçış yoktur; nasipte olan, şehirleri aşıp yine gelir seni bulur.”
           </div>
+        </div>
 
-          <button type="button" id="btn-auto-rewind" class="btn-ghost" style="width: 100%; font-size: 0.8rem; padding: 9px 12px;">
-            <span>↺ Yavaşça Geri Sar</span>
+        <div class="retry-alert" id="retryAlert"></div>
+
+        <div class="accepted-stamp" id="acceptedStamp">
+          KADER ONAYLANDI ✦ 2. SEZON BAŞLIYOR
+        </div>
+
+        <div class="action-stack">
+          <button type="button" class="btn-gold" id="acceptDestinyBtn">
+            Kaderimi Kabul Ediyorum ✨
           </button>
-        </div>
-
-        <div id="next-wrap-2" class="reveal-next">
-          <button type="button" id="btn-next-2" class="btn-primary" style="margin-top: 10px;">
-            <span>Pencereden Bak</span>
-            <span>→</span>
+          <button type="button" class="btn-ghost" id="copyResultBtn" style="display:none;">
+            Sonucu Kopyala (WhatsApp) 📋
           </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- STAGE 3: FOGGY WINDOW -->
-    <section id="stage-3" class="stage">
-      <div class="glass-card warm-border">
-        <span class="eyebrow">Bölüm III · İki Gecedir</span>
-        <h2 class="section-title" style="margin-top: 6px;">Buğulu camın arkasındakiler</h2>
-        <p class="lead-copy" style="margin-top: 6px;">
-          Dışarıda yağmur var, cam buğulanmış. Parmağınla camı sil, arkasındaki notu oku.
-        </p>
-
-        <div id="window-frame" class="window-frame" style="margin-top: 14px;">
-          <div class="window-mullion-v"></div>
-          <div class="window-mullion-h"></div>
-
-          <div class="window-note">
-            <p>İki gecedir Konya'da oda gereğinden fazla sessiz.</p>
-            <p>Telefonda senin sesinle uyuyakalmayı özledim, gülüm.</p>
-            <p>Kavga geçer gider ama seni kırgın bırakmak içime sinmedi.</p>
-            <span class="note-sign">— Fırıldak Hanım, inatlaşmaya ara verelim.</span>
-          </div>
-
-          <canvas id="fog-canvas"></canvas>
-        </div>
-
-        <div class="fog-hud-row" style="margin-top: 12px;">
-          <span id="fog-percent" class="fog-badge">Cam temizleniyor: %0</span>
-          <button type="button" id="btn-clear-fog" class="btn-text-subtle" style="padding: 4px 8px;">
-            Camı tamamen aç
+          <button type="button" class="btn-ghost" id="retryOtherBtn">
+            Hayır Ya, Başka Birini Bul 🔄
           </button>
-        </div>
-
-        <div id="next-wrap-3" class="reveal-next">
-          <button type="button" id="btn-next-3" class="btn-primary" style="margin-top: 8px;">
-            <span>Konya'dan Ağrı'ya</span>
-            <span>→</span>
+          <button type="button" class="btn-link" id="tryAnotherSignBtn">
+            Başka Burçla Dene
           </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- STAGE 4: KONYA -> AGRI STAR BRIDGE -->
-    <section id="stage-4" class="stage">
-      <div class="glass-card warm-border">
-        <span class="eyebrow">Bölüm IV · 1.000 Kilometre</span>
-        <h2 class="section-title" style="margin-top: 6px;">Birlikte uyuduğumuz geceler</h2>
-        <p class="lead-copy" style="margin-top: 6px;">
-          Aramızda yüzlerce kilometre varken bile telefonda uyuyakaldığımızda aynı odadaymışız gibiydi. Yıldızlara ve Ağrı’ya dokun, aramızdaki ışığı yeniden yak.
-        </p>
-
-        <div class="sky-map-card" style="margin-top: 14px;">
-          <svg id="sky-map-svg" viewBox="0 0 360 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Konya'dan Ağrı'ya yıldız haritası">
-            <defs>
-              <linearGradient id="bridgeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#f4b084" />
-                <stop offset="50%" stop-color="#fbd38d" />
-                <stop offset="100%" stop-color="#f7c6c7" />
-              </linearGradient>
-              <filter id="glowSoft" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="3.5" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-
-            <!-- Soft distant horizon -->
-            <path d="M 0 184 Q 80 162 160 174 T 360 160 L 360 205 L 0 205 Z" fill="rgba(255,255,255,0.035)" />
-
-            <!-- Ambient tiny stars -->
-            <circle cx="38" cy="34" r="1.1" fill="rgba(255,255,255,0.35)" />
-            <circle cx="92" cy="24" r="1.4" fill="rgba(255,255,255,0.4)" />
-            <circle cx="170" cy="28" r="1" fill="rgba(255,255,255,0.3)" />
-            <circle cx="242" cy="20" r="1.3" fill="rgba(255,255,255,0.38)" />
-            <circle cx="322" cy="118" r="1.1" fill="rgba(255,255,255,0.32)" />
-            <circle cx="52" cy="102" r="1" fill="rgba(255,255,255,0.28)" />
-
-            <!-- Dashed background path -->
-            <path id="bridge-path-bg" d="M 44 156 Q 174 34 316 56" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.6" stroke-dasharray="4 5" />
-
-            <!-- Lit progress path -->
-            <path id="bridge-path-lit" d="M 44 156 Q 174 34 316 56" fill="none" stroke="url(#bridgeGrad)" stroke-width="2.6" stroke-linecap="round" filter="url(#glowSoft)" />
-
-            <!-- City Beacon: Konya -->
-            <g transform="translate(44, 156)">
-              <circle r="10" fill="rgba(244,176,132,0.18)" />
-              <circle r="4.2" fill="#f4b084" />
-              <text x="0" y="22" text-anchor="middle" fill="#f4efe6" font-size="10" font-weight="600" letter-spacing="1.4">KONYA</text>
-            </g>
-
-            <!-- 5 Interactive Stars along the Quadratic Curve (5th is Ağrı) -->
-            <g class="star-node" data-star="0" transform="translate(96, 113)">
-              <circle r="20" fill="transparent" />
-              <circle class="star-halo" r="10.5" />
-              <circle class="star-core" r="4" />
-            </g>
-            <g class="star-node" data-star="1" transform="translate(150, 81)">
-              <circle r="20" fill="transparent" />
-              <circle class="star-halo" r="10.5" />
-              <circle class="star-core" r="4" />
-            </g>
-            <g class="star-node" data-star="2" transform="translate(204, 61)">
-              <circle r="20" fill="transparent" />
-              <circle class="star-halo" r="10.5" />
-              <circle class="star-core" r="4" />
-            </g>
-            <g class="star-node" data-star="3" transform="translate(260, 53)">
-              <circle r="20" fill="transparent" />
-              <circle class="star-halo" r="10.5" />
-              <circle class="star-core" r="4" />
-            </g>
-            <g class="star-node" data-star="4" transform="translate(316, 56)">
-              <circle r="24" fill="transparent" />
-              <circle class="star-halo" r="12" />
-              <circle class="star-core" r="4.5" />
-              <text x="0" y="-20" text-anchor="middle" fill="#fbd38d" font-size="10" font-weight="600" letter-spacing="1.4">AĞRI</text>
-            </g>
-          </svg>
-        </div>
-
-        <div id="star-note-box" class="star-note-box" style="margin-top: 12px;">
-          <div class="star-note-header">
-            <span id="star-note-label">Yıldızlara dokun</span>
-            <span id="star-counter">0 / 5 yakıldı</span>
-          </div>
-          <p id="star-note-text" class="star-note-text">
-            Haritadaki her yıldızda iki gecedir sana söyleyemediğim bir cümle saklı.
-          </p>
-        </div>
-
-        <div id="next-wrap-4" class="reveal-next">
-          <button type="button" id="btn-next-4" class="btn-primary" style="margin-top: 10px;">
-            <span>Son Mektubu Aç</span>
-            <span>→</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- STAGE 5: WAX SEAL LETTER & RESPECTFUL CHOICE -->
-    <section id="stage-5" class="stage">
-      <div id="envelope-box" class="envelope-box" role="button" tabindex="0" aria-label="Mühürlü mektubu aç">
-        <span class="eyebrow">Bölüm V · Son Mektup</span>
-        <div class="wax-seal">H</div>
-        <h2 class="section-title" style="color: #fff3e2;">Sana bir mektubum var, gülüm</h2>
-        <p class="lead-copy" style="max-width: 300px; font-size: 0.86rem;">
-          Mührü kırmak için dokun.
-        </p>
-      </div>
-
-      <div id="letter-panel" class="letter-panel">
-        <div class="letter-paper">
-          <p class="letter-salutation">Gülüm, Fırıldak Hanım...</p>
-
-          <p class="letter-body">
-            İki gün boyunca ikimiz de gerildik ama son noktada öfkeme yenilip
-            <strong style="color: #fff6ea;">“Bir daha beni arama”</strong> dedim ve telefonu suratına kapattım. Hatamı biliyorum, kıvırmadan söylüyorum: sana hiç yakışmayan bir hareketti, özür dilerim.
-          </p>
-
-          <p class="letter-body">
-            Konya ile Ağrı arasında zaten yüzlerce kilometre var. Biz o yolu gece telefonda beraber uyuyarak kısaltıyorduk. İki gecedir aramızda hem mesafe hem sessizlik olsun istemiyorum — seni gerçekten çok özledim.
-          </p>
-
-          <p class="letter-body">
-            Bir daha ne kadar tartışırsak tartışalım telefon yüzüne kapanmayacak, sözüm söz. İnatlaşmayı burada bırakalım mı?
-          </p>
-
-          <div class="letter-sign">Konya'dan, seni özleyen biri.</div>
-        </div>
-
-        <div class="glass-card warm-border" style="padding: 20px 18px;">
-          <span class="eyebrow">Söz Sende</span>
-          <h3 class="section-title" style="font-size: 1.48rem; margin-top: 4px; margin-bottom: 12px;">
-            Ne diyorsun Fırıldak Hanım?
-          </h3>
-
-          <div class="choice-section" id="choice-list">
-            <button type="button" class="choice-btn" data-choice="0">
-              <span>Hâlâ biraz kırgınım ama konuşalım</span>
-              <span class="choice-arrow">→</span>
-            </button>
-            <button type="button" class="choice-btn" data-choice="1">
-              <span>Önce suratıma kapatmanın hesabını soracağım 😌</span>
-              <span class="choice-arrow">→</span>
-            </button>
-            <button type="button" class="choice-btn" data-choice="2">
-              <span>Ben de özledim, bu gece beraber uyuyalım 🌙</span>
-              <span class="choice-arrow">→</span>
-            </button>
-          </div>
-
-          <div id="final-action-card" class="final-action-card">
-            <p id="final-reply-text" class="lead-copy" style="color: var(--ink); font-size: 0.9rem;"></p>
-
-            <div class="action-grid">
-              <a id="wa-send-link" href="https://wa.me/905385469485" target="_blank" rel="noopener" class="btn-primary">
-                <span>WhatsApp'tan Gönder</span>
-                <span>💬</span>
-              </a>
-              <a id="direct-call-link" href="tel:+905385469485" class="btn-ghost">
-                <span>Beni Ara · 0538 546 9485</span>
-                <span>📞</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="direct-call-strip">
-            <span>İstersen doğrudan:</span>
-            <a href="tel:+905385469485">0538 546 9485</a>
-            <span>·</span>
-            <button type="button" id="btn-replay" class="btn-text-subtle" style="padding: 0; font-size: 0.8rem;">Baştan İzle ↺</button>
-          </div>
         </div>
       </div>
     </section>
   </main>
 
+  <div class="rescan-overlay" id="rescanOverlay" aria-hidden="true">
+    <div class="rescan-box">
+      <div class="rescan-spinner"></div>
+      <div class="serif" style="font-size:1.12rem;color:var(--gold-light);margin-bottom:6px;">
+        Alternatif Aday Aranıyor...
+      </div>
+      <div id="rescanText" style="font-size:0.8rem;color:var(--text-muted);">
+        81 il ve tüm burç kombinasyonları yeniden taranıyor...
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    (function () {
-      'use strict';
-
-      /* ---------------------------------------------------
-       * 1. PROCEDURAL CINEMATIC AUDIO ENGINE (Web Audio API)
-       * --------------------------------------------------- */
-      const SoundEngine = {
-        ctx: null,
-        master: null,
-        rainGain: null,
-        rainFilter: null,
-        pianoTimer: null,
-        enabled: false,
-        stepIndex: 0,
-        stage: 0,
-
-        init() {
-          if (this.ctx) return;
-          try {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (!AudioCtx) return;
-            this.ctx = new AudioCtx();
-            this.master = this.ctx.createGain();
-            this.master.gain.value = 0.0001;
-            this.master.connect(this.ctx.destination);
-
-            this.setupRain();
-          } catch (e) {
-            this.ctx = null;
-          }
+    (() => {
+      const ZODIACS = [
+        {
+          id: "koc",
+          name: "Koç",
+          glyph: "♈",
+          dates: "21 Mar - 19 Nis",
+          trait: "Ateş grubunun cesur ruhu: Kararını hızlı verirsin ama doğru kişide gardın mutlaka düşer.",
+          reading: "Sevgili {NAME}, Koç burcunun o aceleci ateşiyle bazen iki günde 'tamam, olmaz' deyip defteri kapatmak istiyorsun. Ama yıldız haritan diyor ki senin kadar hızlı karar veren birini sadece sabrı, enerjisi ve 19 yaşındaki o net tavrıyla çift isimli (O & R) bir Konya frekansı dengeleyebilir."
         },
-
-        setupRain() {
-          if (!this.ctx) return;
-          const sr = this.ctx.sampleRate;
-          const length = sr * 3;
-          const buffer = this.ctx.createBuffer(1, length, sr);
-          const data = buffer.getChannelData(0);
-
-          let lastOut = 0;
-          for (let i = 0; i < length; i++) {
-            const white = Math.random() * 2 - 1;
-            data[i] = (lastOut + 0.03 * white) / 1.03;
-            lastOut = data[i];
-            data[i] *= 2.4;
-          }
-
-          const src = this.ctx.createBufferSource();
-          src.buffer = buffer;
-          src.loop = true;
-
-          this.rainFilter = this.ctx.createBiquadFilter();
-          this.rainFilter.type = 'lowpass';
-          this.rainFilter.frequency.value = 720;
-
-          this.rainGain = this.ctx.createGain();
-          this.rainGain.gain.value = 0.14;
-
-          src.connect(this.rainFilter);
-          this.rainFilter.connect(this.rainGain);
-          this.rainGain.connect(this.master);
-          src.start();
+        {
+          id: "boga",
+          name: "Boğa",
+          glyph: "♉",
+          dates: "20 Nis - 20 May",
+          trait: "Toprak grubunun inatçısı: Kolay kolay güvenmezsin ama aklına düşeni de silemezsin.",
+          reading: "Sevgili {NAME}, Boğa burcu kolay kolay kapıyı açmaz; hele 'bizden olmaz' dediysen inadın tutar. Gel gör ki Venüs'ün gizli açısı o 2 günlük yarım kalmış sayfayı hiç kapatmamış—kader pusulası inatla 42 Konya'ya ve baş harfleri O & R olan 19 yaşındaki o isme dönüyor."
         },
-
-        start() {
-          this.init();
-          if (!this.ctx) return;
-          try {
-            if (this.ctx.state === 'suspended') {
-              this.ctx.resume();
-            }
-            const now = this.ctx.currentTime;
-            this.master.gain.cancelScheduledValues(now);
-            this.master.gain.setTargetAtTime(0.85, now, 0.45);
-            this.enabled = true;
-            this.updateRainMood(this.stage);
-            this.startPianoLoop();
-          } catch (e) {}
-          updateSoundUI();
+        {
+          id: "ikizler",
+          name: "İkizler",
+          glyph: "♊",
+          dates: "21 May - 20 Haz",
+          trait: "Hava grubunun zeki konuşkanı: Aklın bin ihtimal hesaplar ama kalbin tek seste durulur.",
+          reading: "Sevgili {NAME}, İkizler burcu olarak kafanda yüzlerce senaryo kurup iki günde sonuca varmış olabilirsin. Fakat kahve fincanındaki çift harf (O ve R) bütün o karmaşık hesapları boşa çıkarıyor; senin muhabbetinin ve hızının tam karşılığı 19 yaşında, Konya'da bekliyor."
         },
-
-        stop() {
-          if (!this.ctx) return;
-          try {
-            const now = this.ctx.currentTime;
-            this.master.gain.cancelScheduledValues(now);
-            this.master.gain.setTargetAtTime(0.0001, now, 0.25);
-          } catch (e) {}
-          this.enabled = false;
-          if (this.pianoTimer) {
-            clearInterval(this.pianoTimer);
-            this.pianoTimer = null;
-          }
-          updateSoundUI();
+        {
+          id: "yengec",
+          name: "Yengeç",
+          glyph: "♋",
+          dates: "21 Haz - 22 Tem",
+          trait: "Su grubunun sezgisel kalbi: Mesafe koysan da hissettiklerin asla yalan söylemez.",
+          reading: "Sevgili {NAME}, Yengeç burcu kırılmaktan çekindiği için bazen 'bizden olmaz' kalkanının arkasına saklanır. Ama Ay düğümleri çok net: 2 günde yarım bırakılan o his aslında sadece ısınma turuydu; kalbinin gerçek adresi hâlâ O & R baş harflerinde ve Konya semalarında."
         },
-
-        toggle() {
-          if (this.enabled) this.stop();
-          else this.start();
+        {
+          id: "aslan",
+          name: "Aslan",
+          glyph: "♌",
+          dates: "23 Tem - 22 Ağu",
+          trait: "Ateş grubunun parlayan yıldızı: Gururun yüksek ama seni gerçekten anlayanı unutmazsın.",
+          reading: "Sevgili {NAME}, Aslan burcunun gururu bazen iki günlük bir denemede bile geri adım atmayı zorlaştırır. Yine de Güneş'in açısı şaka yapmıyor: Senin ışığını gölgelemeden taşıyabilecek 19 yaşındaki o çift isimli (O & R) enerji, 42 plakalı şehirden direkt senin haritana düşmüş."
         },
-
-        updateRainMood(stage) {
-          this.stage = stage;
-          if (!this.ctx || !this.rainGain || !this.rainFilter) return;
-          try {
-            const now = this.ctx.currentTime;
-            const gainMap = { 0: 0.16, 1: 0.15, 2: 0.13, 3: 0.09, 4: 0.05, 5: 0.015 };
-            const freqMap = { 0: 760, 1: 720, 2: 680, 3: 540, 4: 440, 5: 320 };
-            this.rainGain.gain.setTargetAtTime(gainMap[stage] ?? 0.1, now, 0.9);
-            this.rainFilter.frequency.setTargetAtTime(freqMap[stage] ?? 600, now, 0.9);
-          } catch (e) {}
+        {
+          id: "basak",
+          name: "Başak",
+          glyph: "♍",
+          dates: "23 Ağu - 22 Eyl",
+          trait: "Toprak grubunun detaycısı: Her şeyi analiz edersin ama kaderin algoritmasını bozamazsın.",
+          reading: "Sevgili {NAME}, Başak burcu her detayı tek tek ölçüp biçer; 'iki gün yetti, mantıklı değil' diye liste bile yapmış olabilirsin. Ancak Merkür bile bu dosyada pes etti—bütün analizler dönüp dolaşıp 19 yaşındaki, baş harfleri O ve R olan Konya'lı kısmetine çıkıyor."
         },
-
-        playPianoNote(freq, duration = 2.6, vol = 0.085) {
-          if (!this.ctx || !this.enabled) return;
-          try {
-            const now = this.ctx.currentTime;
-            const osc1 = this.ctx.createOscillator();
-            const osc2 = this.ctx.createOscillator();
-            const noteGain = this.ctx.createGain();
-            const filter = this.ctx.createBiquadFilter();
-
-            osc1.type = 'triangle';
-            osc1.frequency.setValueAtTime(freq, now);
-            osc2.type = 'sine';
-            osc2.frequency.setValueAtTime(freq * 2, now);
-
-            filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(1600, now);
-            filter.frequency.exponentialRampToValueAtTime(420, now + duration);
-
-            noteGain.gain.setValueAtTime(0.0001, now);
-            noteGain.gain.linearRampToValueAtTime(vol, now + 0.035);
-            noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-            const overGain = this.ctx.createGain();
-            overGain.gain.value = 0.18;
-
-            osc1.connect(filter);
-            osc2.connect(overGain);
-            overGain.connect(filter);
-            filter.connect(noteGain);
-            noteGain.connect(this.master);
-
-            osc1.start(now);
-            osc2.start(now);
-            osc1.stop(now + duration + 0.05);
-            osc2.stop(now + duration + 0.05);
-          } catch (e) {}
+        {
+          id: "terazi",
+          name: "Terazi",
+          glyph: "♎",
+          dates: "23 Eyl - 22 Eki",
+          trait: "Hava grubunun zarif dengesi: Kararsız kalsan da kalbinin terazisi hep aynı yöne ağır basar.",
+          reading: "Sevgili {NAME}, Terazi burcu dengesini bozacak şeylerden kaçıp 'bizden olmaz' demeyi sever. Oysa terazinin öbür kefesinde yarım kalan o 2 gün duruyor; Venüs bu kez kararsızlık tanımıyor ve ibreyi net şekilde Konya (42), 19 yaş ve O & R harflerine sabitliyor."
         },
-
-        startPianoLoop() {
-          if (this.pianoTimer) return;
-          // Tender Am9 -> Fmaj7 -> Cmaj7 -> G6 pattern
-          const progression = [
-            220.0, 261.63, 329.63, 493.88,
-            174.61, 220.0, 261.63, 329.63,
-            196.0, 246.94, 329.63, 392.0,
-            196.0, 293.66, 329.63, 440.0
-          ];
-
-          const tick = () => {
-            if (!this.enabled) return;
-            const freq = progression[this.stepIndex % progression.length];
-            const shift = this.stage === 5 ? 1.12246 : 1; // gentle warm lift at dawn
-            this.playPianoNote(freq * shift, 2.9, 0.075);
-            this.stepIndex++;
-          };
-
-          tick();
-          this.pianoTimer = setInterval(tick, 1350);
+        {
+          id: "akrep",
+          name: "Akrep",
+          glyph: "♏",
+          dates: "23 Eki - 21 Kas",
+          trait: "Su grubunun derin sezgisi: Kimseyi kolay kolay içeri almazsın, alan da kolay çıkamaz.",
+          reading: "Sevgili {NAME}, Akrep burcunun o keskin duvarlarını 'olmaz' diyerek örsen bile sezgilerin gerçeği biliyor. Yıldız haritanda yarım kalan 2 günlük bir iz var ve o iz silinmemiş: 19 yaşında, çift isimli (O & R) ve Konya'dan gelen bu frekans senin derinliğini tamamlıyor."
         },
-
-        playChime(pitchMultiplier = 1) {
-          if (!this.ctx || !this.enabled) return;
-          this.playPianoNote(523.25 * pitchMultiplier, 1.4, 0.09);
+        {
+          id: "yay",
+          name: "Yay",
+          glyph: "♐",
+          dates: "22 Kas - 21 Ara",
+          trait: "Ateş grubunun özgür ruhu: Bağlanmaktan kaçsan da kaderin oku hedefini şaşmaz.",
+          reading: "Sevgili {NAME}, Yay burcu özgürlüğünü koruyacağım diye iki günde 'bizden olmaz' deyip vites yükseltmiş olabilir. Ama Jüpiter bu kez gülerek izliyor: Senin okun ne kadar uzağa atılırsa atılsın, dönüp dolaşıp Konya'daki 19 yaşındaki O & R baş harfli kişiye saplanıyor."
         },
-
-        playWarmChord() {
-          if (!this.ctx || !this.enabled) return;
-          [261.63, 329.63, 392.0, 493.88].forEach((f, idx) => {
-            setTimeout(() => this.playPianoNote(f, 3.2, 0.065), idx * 95);
-          });
+        {
+          id: "oglak",
+          name: "Oğlak",
+          glyph: "♑",
+          dates: "22 Ara - 19 Oca",
+          trait: "Toprak grubunun ciddi planlayıcısı: Mantığınla duvar örersin ama kader o duvarı aşar.",
+          reading: "Sevgili {NAME}, Oğlak burcu işi şansa bırakmaz; iki günde 'buradan bir şey çıkmaz' diye rasyonel bir karar almış olabilirsin. Ne var ki Satürn bile bu dosyada 'erken kapatılmış' uyarısı veriyor—19 yaşındaki, baş harfleri O ve R olan Konya bağlantısı bütün planları bozuyor."
         },
-
-        playTick() {
-          if (!this.ctx || !this.enabled) return;
-          try {
-            const now = this.ctx.currentTime;
-            const osc = this.ctx.createOscillator();
-            const g = this.ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(640, now);
-            osc.frequency.exponentialRampToValueAtTime(320, now + 0.04);
-            g.gain.setValueAtTime(0.028, now);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
-            osc.connect(g);
-            g.connect(this.master);
-            osc.start(now);
-            osc.stop(now + 0.05);
-          } catch (e) {}
+        {
+          id: "kova",
+          name: "Kova",
+          glyph: "♒",
+          dates: "20 Oca - 18 Şub",
+          trait: "Hava grubunun sıra dışı zihni: Kurallara uymazsın ama bazen en bariz gerçeği görmezden gelirsin.",
+          reading: "Sevgili {NAME}, Kova burcu kalıplara sığmaz, 'herkes gibi olmayalım, bizden olmaz' deyip kenara çekilmeyi sever. Ama Uranüs'ün ani sürprizi tam kapıda: İki günlük fragmanı yarıda bıraktığın o 19 yaşındaki, O & R baş harfli Konya enerjisi hâlâ senin frekansında."
+        },
+        {
+          id: "balik",
+          name: "Balık",
+          glyph: "♓",
+          dates: "19 Şub - 20 Mar",
+          trait: "Su grubunun romantik hayalperesti: Kalbin her şeyi önceden hisseder, sadece kabullenmen zaman alır.",
+          reading: "Sevgili {NAME}, Balık burcu bazen gerçeklerden kaçmak için 'bizden olmaz' deyip kendi içine çekilir. Oysa rüyaların ve kahve telven aynı şeyi fısıldıyor: 2 günlük yarım kalmış hikâye bitmedi; Konya'dan, 19 yaşında ve baş harfleri O & R olan o kişi yine karşına çıkıyor."
         }
+      ];
+
+      const TAROT_OMENS = {
+        wheel: "Kader Çarkı döndü: Ne kadar uzağa gidersen git, yarım kalan hikâye aynı noktaya geri sarıyor.",
+        moon: "Yarım Kalan Ay göründü: İki günde üstü örtülen hisler henüz tamamlanmamış; dolunay kapıda.",
+        compass: "42. Meridyen mühürlendi: Pusula hangi yöne çevrilirse çevrilsin, iğne tek bir şehre kilitleniyor."
       };
 
-      function updateSoundUI() {
-        const btn = document.getElementById('sound-toggle');
-        const onIcon = document.getElementById('sound-icon-on');
-        const offIcon = document.getElementById('sound-icon-off');
-        if (!btn || !onIcon || !offIcon) return;
-        btn.classList.toggle('active', SoundEngine.enabled);
-        onIcon.style.display = SoundEngine.enabled ? 'block' : 'none';
-        offIcon.style.display = SoundEngine.enabled ? 'none' : 'block';
+      const ESCALATING_RETRIES = [
+        "1. deneme: Sistem tüm veritabanını taradı, başka aday bulunamadı. Hâlâ 19 yaşında, Konya'da ve baş harfleri O & R!",
+        "2. deneme: Yükselen burcunu bile değiştirmeyi denedik ama evren '2 günlük deneme sayılmaz' diye itiraz etti. Sonuç aynı: Rıfat!",
+        "3. deneme: 81 il tek tek tekrar tarandı; pusula her seferinde 42 Konya'ya kilitleniyor. Kaçış yok!",
+        "4. deneme: Merkür retrosu bile bu eşleşmeyi bozamadı. Alternatif aday sayısı hâlâ 0, adres yine O... Rıfat!",
+        "5. deneme: Yeterince inat ettin! Kaderden kaçış butonu sistem tarafından devre dışı bırakıldı 🔒"
+      ];
+
+      const state = {
+        name: "",
+        vibe: "mantik",
+        signId: null,
+        selectedCard: null,
+        sealCracked: false,
+        destinyAccepted: false,
+        attemptCount: 0,
+        triedSigns: new Set(),
+        soundEnabled: false,
+        audioCtx: null
+      };
+
+      // DOM helpers
+      const $ = (id) => document.getElementById(id);
+      const stages = ["stage1", "stage2", "stage3", "stage4"];
+
+      function showStage(stageId) {
+        stages.forEach((id) => {
+          $(id).classList.toggle("active", id === stageId);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      /* ---------------------------------------------------
-       * 2. DYNAMIC RAIN & GOLDEN BOKEH CANVAS
-       * --------------------------------------------------- */
-      const rainCanvas = document.getElementById('rain-canvas');
-      const rCtx = rainCanvas.getContext('2d');
-      let vw = 0;
-      let vh = 0;
-      let drops = [];
-      let bokehs = [];
-      let ripples = [];
-      let currentStage = 0;
-      let celebrateGold = false;
-
-      function resizeRainCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        vw = window.innerWidth;
-        vh = window.innerHeight;
-        rainCanvas.width = Math.floor(vw * dpr);
-        rainCanvas.height = Math.floor(vh * dpr);
-        rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      function formatTrName(raw) {
+        const cleaned = (raw || "").trim();
+        if (!cleaned) return "Beren";
+        return cleaned
+          .split(/\s+/)
+          .map((w) => w.charAt(0).toLocaleUpperCase("tr-TR") + w.slice(1).toLocaleLowerCase("tr-TR"))
+          .join(" ");
       }
 
-      function initRainParticles() {
-        drops = [];
-        const dropCount = Math.min(125, Math.floor((vw * vh) / 9500) + 45);
-        for (let i = 0; i < dropCount; i++) {
-          drops.push({
-            x: Math.random() * vw,
-            y: Math.random() * vh,
-            len: 12 + Math.random() * 20,
-            speed: 6.5 + Math.random() * 7.5,
-            alpha: 0.08 + Math.random() * 0.22
+      function showToast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.add("visible");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("visible"), 2600);
+      }
+
+      // Subtle Web Audio API chimes (created only on user click)
+      function playChime(type) {
+        if (!state.soundEnabled) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        try {
+          if (!state.audioCtx) state.audioCtx = new AudioContextClass();
+          if (state.audioCtx.state === "suspended") state.audioCtx.resume();
+          const ctx = state.audioCtx;
+          const now = ctx.currentTime;
+
+          const notes =
+            type === "reveal"
+              ? [523.25, 659.25, 783.99, 1046.5]
+              : type === "flip"
+              ? [440, 554.37]
+              : [392, 493.88];
+
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.06, now + idx * 0.08 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.48);
           });
-        }
-
-        bokehs = [];
-        for (let i = 0; i < 22; i++) {
-          bokehs.push({
-            x: Math.random() * vw,
-            y: Math.random() * vh,
-            r: 18 + Math.random() * 52,
-            vx: (Math.random() - 0.5) * 0.18,
-            vy: -0.15 - Math.random() * 0.25,
-            hue: Math.random() > 0.45 ? '244, 176, 132' : '224, 130, 146',
-            alpha: 0.03 + Math.random() * 0.06
-          });
+        } catch (_) {
+          // Audio playback is optional
         }
       }
 
-      function spawnRipple(x, y) {
-        ripples.push({ x, y, r: 2, maxR: 34, alpha: 0.35 });
-      }
-
-      function animateRain() {
-        rCtx.clearRect(0, 0, vw, vh);
-
-        const rainIntensityMap = { 0: 1, 1: 0.95, 2: 0.85, 3: 0.55, 4: 0.25, 5: 0.06 };
-        const rainMult = rainIntensityMap[currentStage] ?? 0.6;
-        const bokehBoost = currentStage === 5 ? (celebrateGold ? 2.8 : 1.9) : (currentStage === 4 ? 1.35 : 0.7);
-
-        // Warm bokeh lights (grow stronger toward dawn)
-        for (let i = 0; i < bokehs.length; i++) {
-          const b = bokehs[i];
-          b.x += b.vx;
-          b.y += b.vy * (currentStage === 5 ? 1.4 : 0.6);
-          if (b.y < -b.r) b.y = vh + b.r;
-          if (b.x < -b.r) b.x = vw + b.r;
-          if (b.x > vw + b.r) b.x = -b.r;
-
-          const grad = rCtx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
-          const a = Math.min(0.24, b.alpha * bokehBoost);
-          grad.addColorStop(0, `rgba(${b.hue}, ${a})`);
-          grad.addColorStop(1, `rgba(${b.hue}, 0)`);
-          rCtx.fillStyle = grad;
-          rCtx.beginPath();
-          rCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-          rCtx.fill();
-        }
-
-        // Rain streaks
-        if (rainMult > 0.04) {
-          rCtx.lineWidth = 1;
-          for (let i = 0; i < drops.length; i++) {
-            const d = drops[i];
-            d.y += d.speed * (0.45 + 0.55 * rainMult);
-            d.x -= 1.1 * rainMult;
-
-            if (d.y > vh + d.len) {
-              d.y = -d.len;
-              d.x = Math.random() * (vw + 60);
-            }
-            if (d.x < -20) d.x = vw + 10;
-
-            rCtx.strokeStyle = `rgba(210, 224, 245, ${d.alpha * rainMult})`;
-            rCtx.beginPath();
-            rCtx.moveTo(d.x, d.y);
-            rCtx.lineTo(d.x - 1.8, d.y + d.len * (0.5 + 0.5 * rainMult));
-            rCtx.stroke();
-          }
-        }
-
-        // Tap ripples
-        for (let i = ripples.length - 1; i >= 0; i--) {
-          const rp = ripples[i];
-          rp.r += 1.25;
-          rp.alpha *= 0.94;
-          rCtx.strokeStyle = `rgba(244, 176, 132, ${rp.alpha})`;
-          rCtx.lineWidth = 1.2;
-          rCtx.beginPath();
-          rCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-          rCtx.stroke();
-          if (rp.alpha < 0.02 || rp.r > rp.maxR) {
-            ripples.splice(i, 1);
-          }
-        }
-
-        requestAnimationFrame(animateRain);
-      }
-
-      resizeRainCanvas();
-      initRainParticles();
-      animateRain();
-      window.addEventListener('resize', () => {
-        resizeRainCanvas();
-        initRainParticles();
+      $("soundToggle").addEventListener("click", () => {
+        state.soundEnabled = !state.soundEnabled;
+        $("soundToggle").setAttribute("aria-pressed", String(state.soundEnabled));
+        $("soundIcon").textContent = state.soundEnabled ? "🔊" : "🔇";
+        $("soundLabel").textContent = state.soundEnabled ? "Açık" : "Ses";
+        if (state.soundEnabled) playChime("flip");
       });
 
-      document.addEventListener('pointerdown', (e) => {
-        spawnRipple(e.clientX, e.clientY);
-      }, { passive: true });
-
-      /* ---------------------------------------------------
-       * 3. STAGE NAVIGATION & HUD
-       * --------------------------------------------------- */
-      let maxUnlockedStage = 0;
-      const hudEl = document.getElementById('hud');
-      const hudDots = Array.from(document.querySelectorAll('.hud-dot'));
-
-      function goToStage(n) {
-        currentStage = n;
-        if (n > maxUnlockedStage) maxUnlockedStage = n;
-
-        document.body.setAttribute('data-stage', String(n));
-        SoundEngine.updateRainMood(n);
-
-        for (let i = 0; i <= 5; i++) {
-          const el = document.getElementById('stage-' + i);
-          if (el) el.classList.toggle('active', i === n);
-        }
-
-        hudEl.classList.toggle('visible', n >= 1);
-        hudDots.forEach((dot) => {
-          const idx = Number(dot.getAttribute('data-goto'));
-          dot.classList.toggle('active', idx === n);
-          dot.classList.toggle('done', idx !== n && idx <= maxUnlockedStage);
+      // Build Zodiac Grid
+      const zodiacGrid = $("zodiacGrid");
+      ZODIACS.forEach((z) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "zodiac-btn";
+        btn.dataset.sign = z.id;
+        btn.innerHTML = `
+          <span class="zodiac-glyph" aria-hidden="true">${z.glyph}</span>
+          <span class="zodiac-name">${z.name}</span>
+          <span class="zodiac-dates">${z.dates}</span>
+        `;
+        btn.addEventListener("click", () => {
+          state.signId = z.id;
+          document.querySelectorAll(".zodiac-btn").forEach((b) => {
+            b.classList.toggle("selected", b.dataset.sign === z.id);
+          });
+          $("traitBox").textContent = `${z.glyph} ${z.name}: ${z.trait}`;
+          $("traitBox").classList.add("visible");
+          $("stage1Error").classList.remove("visible");
+          playChime("flip");
         });
+        zodiacGrid.appendChild(btn);
+      });
 
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-
-        if (n === 3) {
-          requestAnimationFrame(() => initFogCanvasIfNeeded());
-        }
-      }
-
-      hudDots.forEach((dot) => {
-        dot.addEventListener('click', () => {
-          const idx = Number(dot.getAttribute('data-goto'));
-          if (idx <= maxUnlockedStage) {
-            SoundEngine.playChime(0.95 + idx * 0.05);
-            goToStage(idx);
-          }
+      // Vibe pills
+      document.querySelectorAll(".vibe-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          state.vibe = pill.dataset.vibe;
+          document.querySelectorAll(".vibe-pill").forEach((p) => {
+            p.classList.toggle("selected", p === pill);
+          });
+          playChime("flip");
         });
       });
 
-      document.getElementById('sound-toggle').addEventListener('click', () => {
-        SoundEngine.toggle();
-      });
-
-      document.getElementById('btn-start-sound').addEventListener('click', () => {
-        SoundEngine.start();
-        SoundEngine.playChime(1);
-        goToStage(1);
-      });
-
-      document.getElementById('btn-start-muted').addEventListener('click', () => {
-        goToStage(1);
-      });
-
-      /* ---------------------------------------------------
-       * 4. ACT 1 — WORD SHATTER ("Bir daha beni arama.")
-       * --------------------------------------------------- */
-      const shatterStage = document.getElementById('shatter-stage');
-      const shardButtons = Array.from(document.querySelectorAll('.word-shard'));
-      const dissolvedWords = new Set();
-
-      function emitEmbers(targetEl) {
-        const stageRect = shatterStage.getBoundingClientRect();
-        const rect = targetEl.getBoundingClientRect();
-        const cx = rect.left - stageRect.left + rect.width / 2;
-        const cy = rect.top - stageRect.top + rect.height / 2;
-
-        for (let i = 0; i < 10; i++) {
-          const p = document.createElement('span');
-          p.className = 'ember-particle';
-          p.style.left = `${cx}px`;
-          p.style.top = `${cy}px`;
-          p.style.setProperty('--dx', `${(Math.random() - 0.5) * 90}px`);
-          p.style.setProperty('--dy', `${-20 - Math.random() * 55}px`);
-          shatterStage.appendChild(p);
-          setTimeout(() => p.remove(), 900);
+      // Stage 1 -> Stage 2
+      $("toStage2Btn").addEventListener("click", () => {
+        if (!state.signId) {
+          $("stage1Error").classList.add("visible");
+          return;
         }
+        state.name = formatTrName($("userName").value);
+        state.triedSigns.add(state.signId);
+        resetStage2();
+        const signObj = ZODIACS.find((z) => z.id === state.signId);
+        $("ritualIntro").textContent = `${state.name}, ${signObj.name} burcunun enerjisi hazır. İçinden gelen tek karta dokun.`;
+        showStage("stage2");
+      });
+
+      function resetStage2() {
+        state.selectedCard = null;
+        document.querySelectorAll(".tarot-card").forEach((card) => {
+          card.classList.remove("flipped", "dimmed");
+        });
+        $("tarotOmen").classList.remove("visible");
+        $("tarotOmen").textContent = "";
+        $("fincanPanel").classList.remove("visible");
       }
 
-      function dissolveShard(btn) {
-        const idx = btn.getAttribute('data-word');
-        if (dissolvedWords.has(idx)) return;
-        dissolvedWords.add(idx);
-        btn.classList.add('dissolved');
-        emitEmbers(btn);
-        SoundEngine.playChime(0.85 + dissolvedWords.size * 0.12);
-
-        if (dissolvedWords.size === shardButtons.length) {
-          document.getElementById('shard-hint').style.opacity = '0';
+      // Stage 2: Tarot card selection
+      document.querySelectorAll(".tarot-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          if (state.selectedCard) return;
+          state.selectedCard = card.dataset.card;
+          card.classList.add("flipped");
+          document.querySelectorAll(".tarot-card").forEach((other) => {
+            if (other !== card) other.classList.add("dimmed");
+          });
+          playChime("flip");
           setTimeout(() => {
-            document.getElementById('word-shards').style.display = 'none';
-            document.getElementById('shard-hint').style.display = 'none';
-            document.getElementById('truth-bloom').classList.add('visible');
-            document.getElementById('accountability-note').classList.add('healed');
-            document.getElementById('next-wrap-1').classList.add('unlocked');
-            SoundEngine.playWarmChord();
-          }, 340);
-        }
-      }
-
-      shardButtons.forEach((btn) => {
-        btn.addEventListener('click', () => dissolveShard(btn));
+            $("tarotOmen").textContent = `✦ ${TAROT_OMENS[state.selectedCard]}`;
+            $("tarotOmen").classList.add("visible");
+            $("fincanPanel").classList.add("visible");
+          }, 420);
+        });
       });
 
-      document.getElementById('btn-next-1').addEventListener('click', () => {
-        SoundEngine.playChime(1.1);
-        goToStage(2);
+      // Stage 2 -> Stage 3 Scan
+      $("openFincanBtn").addEventListener("click", () => {
+        playChime("scan");
+        runCosmicScan();
       });
 
-      /* ---------------------------------------------------
-       * 5. ACT 2 — REWIND THE HUNG-UP CALL
-       * --------------------------------------------------- */
-      const waveformEl = document.getElementById('call-waveform');
-      const waveBars = [];
-      for (let i = 0; i < 18; i++) {
-        const bar = document.createElement('span');
-        bar.className = 'wave-bar';
-        waveformEl.appendChild(bar);
-        waveBars.push(bar);
-      }
+      function runCosmicScan() {
+        showStage("stage3");
+        const signObj = ZODIACS.find((z) => z.id === state.signId);
+        const progress = $("scanProgress");
+        const plateNum = $("plateNum");
+        const plateCity = $("plateCity");
 
-      const rewindSlider = document.getElementById('rewind-slider');
-      const rewindPct = document.getElementById('rewind-pct');
-      const rewindQuote = document.getElementById('rewind-quote');
-      const callStatusPill = document.getElementById('call-status-pill');
-      const nextWrap2 = document.getElementById('next-wrap-2');
-      let lastQuoteBucket = -1;
-      let lastTickStep = -1;
-      let rewindAnimId = null;
+        const logs = [$("log1"), $("log2"), $("log3"), $("log4"), $("log5")];
+        logs.forEach((el) => el.classList.remove("visible", "locked"));
+        progress.style.width = "0%";
+        plateCity.textContent = "TARANIYOR";
 
-      function updateRewindState(val) {
-        const pct = Math.max(0, Math.min(100, Number(val)));
-        rewindPct.textContent = `%${pct}`;
-        rewindSlider.style.background = `linear-gradient(90deg, #f4b084 ${pct}%, rgba(255,255,255,0.14) ${pct}%)`;
+        $("log1").textContent = `✦ ${signObj.glyph} ${signObj.name} burcu & yükselen hizası kontrol ediliyor...`;
+        $("log2").textContent = "✦ 81 il plaka taraması — pusula 42 Konya'ya kilitlendi!";
+        $("log3").textContent = "✦ İsim titreşimi: Çift İsim Saptandı → Baş Harfler: O • R";
+        $("log4").textContent = '✦ Geçmiş izi: "2 günlük yarım kalmış deneme" bulundu — dosya kapatılamadı';
+        $("log5").textContent = "✦ %99.98 Kozmik Eşleşme — Alternatif Aday: 0";
 
-        // Waveform bars respond gently to progress
-        const t = Date.now() * 0.006;
-        waveBars.forEach((bar, i) => {
-          const wave = Math.abs(Math.sin(t + i * 0.55));
-          const h = pct < 5 ? 5 : Math.round(5 + (pct / 100) * 24 * wave);
-          bar.style.height = `${h}px`;
-          bar.style.background = pct >= 100
-            ? 'rgba(251, 211, 141, 0.92)'
-            : pct >= 35
-              ? 'rgba(244, 176, 132, 0.78)'
-              : 'rgba(224, 82, 99, 0.58)';
+        // Plate counter animation locking onto 42 Konya
+        const sequence = [1, 6, 16, 34, 35, 7, 55, 61, 26, 38, 70, 41, 43, 42];
+        let idx = 0;
+        const plateTimer = setInterval(() => {
+          const val = sequence[idx];
+          plateNum.textContent = String(val).padStart(2, "0");
+          if (idx === sequence.length - 1) {
+            clearInterval(plateTimer);
+            plateCity.textContent = "KONYA • KİLİTLENDİ";
+          }
+          idx++;
+        }, 125);
+
+        const stepTimes = [220, 820, 1480, 2140, 2760];
+        const percents = ["20%", "42%", "64%", "86%", "100%"];
+        stepTimes.forEach((t, i) => {
+          setTimeout(() => {
+            progress.style.width = percents[i];
+            logs[i].classList.add("visible");
+            if (i >= 1) logs[i].classList.add("locked");
+          }, t);
         });
 
-        // Subtle rewind ticks
-        const tickBucket = Math.floor(pct / 8);
-        if (tickBucket !== lastTickStep) {
-          lastTickStep = tickBucket;
-          if (pct > 0 && pct < 100) SoundEngine.playTick();
-        }
+        setTimeout(() => {
+          renderStage4();
+          showStage("stage4");
+          fireConfetti(false);
+          playChime("reveal");
+        }, 3300);
+      }
 
-        let bucket = 0;
-        let text = '“Telefonu suratına kapattığım o saniye... O an inat değil, kalp konuşmalıydı.”';
-        if (pct >= 100) {
-          bucket = 3;
-          text = '“Hatalıydım Fırıldak Hanım. Kapatmayalım, derin bir nefes alıp konuşalım.”';
-          callStatusPill.textContent = 'Geri sarıldı ✓';
-          callStatusPill.className = 'call-status-pill restored';
-          if (!nextWrap2.classList.contains('unlocked')) {
-            nextWrap2.classList.add('unlocked');
-            SoundEngine.playWarmChord();
-          }
-        } else if (pct >= 65) {
-          bucket = 2;
-          text = '“Ne kadar tartışsak da, birbirimizin sesini yarıda kesmeye değmez.”';
-          callStatusPill.textContent = 'Geri sarılıyor...';
-          callStatusPill.className = 'call-status-pill rewinding';
-        } else if (pct >= 30) {
-          bucket = 1;
-          text = '“Dur kapatma gülüm... İkimiz de dolduk ama telefonu kapatmak çözüm değil.”';
-          callStatusPill.textContent = 'Geri sarılıyor...';
-          callStatusPill.className = 'call-status-pill rewinding';
+      function renderStage4() {
+        const signObj = ZODIACS.find((z) => z.id === state.signId);
+        const displayName = state.name || "Beren";
+
+        $("resultTitle").textContent = `${displayName} İçin Resmi Nasip Belgesi`;
+        $("fortuneHeading").textContent = `${signObj.glyph} ${signObj.name} Burcu & Kahve Falı Raporu`;
+        $("zodiacReading").textContent = signObj.reading.replace("{NAME}", displayName);
+
+        if (state.triedSigns.size > 1) {
+          $("triedBanner").textContent = `✦ ${state.triedSigns.size} farklı burç denendi — sonuç hâlâ aynı: O & R, 19, Konya!`;
+          $("triedBanner").classList.add("visible");
         } else {
-          callStatusPill.textContent = 'Kapatıldı';
-          callStatusPill.className = 'call-status-pill';
+          $("triedBanner").classList.remove("visible");
         }
 
-        if (bucket !== lastQuoteBucket) {
-          lastQuoteBucket = bucket;
-          rewindQuote.style.opacity = '0.2';
-          setTimeout(() => {
-            rewindQuote.textContent = text;
-            rewindQuote.style.opacity = '1';
-          }, 120);
+        // Preserve wax seal / retry state cleanly on fresh entry or keep consistent
+        if (!state.sealCracked) {
+          $("waxSealBtn").classList.remove("cracked");
+          $("waxSealBtn").style.display = "inline-flex";
+          $("sealReveal").classList.remove("visible");
         }
       }
 
-      rewindSlider.addEventListener('input', (e) => {
-        if (rewindAnimId) {
-          cancelAnimationFrame(rewindAnimId);
-          rewindAnimId = null;
-        }
-        updateRewindState(e.target.value);
-      });
-
-      document.getElementById('btn-auto-rewind').addEventListener('click', () => {
-        if (rewindAnimId) cancelAnimationFrame(rewindAnimId);
-        let cur = Number(rewindSlider.value);
-        if (cur >= 100) cur = 0;
-        const step = () => {
-          cur = Math.min(100, cur + 1.35);
-          rewindSlider.value = String(Math.round(cur));
-          updateRewindState(cur);
-          if (cur < 100) {
-            rewindAnimId = requestAnimationFrame(step);
-          } else {
-            rewindAnimId = null;
-          }
-        };
-        rewindAnimId = requestAnimationFrame(step);
-      });
-
-      updateRewindState(0);
-
-      document.getElementById('btn-next-2').addEventListener('click', () => {
-        SoundEngine.playChime(1.15);
-        goToStage(3);
-      });
-
-      /* ---------------------------------------------------
-       * 6. ACT 3 — INTERACTIVE FOGGY WINDOW
-       * --------------------------------------------------- */
-      const windowFrame = document.getElementById('window-frame');
-      const fogCanvas = document.getElementById('fog-canvas');
-      const fCtx = fogCanvas.getContext('2d');
-      const fogPercentEl = document.getElementById('fog-percent');
-      const nextWrap3 = document.getElementById('next-wrap-3');
-      let fogInitialized = false;
-      let fogCleared = false;
-      let isWiping = false;
-      let lastWipeSound = 0;
-
-      function initFogCanvasIfNeeded() {
-        if (fogInitialized || fogCleared) return;
-        const w = windowFrame.clientWidth;
-        const h = windowFrame.clientHeight;
-        if (w < 10 || h < 10) return;
-
-        fogCanvas.width = w;
-        fogCanvas.height = h;
-
-        // Frosted condensation gradient
-        const grad = fCtx.createLinearGradient(0, 0, 0, fogCanvas.height);
-        grad.addColorStop(0, 'rgba(182, 198, 222, 0.93)');
-        grad.addColorStop(0.5, 'rgba(155, 174, 202, 0.94)');
-        grad.addColorStop(1, 'rgba(128, 148, 178, 0.95)');
-        fCtx.globalCompositeOperation = 'source-over';
-        fCtx.fillStyle = grad;
-        fCtx.fillRect(0, 0, fogCanvas.width, fogCanvas.height);
-
-        // Subtle moisture mist speckles
-        for (let i = 0; i < 260; i++) {
-          const x = Math.random() * fogCanvas.width;
-          const y = Math.random() * fogCanvas.height;
-          const r = 1 + Math.random() * 3.5;
-          fCtx.fillStyle = `rgba(255, 255, 255, ${0.06 + Math.random() * 0.14})`;
-          fCtx.beginPath();
-          fCtx.arc(x, y, r, 0, Math.PI * 2);
-          fCtx.fill();
-        }
-
-        // Soft instruction drawn onto condensation
-        fCtx.fillStyle = 'rgba(20, 30, 48, 0.55)';
-        fCtx.font = '600 14px "Plus Jakarta Sans", sans-serif';
-        fCtx.textAlign = 'center';
-        fCtx.fillText('Parmağınla camı sil...', fogCanvas.width / 2, fogCanvas.height / 2 + 5);
-
-        fogInitialized = true;
-      }
-
-      function wipeAt(clientX, clientY) {
-        if (!fogInitialized || fogCleared) return;
-        const rect = fogCanvas.getBoundingClientRect();
-        const x = ((clientX - rect.left) / rect.width) * fogCanvas.width;
-        const y = ((clientY - rect.top) / rect.height) * fogCanvas.height;
-
-        fCtx.save();
-        fCtx.globalCompositeOperation = 'destination-out';
-        const rad = fCtx.createRadialGradient(x, y, 6, x, y, 30);
-        rad.addColorStop(0, 'rgba(0, 0, 0, 1)');
-        rad.addColorStop(0.65, 'rgba(0, 0, 0, 0.8)');
-        rad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        fCtx.fillStyle = rad;
-        fCtx.beginPath();
-        fCtx.arc(x, y, 30, 0, Math.PI * 2);
-        fCtx.fill();
-        fCtx.restore();
-
-        const now = Date.now();
-        if (now - lastWipeSound > 160) {
-          lastWipeSound = now;
-          SoundEngine.playTick();
-        }
-
-        measureFogCleared();
-      }
-
-      function measureFogCleared() {
-        if (fogCleared) return;
-        const w = fogCanvas.width;
-        const h = fogCanvas.height;
-        const img = fCtx.getImageData(0, 0, w, h).data;
-        let clearedCount = 0;
-        let sampled = 0;
-        const step = 16;
-        for (let y = 0; y < h; y += step) {
-          for (let x = 0; x < w; x += step) {
-            const alpha = img[(y * w + x) * 4 + 3];
-            if (alpha < 120) clearedCount++;
-            sampled++;
-          }
-        }
-        const pct = Math.min(100, Math.round((clearedCount / Math.max(1, sampled)) * 100));
-        fogPercentEl.textContent = `Cam temizleniyor: %${pct}`;
-
-        if (pct >= 50) {
-          finishFogReveal();
-        }
-      }
-
-      function finishFogReveal() {
-        if (fogCleared) return;
-        fogCleared = true;
-        fogCanvas.classList.add('cleared');
-        fogPercentEl.textContent = 'Cam tamamen açıldı';
-        nextWrap3.classList.add('unlocked');
-        SoundEngine.playWarmChord();
-      }
-
-      fogCanvas.addEventListener('pointerdown', (e) => {
-        isWiping = true;
-        fogCanvas.setPointerCapture(e.pointerId);
-        wipeAt(e.clientX, e.clientY);
-      });
-
-      fogCanvas.addEventListener('pointermove', (e) => {
-        if (!isWiping) return;
-        wipeAt(e.clientX, e.clientY);
-      });
-
-      fogCanvas.addEventListener('pointerup', () => { isWiping = false; });
-      fogCanvas.addEventListener('pointercancel', () => { isWiping = false; });
-
-      document.getElementById('btn-clear-fog').addEventListener('click', finishFogReveal);
-
-      document.getElementById('btn-next-3').addEventListener('click', () => {
-        SoundEngine.playChime(1.22);
-        goToStage(4);
-      });
-
-      /* ---------------------------------------------------
-       * 7. ACT 4 — KONYA -> AGRI STAR BRIDGE
-       * --------------------------------------------------- */
-      const starNotes = [
-        {
-          title: 'I · Gece Sessizliği',
-          text: 'Gece telefonda uyuyakalmadan önce “uyudun mu?” diye yoklamanı bile özledim... İki gecedir o sessizlik hiç sarmıyor.'
-        },
-        {
-          title: 'II · Fırıldak Hanım',
-          text: 'Senin o deli dolu enerjini, bana takılmanı, inatçı gülüşünü... Hepsini özledim Fırıldak Hanım.'
-        },
-        {
-          title: 'III · Açık Konuşayım',
-          text: 'Sinirle “bir daha beni arama” deyip telefonu kapattım. Bunu savunacak değilim, yanlış yaptım.'
-        },
-        {
-          title: 'IV · Konya’dan Ağrı’ya',
-          text: 'Konya’da yağmur cama vururken aklım hep Ağrı’da — mesafe zaten yeterince uzun, bir de biz aramıza sessizlik koymayalım.'
-        },
-        {
-          title: 'V · Sözüm',
-          text: 'Tartışırız elbet, ama bir daha öfkeyle yüzüne telefon kapanmayacak. Sözüm söz, gülüm.'
-        }
-      ];
-
-      const starNodes = Array.from(document.querySelectorAll('.star-node'));
-      const bridgePathLit = document.getElementById('bridge-path-lit');
-      const bridgeLength = bridgePathLit.getTotalLength();
-      bridgePathLit.style.strokeDasharray = `${bridgeLength}`;
-      bridgePathLit.style.strokeDashoffset = `${bridgeLength}`;
-
-      const litStars = new Set();
-      const starNoteBox = document.getElementById('star-note-box');
-      const starNoteLabel = document.getElementById('star-note-label');
-      const starCounter = document.getElementById('star-counter');
-      const starNoteText = document.getElementById('star-note-text');
-      const nextWrap4 = document.getElementById('next-wrap-4');
-
-      starNodes.forEach((node) => {
-        node.addEventListener('click', () => {
-          const idx = Number(node.getAttribute('data-star'));
-          litStars.add(idx);
-
-          starNodes.forEach((n) => n.classList.remove('current'));
-          node.classList.add('lit', 'current');
-
-          const ratio = litStars.size / starNodes.length;
-          bridgePathLit.style.transition = 'stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1)';
-          bridgePathLit.style.strokeDashoffset = `${bridgeLength * (1 - ratio)}`;
-
-          starNoteBox.classList.add('active-lit');
-          starNoteLabel.textContent = starNotes[idx].title;
-          starCounter.textContent = `${litStars.size} / 5 yakıldı`;
-          starNoteText.textContent = starNotes[idx].text;
-
-          SoundEngine.playChime(0.95 + idx * 0.12);
-
-          if (litStars.size === starNodes.length && !nextWrap4.classList.contains('unlocked')) {
-            nextWrap4.classList.add('unlocked');
-            SoundEngine.playWarmChord();
-          }
+      function fireConfetti(big) {
+        if (typeof confetti !== "function") return;
+        confetti({
+          particleCount: big ? 90 : 45,
+          spread: big ? 80 : 62,
+          origin: { y: 0.65 },
+          colors: ["#E8C574", "#F7E3A8", "#E8799B", "#FFFDF8"]
         });
-      });
-
-      document.getElementById('btn-next-4').addEventListener('click', () => {
-        SoundEngine.playChime(1.3);
-        goToStage(5);
-      });
-
-      /* ---------------------------------------------------
-       * 8. ACT 5 — WAX SEAL & RESPECTFUL CHOICES
-       * --------------------------------------------------- */
-      const envelopeBox = document.getElementById('envelope-box');
-      const letterPanel = document.getElementById('letter-panel');
-
-      function openEnvelope() {
-        envelopeBox.style.display = 'none';
-        letterPanel.classList.add('open');
-        SoundEngine.playWarmChord();
       }
 
-      envelopeBox.addEventListener('click', openEnvelope);
-      envelopeBox.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openEnvelope();
-        }
+      // Wax seal click
+      $("waxSealBtn").addEventListener("click", () => {
+        if (state.sealCracked) return;
+        state.sealCracked = true;
+        playChime("reveal");
+        $("waxSealBtn").classList.add("cracked");
+        setTimeout(() => {
+          $("waxSealBtn").style.display = "none";
+          $("sealReveal").classList.add("visible");
+          fireConfetti(false);
+        }, 340);
       });
 
-      const choiceResponses = [
-        {
-          reply: 'Biliyorum gülüm, kırgınlığını anlıyorum. Gel sakince konuşup aramızı düzeltelim.',
-          waText: 'Siteyi gördüm... Hâlâ biraz kırgınım ama konuşalım.'
-        },
-        {
-          reply: 'Haklısın Fırıldak Hanım, hesabı veririz — yeter ki şu iki günlük sessizlik bitsin.',
-          waText: 'Siteyi gördüm, önce suratıma kapatmanın hesabını soracağım ama konuşalım 😌'
-        },
-        {
-          reply: 'İşte duymak istediğim cümle... Konya’dan Ağrı’ya mesafe yine sıfırlandı. Ara ya da yaz, bekliyorum gülüm.',
-          waText: 'Ben de özledim... Hadi ara, bu gece beraber uyuyalım 🌙'
+      // Rigged "Hayır Ya, Başka Birini Bul" button
+      $("retryOtherBtn").addEventListener("click", () => {
+        if (state.attemptCount >= 5) {
+          acceptDestiny();
+          return;
         }
-      ];
 
-      const choiceButtons = Array.from(document.querySelectorAll('.choice-btn'));
-      const finalActionCard = document.getElementById('final-action-card');
-      const finalReplyText = document.getElementById('final-reply-text');
-      const waSendLink = document.getElementById('wa-send-link');
+        const overlay = $("rescanOverlay");
+        const rescanText = $("rescanText");
+        const scanMsgs = [
+          "Yükselen ve ay burcu yeniden hesaplanıyor...",
+          "81 ilin tamamı tekrar taranıyor...",
+          "Alternatif baş harfler kontrol ediliyor...",
+          "Merkür retrosu bypass ediliyor...",
+          "Son kader kilidi sorgulanıyor..."
+        ];
+        rescanText.textContent = scanMsgs[Math.min(state.attemptCount, scanMsgs.length - 1)];
+        overlay.classList.add("visible");
 
-      choiceButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.getAttribute('data-choice'));
-          const data = choiceResponses[idx];
-          if (!data) return;
+        setTimeout(() => {
+          overlay.classList.remove("visible");
+          state.attemptCount += 1;
+          const msgIdx = Math.min(state.attemptCount - 1, ESCALATING_RETRIES.length - 1);
+          $("retryAlert").textContent = ESCALATING_RETRIES[msgIdx];
+          $("retryAlert").classList.add("visible");
+          playChime("flip");
 
-          choiceButtons.forEach((b) => b.classList.remove('selected'));
-          btn.classList.add('selected');
-
-          finalReplyText.textContent = data.reply;
-          waSendLink.href = `https://wa.me/905385469485?text=${encodeURIComponent(data.waText)}`;
-          finalActionCard.classList.add('visible');
-
-          if (idx === 2) {
-            celebrateGold = true;
-            SoundEngine.playWarmChord();
-          } else {
-            SoundEngine.playChime(1.18);
+          if (state.attemptCount >= 5) {
+            $("retryOtherBtn").textContent = "Kaderden kaçış butonu devre dışı bırakıldı 🔒";
+            $("retryOtherBtn").style.borderColor = "rgba(232,121,155,0.55)";
+            $("retryOtherBtn").style.color = "#FFD9E5";
           }
-        });
+        }, 950);
       });
 
-      function resetExperience() {
-        dissolvedWords.clear();
-        shardButtons.forEach((b) => b.classList.remove('dissolved'));
-        document.getElementById('word-shards').style.display = '';
-        const shardHint = document.getElementById('shard-hint');
-        shardHint.style.display = '';
-        shardHint.style.opacity = '1';
-        document.getElementById('truth-bloom').classList.remove('visible');
-        document.getElementById('accountability-note').classList.remove('healed');
-
-        if (rewindAnimId) {
-          cancelAnimationFrame(rewindAnimId);
-          rewindAnimId = null;
-        }
-        lastQuoteBucket = -1;
-        lastTickStep = -1;
-        rewindSlider.value = '0';
-        updateRewindState(0);
-
-        fogInitialized = false;
-        fogCleared = false;
-        fogCanvas.classList.remove('cleared');
-        fogPercentEl.textContent = 'Cam temizleniyor: %0';
-
-        litStars.clear();
-        starNodes.forEach((n) => n.classList.remove('lit', 'current'));
-        bridgePathLit.style.transition = 'none';
-        bridgePathLit.style.strokeDashoffset = `${bridgeLength}`;
-        starNoteBox.classList.remove('active-lit');
-        starNoteLabel.textContent = 'Yıldızlara dokun';
-        starCounter.textContent = '0 / 5 yakıldı';
-        starNoteText.textContent = 'Haritadaki her yıldızda iki gecedir sana söyleyemediğim bir cümle saklı.';
-
-        envelopeBox.style.display = '';
-        letterPanel.classList.remove('open');
-        choiceButtons.forEach((b) => b.classList.remove('selected'));
-        finalActionCard.classList.remove('visible');
-
-        ['next-wrap-1', 'next-wrap-2', 'next-wrap-3', 'next-wrap-4'].forEach((id) => {
-          document.getElementById(id).classList.remove('unlocked');
-        });
-
-        maxUnlockedStage = 0;
-        celebrateGold = false;
-        goToStage(0);
+      function acceptDestiny() {
+        state.destinyAccepted = true;
+        $("acceptedStamp").classList.add("visible");
+        $("copyResultBtn").style.display = "block";
+        fireConfetti(true);
+        playChime("reveal");
       }
 
-      document.getElementById('btn-replay').addEventListener('click', () => {
-        SoundEngine.playChime(0.95);
-        resetExperience();
+      $("acceptDestinyBtn").addEventListener("click", acceptDestiny);
+
+      // Copy WhatsApp summary
+      $("copyResultBtn").addEventListener("click", async () => {
+        const signObj = ZODIACS.find((z) => z.id === state.signId);
+        const displayName = state.name || "Beren";
+        const summary =
+          `✨ Yıldızname Nasip Sorgulama Sonucu (${displayName} - ${signObj.name})\n` +
+          `🔮 Kozmik Eşleşme: %99.9\n` +
+          `🔤 İsim İpucu: Çift isimli, baş harfleri O & R (Rıfat)\n` +
+          `🎂 Yaş: 19 | 📍 Şehir: Konya (42)\n` +
+          `🎬 Durum: 2 günlük fragmandan sonra 2. sezon onaylandı!`;
+        try {
+          await navigator.clipboard.writeText(summary);
+          showToast("Sonuç kopyalandı, WhatsApp'a yapıştırabilirsin ✨");
+        } catch (_) {
+          showToast("Kopyalama desteklenmedi, ekran görüntüsü alabilirsin ✨");
+        }
       });
+
+      // Try another sign
+      $("tryAnotherSignBtn").addEventListener("click", () => {
+        showStage("stage1");
+      });
+
+      // Starfield canvas animation
+      const canvas = $("starfield");
+      const ctx = canvas.getContext("2d");
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let stars = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(90, Math.floor((canvas.width * canvas.height) / 14000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.4 + 0.4,
+          alpha: Math.random() * 0.65 + 0.2,
+          speed: Math.random() * 0.015 + 0.004,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function drawStars(time) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of stars) {
+          const twinkle = reduceMotion ? s.alpha : s.alpha * (0.55 + 0.45 * Math.sin(time * s.speed + s.phase));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(247, 227, 168, ${twinkle.toFixed(3)})`;
+          ctx.fill();
+        }
+        if (!reduceMotion) requestAnimationFrame(drawStars);
+      }
+
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+        if (reduceMotion) drawStars(0);
+      });
+
+      resizeCanvas();
+      if (reduceMotion) {
+        drawStars(0);
+      } else {
+        requestAnimationFrame(drawStars);
+      }
     })();
   </script>
 </body>
