@@ -542,6 +542,144 @@ button {
 }
 
 /* ==========================================================================
+   KAPI ALTINDAN TEK SEFERLİK ZARF
+   ========================================================================== */
+
+.door-envelope-section {
+  margin-bottom: 18px;
+}
+
+.door-envelope-card {
+  width: 100%;
+  padding: 18px 20px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-color: rgba(245, 210, 147, 0.34);
+  background:
+    radial-gradient(circle at 12% 50%, rgba(139, 46, 67, 0.24) 0%, transparent 56%),
+    var(--surface);
+  transition: border-color 0.22s ease, transform 0.2s var(--ease-out), background 0.22s ease;
+  animation: cardRise 0.45s var(--ease-out);
+}
+
+.door-envelope-card:hover,
+.door-envelope-card:focus-visible {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.door-envelope-card:active {
+  transform: scale(0.99);
+}
+
+.envelope-visual {
+  flex-shrink: 0;
+  width: 74px;
+  height: auto;
+  display: flex;
+  align-items: center;
+}
+
+.envelope-visual svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wax-seal {
+  transform-origin: 44px 33px;
+  animation: sealGlow 2.8s infinite ease-in-out;
+}
+
+.envelope-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.envelope-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fbf3e7;
+}
+
+.envelope-hint {
+  margin-top: 2px;
+  font-size: 0.79rem;
+  color: var(--ink-muted);
+}
+
+.door-letter-card {
+  padding: 22px 20px 20px;
+  border-color: rgba(245, 210, 147, 0.38);
+  background:
+    radial-gradient(circle at 88% 12%, rgba(238, 169, 114, 0.14) 0%, transparent 55%),
+    radial-gradient(circle at 12% 88%, rgba(139, 46, 67, 0.16) 0%, transparent 58%),
+    var(--surface-strong);
+  animation: cardRise 0.42s var(--ease-out);
+}
+
+.door-letter-body {
+  margin: 8px 0 14px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+.door-letter-quote {
+  margin: 0 0 16px;
+  padding: 12px 0 12px 16px;
+  border-left: 2px solid var(--gold);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 1.32rem;
+  line-height: 1.38;
+  color: #fbf3e7;
+}
+
+.door-letter-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.door-letter-sign {
+  font-family: 'Caveat', cursive;
+  font-size: 1.32rem;
+  color: var(--gold);
+}
+
+@media (min-width: 700px) {
+  .door-envelope-card {
+    padding: 20px 28px;
+    gap: 22px;
+  }
+
+  .envelope-visual {
+    width: 84px;
+  }
+
+  .door-letter-card {
+    padding: 28px 32px 24px;
+  }
+}
+
+@keyframes sealGlow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+/* ==========================================================================
    ANA SAYFA SHELL & AÇILIŞ MEKTUBU
    ========================================================================== */
 

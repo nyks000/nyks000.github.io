@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=2027.3" />
+  <link rel="stylesheet" href="style.css?v=2027.4" />
 </head>
 <body>
   <!-- Arka Plan Müziği: İhanetten Geri Kalan -->
@@ -94,6 +94,56 @@
        ANA SAYFA
        ========================================================= -->
   <main id="sanctuary-main" class="page-shell" hidden>
+    <!-- KAPI ALTINDAN TEK SEFERLİK ZARF (ÖZEL DEFTERE HİÇ DOKUNMADAN) -->
+    <section
+      id="door-envelope-section"
+      class="door-envelope-section"
+      aria-label="Kapı altından bırakılan not"
+      hidden
+    >
+      <!-- Kapalı Zarf Durumu -->
+      <button
+        id="door-envelope-btn"
+        class="door-envelope-card surface-card"
+        type="button"
+        aria-expanded="false"
+        aria-controls="door-letter-card"
+      >
+        <span class="envelope-visual" aria-hidden="true">
+          <svg viewBox="0 0 88 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="84" height="56" rx="8" fill="#182034" stroke="#eea972" stroke-opacity="0.52" stroke-width="1.6" />
+            <path d="M5 6L44 34L83 6" stroke="#f5d293" stroke-opacity="0.65" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M5 55L32 30" stroke="#eea972" stroke-opacity="0.24" stroke-width="1.2" />
+            <path d="M83 55L56 30" stroke="#eea972" stroke-opacity="0.24" stroke-width="1.2" />
+            <circle class="wax-seal" cx="44" cy="33" r="8.5" fill="#8b2e43" stroke="#f5d293" stroke-opacity="0.72" stroke-width="1.2" />
+            <path d="M44 30.2C43.1 29 41.3 29.2 41.3 30.8C41.3 32.3 44 34.1 44 34.1C44 34.1 46.7 32.3 46.7 30.8C46.7 29.2 44.9 29 44 30.2Z" fill="#f5d293" />
+          </svg>
+        </span>
+        <span class="envelope-copy">
+          <span class="hand-note">Kapının altından</span>
+          <strong class="envelope-title">Sana tek seferlik küçük bir zarf bıraktım</strong>
+          <span class="envelope-hint">Defterine hiç dokunmadım · açmak için dokun →</span>
+        </span>
+      </button>
+
+      <!-- Açılmış Mektup Durumu -->
+      <article id="door-letter-card" class="door-letter-card surface-card" hidden>
+        <p class="hand-note">Kapının altından küçük bir not</p>
+        <p class="door-letter-body">
+          Defterine kimse dokunamaz dedim, sözüm söz — şifrene de yazdıklarına da kimse karışamaz. Ama ekran görüntüsünde <em>“yoruldum”</em> yazdığını görünce kapının altından küçük bir not bırakmak istedim:
+        </p>
+        <blockquote class="door-letter-quote">
+          Daha iyi günler gelecek hayatım, moralini hiç bozma…
+        </blockquote>
+        <div class="door-letter-foot">
+          <span class="door-letter-sign">— Rıfat</span>
+          <button id="door-dismiss-btn" class="quiet-action-btn" type="button">
+            Okudum, zarfı kaldır
+          </button>
+        </div>
+      </article>
+    </section>
+
     <!-- AÇILIŞ MEKTUBU & LAKAPLAR -->
     <section class="hero-card surface-card">
       <p id="live-routine-note" class="hand-note">Gece ders sonrası sakin köşen</p>
@@ -709,6 +759,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=2027.3"></script>
+  <script src="script.js?v=2027.4"></script>
 </body>
 </html>

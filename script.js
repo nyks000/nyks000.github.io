@@ -404,6 +404,42 @@
   }
 
   /* ------------------------------------------------------------------------
+     3B. KAPI ALTINDAN TEK SEFERLİK ZARF (VAULT ANAHTARLARINA ASLA DOKUNMAZ)
+     ------------------------------------------------------------------------ */
+  const DOOR_NOTE_READ_KEY = 'helin_door_note_v1_read';
+  const doorEnvelopeSection = document.getElementById('door-envelope-section');
+  const doorEnvelopeBtn = document.getElementById('door-envelope-btn');
+  const doorLetterCard = document.getElementById('door-letter-card');
+  const doorDismissBtn = document.getElementById('door-dismiss-btn');
+
+  let doorNoteAlreadyRead = false;
+  try {
+    doorNoteAlreadyRead = localStorage.getItem(DOOR_NOTE_READ_KEY) === '1';
+  } catch (_) {}
+
+  if (doorEnvelopeSection && !doorNoteAlreadyRead) {
+    doorEnvelopeSection.hidden = false;
+  }
+
+  if (doorEnvelopeBtn && doorLetterCard) {
+    doorEnvelopeBtn.addEventListener('click', () => {
+      doorEnvelopeBtn.setAttribute('aria-expanded', 'true');
+      doorEnvelopeBtn.hidden = true;
+      doorLetterCard.hidden = false;
+      burstCelebration(36);
+    });
+  }
+
+  if (doorDismissBtn && doorEnvelopeSection) {
+    doorDismissBtn.addEventListener('click', () => {
+      try {
+        localStorage.setItem(DOOR_NOTE_READ_KEY, '1');
+      } catch (_) {}
+      doorEnvelopeSection.hidden = true;
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      4. SAATE DUYARLI EL YAZISI NOTU & LAKAPLAR
      ------------------------------------------------------------------------ */
   const liveRoutineNote = document.getElementById('live-routine-note');
