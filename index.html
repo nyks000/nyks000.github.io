@@ -13,54 +13,39 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=2027.2" />
+  <link rel="stylesheet" href="style.css?v=2027.3" />
 </head>
 <body>
+  <!-- Arka Plan Müziği: İhanetten Geri Kalan -->
+  <audio id="bg-music" preload="auto" loop playsinline>
+    <source src="ihanetten-geri-kalan.m4a" type="audio/mp4" />
+    <source src="ihanetten-geri-kalan.mp3" type="audio/mpeg" />
+  </audio>
+
   <!-- Kış Gecesi Arka Plan & Hafif Kar -->
   <div class="winter-sky" aria-hidden="true"></div>
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
   <div class="ambient-vignette" aria-hidden="true"></div>
 
-  <!-- Sade Üst Çubuk: Varsayılan Sessiz Mod & Ahmet Kaya Kartı -->
+  <!-- Sade Üst Çubuk: Başlık & Tek Dokunuşla Müzik Kontrolü -->
   <header class="top-bar">
     <div class="top-bar-inner">
       <span class="top-monogram">Helin'e · Kış 2027</span>
 
-      <div class="silent-wrap">
-        <button
-          id="silent-mode-btn"
-          class="silent-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="spotify-drawer"
-        >
-          <span class="mute-icon" aria-hidden="true">🔇</span>
-          <span>Sessiz Mod</span>
-        </button>
-
-        <div id="spotify-drawer" class="spotify-drawer" hidden>
-          <div class="spotify-drawer-head">
-            <span class="drawer-heading">Otomatik ses kapalı</span>
-            <button id="spotify-close-btn" class="icon-close-btn" type="button" aria-label="Kapat">✕</button>
-          </div>
-          <p class="spotify-note">
-            Geçen sefer <em>“sesi açamıyorum”</em> demiştin; o yüzden burada kendiliğinden çalan tek bir nota bile yok. Kulaklığın takılıysa, o gece sana attığımda <em>“bir saat önce dinliyordum”</em> dediğin şarkıyı buradan açabilirsin:
-          </p>
-          <a
-            class="spotify-track-card"
-            href="https://open.spotify.com/intl-tr/track/56ikwH9RrZaNN4FwHYKhZw"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div class="spotify-disc" aria-hidden="true">51</div>
-            <div class="spotify-meta">
-              <strong class="spotify-title">İhanetten Geri Kalan</strong>
-              <span class="spotify-artist">Ahmet Kaya · Spotify'da aç</span>
-            </div>
-            <span class="spotify-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
+      <button
+        id="music-toggle-btn"
+        class="music-toggle is-paused"
+        type="button"
+        aria-pressed="false"
+        aria-label="Arka plan müziğini aç veya kapat"
+      >
+        <span class="eq-bars" aria-hidden="true">
+          <span class="eq-bar b1"></span>
+          <span class="eq-bar b2"></span>
+          <span class="eq-bar b3"></span>
+        </span>
+        <span id="music-toggle-label">İhanetten Geri Kalan</span>
+      </button>
     </div>
   </header>
 
@@ -536,12 +521,19 @@
           <span class="story-index">01 / Müzik Ruhu</span>
           <div class="story-center">
             <div class="story-big-stat">51</div>
-            <h3 class="story-heading">Ahmet Kaya &amp; İhanetten Geri Kalan</h3>
+            <h3 class="story-heading">Ahmet Kaya Zirvesi &amp; “İhanetten Geri Kalan”</h3>
             <p class="story-copy">
-              Spotify listende başta Ahmet Kaya çıkacağını tahmin etmiştim ama yaşını 30–40 beklerken <strong>51</strong> çıktı. <em>“Maşallah benden bir yaş küçüksün”</em> dediğimde az kalsın beni kovalıyordun.
+              Spotify özetinde yılına Ahmet Kaya damga vurdu; yaşını 30–40 beklerken <strong>51</strong> çıkınca <em>“maşallah benden bir yaş küçüksün”</em> dedim diye az kalsın kovalıyordun. Arkada çalan şarkı da o gece sana attığımda <em>“bir saat önce dinliyordum”</em> dediğin ortak parçamız.
             </p>
           </div>
-          <span class="story-foot-line">“Bir saat önce dinliyordum” şarkısı</span>
+          <a
+            class="story-foot-line story-spotify-link"
+            href="https://open.spotify.com/intl-tr/track/56ikwH9RrZaNN4FwHYKhZw"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Spotify'da tamamını aç ↗
+          </a>
         </article>
 
         <!-- Kart 2 -->
@@ -717,6 +709,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=2027.2"></script>
+  <script src="script.js?v=2027.3"></script>
 </body>
 </html>

@@ -194,15 +194,11 @@ button {
   letter-spacing: 0.01em;
 }
 
-.silent-wrap {
-  position: relative;
+.music-toggle {
   pointer-events: auto;
-}
-
-.silent-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 9px;
   padding: 7px 13px;
   border-radius: 10px;
   background: rgba(15, 21, 36, 0.86);
@@ -210,49 +206,56 @@ button {
   backdrop-filter: blur(12px);
   border: 1px solid var(--line-warm);
   font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--ink-soft);
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.silent-toggle:hover,
-.silent-toggle:focus-visible {
-  border-color: var(--gold);
+  font-weight: 500;
   color: var(--ink);
+  transition: border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
 }
 
-.mute-icon {
-  font-size: 0.88rem;
+.music-toggle:hover,
+.music-toggle:focus-visible {
+  border-color: var(--gold);
 }
 
-.spotify-drawer {
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  width: min(345px, calc(100vw - 32px));
-  padding: 18px;
-  border-radius: 18px;
-  background: rgba(14, 20, 35, 0.97);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  border: 1px solid var(--line-warm);
-  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72);
-  animation: fadeSlideDown 0.24s var(--ease-out);
+.music-toggle.is-paused {
+  color: var(--ink-muted);
+  border-color: var(--line);
 }
 
-.spotify-drawer-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 12px;
 }
 
-.drawer-heading {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--gold);
+.eq-bar {
+  width: 2.2px;
+  border-radius: 2px;
+  background: var(--gold);
+  animation: eqPulse 0.9s infinite ease-in-out alternate;
+}
+
+.eq-bar.b1 {
+  height: 6px;
+  animation-duration: 0.75s;
+}
+
+.eq-bar.b2 {
+  height: 12px;
+  animation-duration: 0.55s;
+  animation-delay: 0.15s;
+}
+
+.eq-bar.b3 {
+  height: 8px;
+  animation-duration: 0.85s;
+  animation-delay: 0.3s;
+}
+
+.music-toggle.is-paused .eq-bar {
+  animation: none;
+  height: 3px !important;
+  background: var(--ink-muted);
 }
 
 .icon-close-btn {
@@ -1444,6 +1447,17 @@ button {
   color: var(--ink-muted);
 }
 
+.story-spotify-link {
+  color: var(--gold);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.story-spotify-link:hover {
+  opacity: 0.85;
+  text-decoration: underline;
+}
+
 /* ==========================================================================
    BÖLÜM 6: "SADECE SENİN KASANDA" (YEREL PIN DEFTERİ)
    ========================================================================== */
@@ -1804,6 +1818,11 @@ button {
 @keyframes sparkFloat {
   0% { transform: translate(0, 0) scale(1); opacity: 1; }
   100% { transform: translate(var(--dx, 12px), -72px) scale(0.2); opacity: 0; }
+}
+
+@keyframes eqPulse {
+  0% { transform: scaleY(0.35); }
+  100% { transform: scaleY(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {

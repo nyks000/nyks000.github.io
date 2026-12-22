@@ -125,33 +125,95 @@
   });
 
   /* ------------------------------------------------------------------------
-     2. SESSİZ MOD & AHMET KAYA SPOTIFY KARTI
+     2. ARKA PLAN MÜZİĞİ: "İHANETTEN GERİ KALAN" (OTOMATİK + İLK DOKUNUŞ + 1-TIK KONTROL)
      ------------------------------------------------------------------------ */
-  const silentBtn = document.getElementById('silent-mode-btn');
-  const spotifyDrawer = document.getElementById('spotify-drawer');
-  const spotifyCloseBtn = document.getElementById('spotify-close-btn');
+  const bgMusic = document.getElementById('bg-music');
+  const musicToggleBtn = document.getElementById('music-toggle-btn');
+  const musicToggleLabel = document.getElementById('music-toggle-label');
 
-  function closeSpotifyDrawer() {
-    if (!spotifyDrawer || !silentBtn) return;
-    spotifyDrawer.hidden = true;
-    silentBtn.setAttribute('aria-expanded', 'false');
+  const DEFAULT_MUSIC_VOL = 0.55;
+  let userManuallyPaused = false;
+  let fadeTimer = null;
+
+  function syncMusicButtonUI() {
+    if (!bgMusic || !musicToggleBtn || !musicToggleLabel) return;
+    const isPlaying = !bgMusic.paused && !bgMusic.muted;
+    musicToggleBtn.classList.toggle('is-paused', !isPlaying);
+    musicToggleBtn.setAttribute('aria-pressed', String(isPlaying));
+    musicToggleLabel.textContent = isPlaying ? 'İhanetten Geri Kalan' : 'Müziği Aç';
   }
 
-  if (silentBtn && spotifyDrawer) {
-    silentBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const willOpen = spotifyDrawer.hidden;
-      spotifyDrawer.hidden = !willOpen;
-      silentBtn.setAttribute('aria-expanded', String(willOpen));
-    });
+  function fadeInMusic(targetVol = DEFAULT_MUSIC_VOL) {
+    if (!bgMusic) return;
+    if (fadeTimer) clearInterval(fadeTimer);
+    let vol = Math.min(bgMusic.volume || 0.08, targetVol);
+    bgMusic.volume = vol;
+    fadeTimer = setInterval(() => {
+      if (bgMusic.paused) {
+        clearInterval(fadeTimer);
+        return;
+      }
+      vol = Math.min(targetVol, vol + 0.05);
+      bgMusic.volume = vol;
+      if (vol >= targetVol) {
+        clearInterval(fadeTimer);
+      }
+    }, 90);
+  }
 
-    if (spotifyCloseBtn) {
-      spotifyCloseBtn.addEventListener('click', closeSpotifyDrawer);
+  function tryStartBackgroundMusic() {
+    if (!bgMusic || userManuallyPaused || !bgMusic.paused) return;
+    bgMusic.volume = 0.1;
+    const playPromise = bgMusic.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          fadeInMusic(DEFAULT_MUSIC_VOL);
+          syncMusicButtonUI();
+          removeFirstGestureListeners();
+        })
+        .catch(() => {
+          // iOS Safari / mobil tarayıcı ilk dokunuşu bekliyorsa sessizce bekle
+          syncMusicButtonUI();
+        });
     }
+  }
 
-    document.addEventListener('click', (e) => {
-      if (!spotifyDrawer.hidden && !spotifyDrawer.contains(e.target) && !silentBtn.contains(e.target)) {
-        closeSpotifyDrawer();
+  function onFirstUserGesture(e) {
+    if (musicToggleBtn && musicToggleBtn.contains(e.target)) return;
+    tryStartBackgroundMusic();
+  }
+
+  function removeFirstGestureListeners() {
+    document.removeEventListener('pointerdown', onFirstUserGesture);
+    document.removeEventListener('touchstart', onFirstUserGesture);
+    document.removeEventListener('keydown', onFirstUserGesture);
+  }
+
+  if (bgMusic) {
+    bgMusic.addEventListener('play', syncMusicButtonUI);
+    bgMusic.addEventListener('pause', syncMusicButtonUI);
+
+    document.addEventListener('pointerdown', onFirstUserGesture, { passive: true });
+    document.addEventListener('touchstart', onFirstUserGesture, { passive: true });
+    document.addEventListener('keydown', onFirstUserGesture);
+
+    tryStartBackgroundMusic();
+  }
+
+  if (musicToggleBtn && bgMusic) {
+    musicToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (bgMusic.paused) {
+        userManuallyPaused = false;
+        removeFirstGestureListeners();
+        bgMusic.volume = DEFAULT_MUSIC_VOL;
+        bgMusic.play().then(syncMusicButtonUI).catch(syncMusicButtonUI);
+      } else {
+        userManuallyPaused = true;
+        if (fadeTimer) clearInterval(fadeTimer);
+        bgMusic.pause();
+        syncMusicButtonUI();
       }
     });
   }
@@ -648,6 +710,9 @@
       cancelAnimationFrame(stressRafId);
       stressRafId = null;
     }
+    if (document.body.classList.contains('sleep-dimmed') && bgMusic && !bgMusic.paused) {
+      bgMusic.volume = DEFAULT_MUSIC_VOL;
+    }
     document.body.classList.remove('sleep-dimmed');
   }
 
@@ -827,6 +892,9 @@
       }
     } else if (modeKey === 'sleep') {
       document.body.classList.add('sleep-dimmed');
+      if (bgMusic && !bgMusic.paused) {
+        bgMusic.volume = 0.22;
+      }
       modalKicker.textContent = 'Saat 23:00 sonrası';
       modalBody.innerHTML = `
         <h3 id="modal-title" class="modal-title">Rahatça uyu gülüm, iyi geceler</h3>
@@ -863,7 +931,6 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (modeModal && !modeModal.hidden) closeModeModal();
-      if (spotifyDrawer && !spotifyDrawer.hidden) closeSpotifyDrawer();
     }
   });
 
