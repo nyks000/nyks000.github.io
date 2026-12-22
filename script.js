@@ -1,13 +1,13 @@
 /* ==========================================================================
-   FIRILDAK HANIM · 2027 YILBAŞI & 8 OCAK ÖZEL İNTERAKTİF MOTOR
-   %100 Statik, %100 Sessiz Varsayılan, Sunucusuz & iOS/Tablet Uyumlu
+   HELİN'E · KIŞ 2027 & 8 OCAK
+   Sohbetteki Gerçek Detaylarla Yazılmış İnteraktif Akış
    ========================================================================== */
 
 (() => {
   'use strict';
 
   /* ------------------------------------------------------------------------
-     1. KAR YAĞIŞI & KONFETİ / KAR IŞILTISI CANVAS EFEKTLERİ
+     1. KAR YAĞIŞI & KUTLAMA IŞILTISI CANVAS
      ------------------------------------------------------------------------ */
   const fxCanvas = document.getElementById('fx-canvas');
   const fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
@@ -29,40 +29,40 @@
 
   function initSnow() {
     snowflakes.length = 0;
-    const count = viewportW >= 768 ? 58 : 38;
+    const count = viewportW >= 768 ? 52 : 34;
     for (let i = 0; i < count; i += 1) {
       snowflakes.push({
         x: Math.random() * viewportW,
         y: Math.random() * viewportH,
-        r: Math.random() * 2.1 + 0.8,
-        vy: Math.random() * 0.55 + 0.25,
-        vx: (Math.random() - 0.5) * 0.35,
-        alpha: Math.random() * 0.45 + 0.2,
+        r: Math.random() * 1.9 + 0.7,
+        vy: Math.random() * 0.48 + 0.22,
+        vx: (Math.random() - 0.5) * 0.3,
+        alpha: Math.random() * 0.4 + 0.16,
         phase: Math.random() * Math.PI * 2
       });
     }
   }
 
-  function burstCelebration(particleCount = 80) {
+  function burstCelebration(particleCount = 70) {
     if (!fxCtx) return;
-    const palette = ['#fbd38d', '#f4a261', '#fff3d1', '#f09aa7', '#ffffff', '#ff8c3b'];
+    const palette = ['#f5d293', '#eea972', '#fff3d6', '#eab2bd', '#ffffff'];
     const originX = viewportW * 0.5;
     const originY = viewportH * 0.38;
 
     for (let i = 0; i < particleCount; i += 1) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = Math.random() * 6.5 + 2.2;
+      const speed = Math.random() * 5.8 + 2;
       bursts.push({
-        x: originX + (Math.random() - 0.5) * 80,
-        y: originY + (Math.random() - 0.5) * 40,
+        x: originX + (Math.random() - 0.5) * 70,
+        y: originY + (Math.random() - 0.5) * 36,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 2.4,
-        size: Math.random() * 5 + 2.5,
+        vy: Math.sin(angle) * speed - 2.2,
+        size: Math.random() * 4.5 + 2.2,
         color: palette[i % palette.length],
         alpha: 1,
         decay: Math.random() * 0.013 + 0.01,
         rot: Math.random() * Math.PI,
-        vRot: (Math.random() - 0.5) * 0.16
+        vRot: (Math.random() - 0.5) * 0.14
       });
     }
   }
@@ -71,12 +71,11 @@
     if (fxCtx && !document.hidden) {
       fxCtx.clearRect(0, 0, viewportW, viewportH);
 
-      // Hafif kar taneleri
       for (let i = 0; i < snowflakes.length; i += 1) {
         const f = snowflakes[i];
-        f.phase += 0.015;
+        f.phase += 0.014;
         f.y += f.vy;
-        f.x += f.vx + Math.sin(f.phase) * 0.22;
+        f.x += f.vx + Math.sin(f.phase) * 0.2;
 
         if (f.y > viewportH + 8) {
           f.y = -8;
@@ -87,16 +86,15 @@
 
         fxCtx.beginPath();
         fxCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        fxCtx.fillStyle = `rgba(248, 242, 234, ${f.alpha})`;
+        fxCtx.fillStyle = `rgba(246, 239, 230, ${f.alpha})`;
         fxCtx.fill();
       }
 
-      // Kutlama konfetisi & kar ışıltıları
       for (let i = bursts.length - 1; i >= 0; i -= 1) {
         const p = bursts[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.11;
+        p.vy += 0.1;
         p.vx *= 0.985;
         p.rot += p.vRot;
         p.alpha -= p.decay;
@@ -111,7 +109,7 @@
         fxCtx.rotate(p.rot);
         fxCtx.globalAlpha = Math.max(0, p.alpha);
         fxCtx.fillStyle = p.color;
-        fxCtx.fillRect(-p.size * 0.5, -p.size * 0.5, p.size, p.size * 0.68);
+        fxCtx.fillRect(-p.size * 0.5, -p.size * 0.5, p.size, p.size * 0.65);
         fxCtx.restore();
       }
     }
@@ -127,7 +125,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     2. VARSAYILAN SESSİZ MOD & SPOTIFY ŞARKI KARTI ÇEKMECESİ
+     2. SESSİZ MOD & AHMET KAYA SPOTIFY KARTI
      ------------------------------------------------------------------------ */
   const silentBtn = document.getElementById('silent-mode-btn');
   const spotifyDrawer = document.getElementById('spotify-drawer');
@@ -159,72 +157,72 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. BÖLÜM 1: GİRİŞ KİLİDİ — "GERÇEK HELİN DOĞRULAMA TESTİ"
+     3. BÖLÜM 1: GİRİŞ KİLİDİ — 4 SORULUK DOĞRULAMA TESTİ
      ------------------------------------------------------------------------ */
   const QUIZ_QUESTIONS = [
     {
-      question: 'Sabah kahvaltısında önüne hangisi konursa masadan kaçarsın?',
+      question: 'Beraber kahvaltı hazırlasak önüne hangisini koyduğum an sofradan kaçarsın?',
       options: [
         {
-          label: 'Yumurta & Patates 🍳🥔',
+          label: 'Yumurta ve patates',
           correct: true,
-          feedback: 'Doğru! O tabağı masadan ışık hızıyla uzaklaştırıyoruz 😄'
+          feedback: 'Biliyorum, ikisini de sevmezsin. Sevmediğin şeyi sofraya koymam.'
         },
         {
-          label: 'Sucuk + Puding + Fırından Açma 🥐🍮',
+          label: 'Sucuk, puding ve fırından taze açma',
           correct: false,
-          feedback: 'Dur, o senin favori menün! Ondan kaçılmaz, ona koşulur 😋'
+          feedback: 'Dur kız, “sucuk mu puding mi” dediğimde “ikisi de” diyen sensin zaten 😄'
         }
       ]
     },
     {
-      question: 'Bu siteye girişi kesinlikle yasak olan meyve hangisidir?',
+      question: 'Meyve tabağında tatlı olan her şey serbest ama hangisi kesinlikle yasaklı?',
       options: [
         {
-          label: 'Çilek 🍓',
+          label: 'Çilek',
           correct: false,
-          feedback: 'Tatlı meyveyi çok seversin sen; yasaklı olan sarı olanıydı! 🍓'
+          feedback: 'Tatlı meyveyi seversin sen, yasaklı olan öbürüydü.'
         },
         {
-          label: 'Muz 🍌',
+          label: 'Muz',
           correct: true,
-          feedback: 'Kesinlikle! Kapıdaki güvenlik muz girişini süresiz yasakladı 🚫🍌'
+          feedback: '“Muz dışında her şey” kuralı geçerli, mutfaktan bile çıkardık.'
         }
       ]
     },
     {
-      question: 'Gözlük seçerken hangisini asla takmazsın?',
+      question: 'Gözlük çerçevesi seçerken hangisini önerirsem anında “hiç sevmem onu” dersin?',
       options: [
         {
-          label: 'Gri şeffaf çerçeve 👓',
+          label: 'Küçük, gri şeffaf çerçeve',
           correct: true,
-          feedback: 'İşte gerçek Helin! Gri şeffaf ve küçük çerçeveler bizden uzak dursun ✨'
+          feedback: 'Tamam tamam, senin seçtiğin büyük çerçeve çok daha güzel oldu.'
         },
         {
-          label: 'Kendi seçtiğin büyük çerçeve ✨',
+          label: 'Kendi seçtiğin belirgin büyük çerçeve',
           correct: false,
-          feedback: 'Yok artık, belirgin büyük çerçeve senin imza tarzın! Diğerini seç 😉'
+          feedback: 'O senin beğendiğindi; gri şeffaf önerdiğimde anında veto etmiştin.'
         }
       ]
     },
     {
-      question: 'Götüm ağrıyor desen Rıfat\'ın vereceği ilk tavsiye nedir?',
+      question: 'Soğuktan migrenin tutsa ya da “götüm ağrıyor” desen benden duyacağın ilk cümle ne olur?',
       options: [
         {
-          label: 'Geçmiş olsun',
+          label: 'Geçmiş olsun, biraz uzan',
           correct: false,
-          feedback: 'Sadece geçmiş olsun deyip bırakır mı hiç? Reçeteyi biliyorsun 😂'
+          feedback: 'Sadece geçmiş olsun deyip bıraktığımı ne zaman gördün 😄'
         },
         {
-          label: 'Bol bol su iç aşkım 💧',
+          label: 'Bol bol su iç aşkım',
           correct: true,
-          feedback: 'Tıbbın ve Rıfat\'ın şaşmaz tek reçetesi: Bol bol su iç! 😂💧'
+          feedback: 'Sen dalga geçsen de reçete değişmiyor: su iç aşkım.'
         }
       ]
     }
   ];
 
-  const SESSION_UNLOCK_KEY = 'helin_2027_verified';
+  const SESSION_UNLOCK_KEY = 'helin_2027_verified_v2';
   const gateOverlay = document.getElementById('gate-overlay');
   const sanctuaryMain = document.getElementById('sanctuary-main');
   const quizView = document.getElementById('quiz-view');
@@ -246,7 +244,7 @@
     if (!item || !quizQuestionEl || !quizOptionsEl) return;
 
     quizTransitionLock = false;
-    quizStepLabel.textContent = `Soru ${currentQuizIndex + 1} / ${QUIZ_QUESTIONS.length}`;
+    quizStepLabel.textContent = `${currentQuizIndex + 1} / ${QUIZ_QUESTIONS.length}`;
     quizProgressFill.style.width = `${((currentQuizIndex + 1) / QUIZ_QUESTIONS.length) * 100}%`;
     quizQuestionEl.textContent = item.question;
     quizFeedbackEl.textContent = '';
@@ -278,7 +276,6 @@
           }, 680);
         } else {
           btn.classList.remove('is-wrong');
-          // Tekrar animasyon tetiklemek için reflow
           void btn.offsetWidth;
           btn.classList.add('is-wrong');
           quizFeedbackEl.textContent = opt.feedback;
@@ -297,9 +294,7 @@
     }
     try {
       sessionStorage.setItem(SESSION_UNLOCK_KEY, '1');
-    } catch (_) {
-      // Gizli sekme kısıtlamalarında sessizce devam et
-    }
+    } catch (_) {}
     if (gateOverlay) gateOverlay.hidden = true;
     if (sanctuaryMain) sanctuaryMain.hidden = false;
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -308,7 +303,7 @@
   function completeQuizVerification() {
     if (quizView) quizView.hidden = true;
     if (quizSuccess) quizSuccess.hidden = false;
-    burstCelebration(95);
+    burstCelebration(85);
 
     autoEnterTimer = setTimeout(() => {
       openSanctuary();
@@ -334,7 +329,6 @@
     });
   }
 
-  // Oturum içinde zaten doğrulandıysa doğrudan aç, ilk girişte testi göster
   let alreadyVerified = false;
   try {
     alreadyVerified = sessionStorage.getItem(SESSION_UNLOCK_KEY) === '1';
@@ -348,44 +342,50 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. SAATE DUYARLI CANLI RUTİN ROZETİ & LAKAP SEÇİCİ
+     4. SAATE DUYARLI EL YAZISI NOTU & LAKAPLAR
      ------------------------------------------------------------------------ */
-  const liveRoutineChip = document.getElementById('live-routine-chip');
+  const liveRoutineNote = document.getElementById('live-routine-note');
 
-  function updateRoutineChip() {
-    if (!liveRoutineChip) return;
+  function updateRoutineNote() {
+    if (!liveRoutineNote) return;
     const now = new Date();
-    const minutesOfDay = now.getHours() * 60 + now.getMinutes();
+    const mins = now.getHours() * 60 + now.getMinutes();
 
-    if (minutesOfDay >= 15 * 60 + 30 && minutesOfDay <= 16 * 60 + 45) {
-      liveRoutineChip.textContent = '🕒 15:40 Okul Çıkışı · Forma Çıkarmadan Dinlenme Molası';
-    } else if (minutesOfDay >= 21 * 60 + 40 && minutesOfDay <= 22 * 60 + 20) {
-      liveRoutineChip.textContent = '☕ Saat Tam Tomurcuk Çay Vakti (21:50 – 22:00)!';
-    } else if (minutesOfDay >= 22 * 60 + 45 || minutesOfDay <= 1 * 60 + 30) {
-      liveRoutineChip.textContent = '🌙 Gece 23:00 Ders Sonrası · Göz Yormayan Sıcak Sığınak';
+    if (mins >= 15 * 60 + 30 && mins <= 16 * 60 + 45) {
+      liveRoutineNote.textContent = '15:40 okul çıkışı · formayı çıkarmadan dinlenme saati';
+    } else if (mins >= 21 * 60 + 40 && mins <= 22 * 60 + 20) {
+      liveRoutineNote.textContent = 'Saat tam Tomurcuk çayı vakti (21:50 – 22:00)';
+    } else if (mins >= 22 * 60 + 45 || mins <= 1 * 60 + 30) {
+      liveRoutineNote.textContent = 'Gece ders sonrası · göz yormayan sakin köşen';
     } else {
-      liveRoutineChip.textContent = '🔥 Ağrı Soğuğuna Korumalı Sıcak Kış Sığınağı';
+      liveRoutineNote.textContent = 'Konya\'dan Ağrı\'ya sıcak bir kış notu';
     }
   }
-  updateRoutineChip();
+  updateRoutineNote();
 
   const NICKNAME_MEANINGS = {
-    firildak: '<strong>Fırıldak Hanım:</strong> Her hali ayrı tatlı, inatçılığı bile insanı gülümseten başrolümüz.',
-    cikolata: '<strong>Çikolata Canavarı:</strong> Ben “Çikolata Prensesi” dedikçe senin <em>“Prenses değil, Çikolata Canavarı olmasın o”</em> diye düzelttiğin, Eti Karam sponsorluğundaki resmi unvanın 🍫',
-    tomurcuk: '<strong>Tomurcuk Canavarı:</strong> Her akşam 21:50 – 22:00 civarı çaydanlığın ağzı kapalı demlenen o meşhur Tomurcuk çayın baş tiryakisi ☕',
-    tekcevap: '<strong>Tek Cevap Prensesi:</strong> Mesajlarda bazen tek kelimeyle rekor kırıp seslide bülbüle dönen o çok tatlı huyun 💬',
-    helinsu: '<strong>Helinsu:</strong> Bol bol su içmen gerektiğini hatırlatan yarı şaka yarı tıbbi özel ismin 💧😄',
-    gulum: '<strong>Gülüm:</strong> Dışarıdan sert bir Oğlak gibi dursa da içi pamuk gibi şefkatli olan en kıymetlim 🤍'
+    firildak:
+      'Hem video atıp hem <em>“hadi kış ve yallah, boşadım seni”</em> dedikten biraz sonra <em>“gece rahatsız edicem seni canım benim”</em> diye yazan o tatlı hallerin.',
+    cikolata:
+      'Ben <em>“Çikolata Prensesi”</em> diye sevdim, sen <em>“Canavarı olmasın o”</em> diye düzelttin. Öğle arasında tost ya da popkek yerine bile çikolata seçen birine ikisi de yakışır.',
+    tomurcuk:
+      'Saat 21:50 – 22:00 civarı şaşmadan demlenen, kaynamış suyla ağzı kapalı çaydanlığın baş tiryakisi.',
+    tekcevap:
+      'Mesajda <em>“İyi, Evet, Hmhm, Öyle”</em> yazıp kelime tasarrufu yaparken, saat 23:10\'da sırf <em>“Aşko… Bay”</em> demek için yeniden yazan; seslide ise bülbüle dönen huyun.',
+    helinsu:
+      '<em>“O kadar çok su içiyorum ki ben”</em> desen de benden ömür boyu su iç tavsiyesi duymaktan kurtulamayacak olan yanın.',
+    gulum:
+      '<em>“İstemiyorum, Helin yeterli”</em> diye inat ettiğin gece sana ballı sütüm, çilekli turtam, gelinciğim, hatta kürt böreğim diye peş peşe saydırsam da dilime en çok yakışan asıl adın.'
   };
 
-  const nickChips = document.querySelectorAll('.nick-chip');
+  const nickTabs = document.querySelectorAll('.nick-tab');
   const nicknameMeaningEl = document.getElementById('nickname-meaning');
 
-  nickChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      nickChips.forEach((c) => c.classList.remove('is-active'));
-      chip.classList.add('is-active');
-      const key = chip.getAttribute('data-nick');
+  nickTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      nickTabs.forEach((t) => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      const key = tab.getAttribute('data-nick');
       if (nicknameMeaningEl && NICKNAME_MEANINGS[key]) {
         nicknameMeaningEl.innerHTML = NICKNAME_MEANINGS[key];
       }
@@ -393,7 +393,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     5. BÖLÜM 2: ÇİFTE GERİ SAYIM (1 OCAK 2027 & 8 OCAK) + KÖY SOBASI
+     5. BÖLÜM 2: ÇİFTE GERİ SAYIM & KÖY SOBASI
      ------------------------------------------------------------------------ */
   const TARGET_NEW_YEAR = new Date('2027-01-01T00:00:00+03:00').getTime();
   const TARGET_BIRTHDAY = new Date('2027-01-08T00:00:00+03:00').getTime();
@@ -426,11 +426,12 @@
 
   function splitRemaining(ms) {
     const totalSec = Math.max(0, Math.floor(ms / 1000));
-    const days = Math.floor(totalSec / 86400);
-    const hours = Math.floor((totalSec % 86400) / 3600);
-    const mins = Math.floor((totalSec % 3600) / 60);
-    const secs = totalSec % 60;
-    return { days, hours, mins, secs };
+    return {
+      days: Math.floor(totalSec / 86400),
+      hours: Math.floor((totalSec % 86400) / 3600),
+      mins: Math.floor((totalSec % 3600) / 60),
+      secs: totalSec % 60
+    };
   }
 
   let isBirthdayUnlocked = false;
@@ -438,7 +439,6 @@
   function tickCountdowns() {
     const now = Date.now();
 
-    // 1 Ocak 2027 Yılbaşı
     const nyDiff = TARGET_NEW_YEAR - now;
     const nyParts = splitRemaining(nyDiff);
     if (nyEls.d) nyEls.d.textContent = pad2(nyParts.days);
@@ -446,10 +446,9 @@
     if (nyEls.m) nyEls.m.textContent = pad2(nyParts.mins);
     if (nyEls.s) nyEls.s.textContent = pad2(nyParts.secs);
     if (nyDiff <= 0 && nyEls.status) {
-      nyEls.status.textContent = '🎄 Mutlu Yıllar Fırıldak Hanım! 2027 sana huzur, başarı ve bol kahkaha getirsin ✨';
+      nyEls.status.textContent = 'Mutlu yıllar Fırıldak Hanım; 2027 gönlünden geçen her şeyi getirsin.';
     }
 
-    // 8 Ocak Doğum Günü
     const bdayDiff = TARGET_BIRTHDAY - now;
     const bdayParts = splitRemaining(bdayDiff);
     if (bdayEls.d) bdayEls.d.textContent = pad2(bdayParts.days);
@@ -461,7 +460,7 @@
       isBirthdayUnlocked = true;
       if (bdayEls.lockIcon) bdayEls.lockIcon.textContent = '🎂';
       if (bdayEls.lockLabel) {
-        bdayEls.lockLabel.textContent = '8 Ocak geldi! Özel doğum günü mesajını açmak için dokun ✨';
+        bdayEls.lockLabel.textContent = '8 Ocak geldi — doğum günü notunu açmak için dokun';
       }
     }
   }
@@ -475,13 +474,13 @@
       bdayEls.lockBtn.setAttribute('aria-expanded', 'true');
 
       if (isBirthdayUnlocked) {
-        burstCelebration(90);
-        bdayEls.warning.textContent = '🎂 İyi ki Doğdun Fırıldak Hanım! (8 Ocak Özel Mesajı)';
+        burstCelebration(85);
+        bdayEls.warning.textContent = 'İyi ki doğdun Fırıldak Hanım (8 Ocak)';
         if (bdayEls.hintBtn) bdayEls.hintBtn.hidden = true;
         if (bdayEls.hintBox) {
           bdayEls.hintBox.hidden = false;
           bdayEls.hintBox.innerHTML =
-            'Dışarıdan ne kadar güçlü, inatçı ve kimseye yük olmak istemeyen bir Oğlak burcu dursan da içinin pamuk gibi olduğunu, bebeklerin ve çocukların bile o güzel şefkatini hissedip hemen kucağına sokulduğunu biliyorum. İyi ki doğdun, iyi ki varsın Gülüm! Yeni yaşında yüzün hep gülsün, başın hiç ağrımasın ✨🤍';
+            'Dışarıdan ne kadar güçlü, inatçı ve kimseye yük olmak istemeyen bir Oğlak gibi dursan da içinin ne kadar şefkat dolu olduğunu, çocukların ve bebeklerin bile bunu hissedip doğrudan kucağına koştuğunu biliyorum. İyi ki doğdun, iyi ki varsın gülüm. Yeni yaşında yüzün hep gülsün, başın hiç ağrımasın.';
         }
       } else {
         bdayEls.lockBtn.classList.remove('is-shaking');
@@ -496,22 +495,22 @@
       const willShow = bdayEls.hintBox.hidden;
       bdayEls.hintBox.hidden = !willShow;
       bdayEls.hintBtn.textContent = willShow
-        ? '🙈 Gizli Önizleme İpucunu Gizle'
-        : '👀 Küçük Bir Gizli Önizleme İpucu Gör';
+        ? 'İpucunu gizle'
+        : '“Konuşmam bak senle, şimdi söyle” diyorsan küçük bir ipucu gör →';
     });
   }
 
-  /* ÇATIR ÇUTUR KÖY SOBASI & TOMURCUK ÇAY ETKİLEŞİMİ */
+  /* KÖY SOBASI NOTLARI (Sohbetten Gerçek Anılar) */
   const STOVE_NOTES = [
-    'Soğukta kulaklıkla yavaş yavaş yürürken ellerin üşümüştür, uzat ısın 🔥',
-    'Çaydanlığın ağzı kapalı demlendi, serçe parmağını batırma acı olmasın ☕',
-    'Migrenin tutmasın diye içeriyi sıcacık yaptık, soğuk buraya giremez 🧡',
-    'Saat 21:50 – 22:00 Tomurcuk çay mesaisine hazırız, yanında Eti Karam da var 🍫☕',
-    'Karda yine arabaya binmeyip kafanı dinleyerek yürüdün değil mi? Gel sobanın yanına ❄️🔥',
-    'Tansiyonun düşerse veya miden bulanırsa diye kenarda tuzlu ayran da hazır bekliyor 🥛',
-    'Busbus da sobanın yanına kıvrıldı, üstü örtülü mışıl mışıl uyuyor 🐣🧣',
-    'Odunlar çatır çutur yanarken Matematik ve Fizik bile gözüne daha şirin görünür ✨',
-    'İpek saçlarının o yeni düz kesimi soba ışığında bile ayrı güzel parlıyor ✨'
+    'Bana yazacağım diye Ağrı\'nın soğuğunda ellerini cebine sokmuyorsun, sonra ellerin buz kesiyor, arkasından soğuk migrenini tetikliyor. Önce şu sobada ellerini ısıt.',
+    'Çaydanlığın ağzı kapalı, kaynamış suyla demlendi. Tatlılık katsın diye serçe parmağını batır da içelim — sen batırınca acı oluyormuş, olsun ben çayı acı severim zaten.',
+    'Dershanede kaloriferi yakmaya üşendikleri, “bir de para veriyoruz ağağa” dediğin o 3 saatlik buz gibi denemenin üşümesini bu soba alsın.',
+    '-25 derecede Ağrı\'da okullar tatil olduğunda bile kalkıp dershaneye giden o inatçı azmine hayranım.',
+    'Babanın arabayla gelmesine yine izin vermeyip kulaklığı takarak karda yavaş yavaş yürüdün değil mi? Geç şöyle en sıcak köşeye.',
+    'Tansiyonun düşüp miden bulandığında evdekiler telaş yapmasın diye kimseye söylemeden içtiğin o tuzlu ayran da kenarda hazır.',
+    'Busbus\'u sana postalayacaktım ama “babası baksın” dedin; merak etme sobanın yanına yatırdım, üşütmesi geçti.',
+    'Anneannemin yaprak sarmasıyla tarhana çorbasına “canım çekti, çok kötüsün” demiştin; konuları bitirip geldiğinde sobanın yanında sözüm olsun.',
+    'Fizikçine bile giden genel Snap\'i sadece bana özel attın sanıp sevindiğim günü de sobanın defterine yazdım, unutmadım 😄'
   ];
 
   const stoveCard = document.getElementById('stove-card');
@@ -519,20 +518,33 @@
   const stoveWoodBtn = document.getElementById('stove-wood-btn');
   const stoveSparks = document.getElementById('stove-sparks');
   const stoveNoteText = document.getElementById('stove-note-text');
-  const stoveHeatBadge = document.getElementById('stove-heat-badge');
+  const stoveStatusLine = document.getElementById('stove-status-line');
   const stoveTapCountEl = document.getElementById('stove-tap-count');
 
   let stoveTaps = 1;
-  let lastStoveNoteIdx = 0;
+  let noteOrder = [];
   let stokeTimer = null;
+
+  function nextStoveNote() {
+    if (noteOrder.length === 0) {
+      noteOrder = STOVE_NOTES.map((_, i) => i).filter((i) => i !== 0 || stoveTaps > 2);
+      for (let i = noteOrder.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = noteOrder[i];
+        noteOrder[i] = noteOrder[j];
+        noteOrder[j] = tmp;
+      }
+    }
+    return STOVE_NOTES[noteOrder.pop()];
+  }
 
   function spawnStoveEmbers() {
     if (!stoveSparks) return;
-    for (let i = 0; i < 9; i += 1) {
+    for (let i = 0; i < 8; i += 1) {
       const spark = document.createElement('span');
       spark.className = 'ember-spark';
       const leftPct = 36 + Math.random() * 28;
-      const dx = (Math.random() - 0.5) * 60;
+      const dx = (Math.random() - 0.5) * 56;
       spark.style.left = `${leftPct}%`;
       spark.style.bottom = `${36 + Math.random() * 14}%`;
       spark.style.setProperty('--dx', `${dx}px`);
@@ -550,35 +562,29 @@
       if (stokeTimer) clearTimeout(stokeTimer);
       stokeTimer = setTimeout(() => {
         stoveCard.classList.remove('is-stoked');
-      }, 950);
+      }, 900);
     }
 
-    // Ardışık tekrarı önleyerek sıcak not seç
-    let nextIdx = Math.floor(Math.random() * STOVE_NOTES.length);
-    if (nextIdx === lastStoveNoteIdx) {
-      nextIdx = (nextIdx + 1) % STOVE_NOTES.length;
-    }
-    lastStoveNoteIdx = nextIdx;
-
+    const chosen = nextStoveNote();
     if (stoveNoteText) {
-      stoveNoteText.style.opacity = '0.25';
+      stoveNoteText.style.opacity = '0.2';
       setTimeout(() => {
-        stoveNoteText.textContent = STOVE_NOTES[nextIdx];
+        stoveNoteText.textContent = chosen;
         stoveNoteText.style.opacity = '1';
       }, 130);
     }
 
     if (stoveTapCountEl) {
-      stoveTapCountEl.textContent = `Isınma dokunuşu: ${stoveTaps}`;
+      stoveTapCountEl.textContent = `${stoveTaps}. odun`;
     }
 
-    if (stoveHeatBadge) {
+    if (stoveStatusLine) {
       if (stoveTaps < 4) {
-        stoveHeatBadge.textContent = '🔥 Soba Harı: Sıcacık';
+        stoveStatusLine.textContent = 'Odunlar tutuştu · içerisi ısınmaya başladı';
       } else if (stoveTaps < 8) {
-        stoveHeatBadge.textContent = '🔥🔥 Soba Harı: Gürül Gürül';
+        stoveStatusLine.textContent = 'Soba gürül gürül · Tomurcuk çayı tam deminde';
       } else {
-        stoveHeatBadge.textContent = '🔥🔥🔥 Soba Harı: Ağrı Kışına Meydan Okuyor!';
+        stoveStatusLine.textContent = 'İçerisi köydeki soba başı kadar sıcak';
       }
     }
   }
@@ -587,7 +593,7 @@
   if (stoveWoodBtn) stoveWoodBtn.addEventListener('click', stokeVillageStove);
 
   /* ------------------------------------------------------------------------
-     6. BÖLÜM 3: "SENİ SENDEN İYİ TANIYORUM" — 6 FLIP KART
+     6. BÖLÜM 3: 6 FLIP KART
      ------------------------------------------------------------------------ */
   const flipCards = Array.from(document.querySelectorAll('.flip-card'));
   const flipAllBtn = document.getElementById('flip-all-btn');
@@ -595,7 +601,7 @@
   function syncFlipAllButton() {
     if (!flipAllBtn) return;
     const allOpen = flipCards.every((c) => c.classList.contains('is-flipped'));
-    flipAllBtn.textContent = allOpen ? 'Hepsini Kapat ↺' : 'Hepsini Çevir ↻';
+    flipAllBtn.textContent = allOpen ? 'Hepsini kapat' : 'Hepsini çevir';
   }
 
   function toggleFlipCard(card) {
@@ -626,12 +632,12 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. BÖLÜM 4: "ŞU AN HANGİ MODDASIN?" (4 İNTERAKTİF MOLA PENCERESİ)
+     7. BÖLÜM 4: "ŞU AN HANGİ MODDASIN?" PENCERELERİ
      ------------------------------------------------------------------------ */
   const modeModal = document.getElementById('mode-modal');
   const modeModalBackdrop = document.getElementById('mode-modal-backdrop');
   const modalCloseBtn = document.getElementById('modal-close-btn');
-  const modalBadge = document.getElementById('modal-badge');
+  const modalKicker = document.getElementById('modal-kicker');
   const modalBody = document.getElementById('modal-body');
   const modeButtons = document.querySelectorAll('.mode-card');
 
@@ -654,55 +660,55 @@
   }
 
   function openModeModal(modeKey) {
-    if (!modeModal || !modalBody || !modalBadge) return;
+    if (!modeModal || !modalBody || !modalKicker) return;
     cleanupModalTimers();
 
     if (modeKey === 'math') {
-      modalBadge.textContent = '📐 Sınav & Deneme Molası';
+      modalKicker.textContent = 'Soru & deneme molası';
       modalBody.innerHTML = `
-        <h3 id="modal-title" class="modal-title">Sana Yürekten İnanıyorum ✨</h3>
+        <h3 id="modal-title" class="modal-title">Gerçekten başaracaksın gülüm</h3>
         <p class="modal-copy">
-          Gece 23:00'lere kadar Matematik ve Fizik sorularıyla nasıl inatla uğraştığını, ne kadar emek verdiğini çok iyi biliyorum. Bazen denemeler yorar ama senin o inatçı Oğlak azmin hepsinin üstesinden gelecek.
+          Şifa'yla gidip aldığın o kol kopması garantili dershane kitapları, 16 kişilik sınıfta kaloriferi yakmadıkları 3 saatlik denemeler, gece geç saatlere kadar Matematik ve Fizik... Bazen kendini yetersiz hissettiğin anlarda bile ne kadar büyük emek verdiğini ben görüyorum.
         </p>
         <p class="modal-copy">
-          Tek ricam; telefon masadayken tek elle mesaj yazmaya çalışıp bana yanlışlıkla <strong>“sapık”</strong> yazacak kadar kendini yorma yeter 😄 <em>(Gerçi hemen silip panikle “Ay sağol” diye düzeltmen hâlâ yüzümü güldürüyor.)</em> <strong>6 ayın sonunda</strong> bütün bu yorgunluk bitecek ve her şey çok güzel olacak.
+          Tek ricam, <em>“Mat”</em> yazdığında <em>“afiyet olsun”</em> dedim diye masadaki telefondan tek elle yazmaya çalışıp bana yanlışlıkla <strong>“sapık”</strong> yazıp silecek kadar yorma kendini 😄 Altı ayın sonunda bütün bu yorgunluk bitecek, beraber göreceğiz.
         </p>
-        <button id="modal-water-btn" class="primary-glow-btn" type="button" style="max-width:100%;">
-          💧 Söz, Şimdi 1 Bardak Su İçip Dinleniyorum
+        <button id="modal-water-btn" class="primary-btn" type="button" style="max-width:100%;">
+          Tamam, bir bardak su içip nefes alıyorum
         </button>
       `;
 
       const waterBtn = document.getElementById('modal-water-btn');
       if (waterBtn) {
         waterBtn.addEventListener('click', () => {
-          burstCelebration(55);
-          waterBtn.textContent = '✨ Afiyet Olsun Helinsu! Zihnin Açılsın 💧';
+          burstCelebration(50);
+          waterBtn.textContent = 'Afiyet bal şifa olsun Helinsu';
         });
       }
     } else if (modeKey === 'hungry') {
-      modalBadge.textContent = '🍫 VIP İkram Kuponu';
+      modalKicker.textContent = 'Senin kendi seçtiğin menü';
       modalBody.innerHTML = `
-        <h3 id="modal-title" class="modal-title">Çikolata Canavarı Acil İkram Paketi</h3>
+        <h3 id="modal-title" class="modal-title">Çikolata Canavarı İkram Fişi</h3>
         <p class="modal-copy">
-          Sabahtan beri yine yarım Eti Karam veya tek bardak sütle durduysan bu kupon doğrudan senin adına düzenlendi:
+          Yine kahvaltıyı pas geçip tek bardak süt ya da yarım Eti Karam'la akşama kadar durduysan, o gün beraber konuştuğumuz menüyü kesiyorum:
         </p>
-        <div class="vip-ticket" id="vip-ticket-card">
-          <div class="vip-ticket-head">
-            <span>FIRILDAK HANIM VIP KUPON</span>
-            <span>NO: #0801</span>
+        <div class="menu-slip">
+          <div class="menu-slip-head">
+            <span>Helin'in Masası</span>
+            <span>No. 0801</span>
           </div>
-          <p class="vip-ticket-items">
-            1 Porsiyon Fırından Taze Sıcak Açma + Sucuk + Puding + Sınırsız Eti Karam + Ağzı Kapalı Demlenmiş Tomurcuk Çay ☕🍫
+          <p class="menu-slip-items">
+            Fırından taze sıcak açma + aynı anda hem sucuk hem puding + sınırsız Eti Karam + kaynamış suyla ağzı kapalı demlenmiş Tomurcuk çay.
           </p>
-          <p class="vip-ticket-ban">
-            ⚠️ Kesin Güvence Notu: Yumurta, patates ve muz kesinlikle içermez! (İhtiyaç halinde soğuk Tuzlu Ayran dahildir 🥛)
+          <p class="menu-slip-note">
+            Not: Yumurta, patates ve muz bu masaya yaklaşamaz. Tansiyon düşmesine karşı soğuk tuzlu ayran ve konuları bitirdiğinde anneannemin yaprak sarmasıyla tarhana çorbası da sözüm olsun.
           </p>
-          <div id="vip-stamp-box" hidden>
-            <span class="vip-stamp">✓ ONAYLANDI · İSTEDİĞİN AN GEÇERLİ</span>
+          <div id="vip-stamp-box" class="menu-slip-stamp" hidden>
+            ✓ Sözü verildi, istediğin gün geçerli.
           </div>
         </div>
-        <button id="cut-coupon-btn" class="primary-glow-btn" type="button" style="max-width:100%;">
-          ✂️ Tek Tıkla VIP Kuponu Kes
+        <button id="cut-coupon-btn" class="primary-btn" type="button" style="max-width:100%;">
+          İkram Fişini Kes
         </button>
       `;
 
@@ -711,29 +717,29 @@
       if (cutBtn && stampBox) {
         cutBtn.addEventListener('click', () => {
           stampBox.hidden = false;
-          cutBtn.textContent = '🎉 Kupon Kesildi! Afiyet Bal Şeker Olsun';
-          burstCelebration(70);
+          cutBtn.textContent = 'Fiş kesildi · Afiyet bal şifa olsun';
+          burstCelebration(65);
         });
       }
     } else if (modeKey === 'angry') {
-      modalBadge.textContent = '😤 Sinir & Stres Boşaltma';
+      modalKicker.textContent = 'Sinir bozucu her şeye karşı';
       modalBody.innerHTML = `
-        <h3 id="modal-title" class="modal-title">Birlikte “Ammmmaaaan” Çekiyoruz</h3>
+        <h3 id="modal-title" class="modal-title">Birlikte “Ammmmaaaan” Çekelim</h3>
         <p class="modal-copy">
-          Kafanı bozan ne varsa aşağıdaki butona parmağını <strong>basılı tut</strong>; stres barı eriyip sıfırlanana kadar birlikte boşverelim:
+          Ehliyet hocası tilt çıktığında bana <em>“sen de tilt ol, ammmaaannn”</em> diye akıl verip beni de alıştıran sendin. Parmağını aşağıdaki butona <strong>basılı tut</strong>, bar sıfırlanana kadar kafandakileri boşverelim:
         </p>
         <div class="stress-meter-box">
           <div class="stress-meter-top">
-            <span>Gerginlik &amp; Bunalım Seviyesi</span>
+            <span>Kafadaki gerginlik</span>
             <span id="stress-pct-label">%100</span>
           </div>
           <div class="stress-track">
             <div id="stress-fill-bar" class="stress-fill" style="width:100%;"></div>
           </div>
-          <p id="amaan-live-scream" class="amaan-live-scream">Basılı tutmaya hazır...</p>
+          <p id="amaan-live-scream" class="amaan-live-scream">Basılı tut...</p>
         </div>
         <button id="amaan-hold-btn" class="amaan-hold-btn" type="button">
-          😮‍💨 Basılı Tut: “Ammmmaaaan” Çek
+          Basılı Tut ve “Ammmmaaaan” Çek
         </button>
       `;
 
@@ -748,7 +754,7 @@
 
       const updateAmaanStep = () => {
         if (!isHolding || isCleared) return;
-        stressLevel = Math.max(0, stressLevel - 1.15);
+        stressLevel = Math.max(0, stressLevel - 1.2);
         const rounded = Math.ceil(stressLevel);
         if (fillBar) fillBar.style.width = `${stressLevel}%`;
         if (pctLabel) pctLabel.textContent = `%${rounded}`;
@@ -756,7 +762,7 @@
         if (liveScream) {
           const mCount = Math.min(8, 2 + Math.floor((100 - stressLevel) / 14));
           const aCount = Math.min(10, 2 + Math.floor((100 - stressLevel) / 11));
-          liveScream.textContent = `A${'m'.repeat(mCount)}${'a'.repeat(aCount)}n!`;
+          liveScream.textContent = `A${'m'.repeat(mCount)}${'a'.repeat(aCount)}n...`;
         }
 
         if (stressLevel <= 0) {
@@ -764,13 +770,13 @@
           isHolding = false;
           if (holdBtn) {
             holdBtn.classList.remove('is-holding');
-            holdBtn.textContent = '🔄 Tekrar Deşarj Olmak İstersen Dokun';
+            holdBtn.textContent = 'Tekrar sıfırlamak istersen dokun';
           }
           if (pctLabel) pctLabel.textContent = '%0';
           if (liveScream) {
-            liveScream.textContent = 'Ammmmaaaan be gülüm, senden kıymetli mi? Boşver gitsin ✨';
+            liveScream.textContent = 'Ammmmaaaan be gülüm, senden kıymetli mi? Değmez.';
           }
-          burstCelebration(85);
+          burstCelebration(75);
           return;
         }
 
@@ -784,7 +790,7 @@
           isCleared = false;
           if (fillBar) fillBar.style.width = '100%';
           if (pctLabel) pctLabel.textContent = '%100';
-          if (holdBtn) holdBtn.textContent = '😮‍💨 Basılı Tut: “Ammmmaaaan” Çek';
+          if (holdBtn) holdBtn.textContent = 'Basılı Tut ve “Ammmmaaaan” Çek';
         }
         if (isHolding) return;
         isHolding = true;
@@ -801,7 +807,7 @@
           stressRafId = null;
         }
         if (!isCleared && liveScream) {
-          liveScream.textContent = 'Bırakma, basılı tutmaya devam et tamamen sıfırlansın 😄';
+          liveScream.textContent = 'Yarıda bırakma, basılı tut sıfırlansın 😄';
         }
       };
 
@@ -821,17 +827,17 @@
       }
     } else if (modeKey === 'sleep') {
       document.body.classList.add('sleep-dimmed');
-      modalBadge.textContent = '🌙 23:00 İyi Geceler Modu';
+      modalKicker.textContent = 'Saat 23:00 sonrası';
       modalBody.innerHTML = `
-        <h3 id="modal-title" class="modal-title">Rahatça Uyu Gülüm, İyi Geceler ✨</h3>
+        <h3 id="modal-title" class="modal-title">Rahatça uyu gülüm, iyi geceler</h3>
         <p class="modal-copy">
-          Bugün de çok yoruldun gülüm; okul, dersler, sorular derken elinden gelenin en güzelini yaptın.
+          Bugün de çok yoruldun. Mesaj yazacağım ya da haber vereceğim diye sakın uykundan olma, tek kelime bile yazmana gerek yok.
         </p>
         <p class="modal-copy">
-          <strong>Mesaj yazacağım diye sakın uykundan olma</strong>, tek kelime bile yazmana hiç gerek yok. Telefonu yavaşça kenara koy, yorganını iyice üstüne çek, gözlerini kapat ve 23:30 olmadan mışıl mışıl uyu. İyi geceler Fırıldak Hanım 🌙🤍
+          İstersen her zamanki gibi <em>“arasam, konuşmasak, uyusam sadece”</em> dersin, istersen direkt telefonu kenara koyup yorganı üstüne çekersin. Gözlerini kapat ve rahatça uyu, tatlı rüyalar Fırıldak Hanım.
         </p>
-        <button id="sleep-close-action" class="warm-action-btn" type="button" style="width:100%;">
-          🌙 İyi Geceler · Ekranı Kapatıyorum
+        <button id="sleep-close-action" class="secondary-btn" type="button" style="width:100%;">
+          İyi geceler · Ekranı kapatıyorum
         </button>
       `;
 
@@ -862,7 +868,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     8. BÖLÜM 5: "BİZİM 2026 WRAPPED ÖZETİ" KAYDIRMALI STORY DECK
+     8. BÖLÜM 5: "BİZİM 2026 ÖZETİ" KAYDIRMALI KARTLAR
      ------------------------------------------------------------------------ */
   const wrappedTrack = document.getElementById('wrapped-track');
   const storyCards = Array.from(document.querySelectorAll('.story-card'));
@@ -929,8 +935,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     9. BÖLÜM 6: "SADECE SENİN KASANDA" (LOCALSTORAGE 4 HANELİ PIN DEFTERİ)
-        Hiçbir veri ağa çıkmaz; PIN hash'lenir ve not cihazda PIN ile şifrelenir.
+     9. BÖLÜM 6: "SADECE SENİN KASANDA" (YEREL 4 HANELİ PIN DEFTERİ)
      ------------------------------------------------------------------------ */
   const VAULT_HASH_KEY = 'helin_vault_pin_h1';
   const VAULT_NOTE_KEY = 'helin_vault_note_c1';
@@ -957,7 +962,6 @@
   let activeUnlockedPin = null;
   let resetConfirmArmed = false;
 
-  // Tamamen cihaz içi deterministik PIN özetleme
   function hashPinLocal(pin) {
     const salted = `FirilDak_08Ocak_${pin}_SobaKey`;
     let h1 = 0x811c9dc5;
@@ -968,7 +972,6 @@
     return (h1 >>> 0).toString(16).padStart(8, '0');
   }
 
-  // Türkçe karakter (UTF-8) güvenli yerel PIN şifreleme / çözme
   function transformWithPin(bytes, pin) {
     const keySeed = `HelinLocalVault_${pin}_2027`;
     const out = new Uint8Array(bytes.length);
@@ -1034,18 +1037,18 @@
     if (pinFeedback) pinFeedback.textContent = '';
 
     if (existingHash) {
-      if (vaultLockTitle) vaultLockTitle.textContent = 'Kasan Kilitli · 4 Haneli PIN Gir';
+      if (vaultLockTitle) vaultLockTitle.textContent = 'Kasan Kilitli · 4 Haneli Şifreni Gir';
       if (vaultLockDesc) {
-        vaultLockDesc.textContent = 'Özel defterini açmak için kendi belirlediğin 4 haneli şifreni gir.';
+        vaultLockDesc.textContent = 'Defterini açmak için kendi belirlediğin 4 haneli PIN kodunu gir.';
       }
       if (vaultResetBtn) {
         vaultResetBtn.hidden = false;
-        vaultResetBtn.textContent = 'PIN\'i unuttum (İçeriği silerek kasayı sıfırla)';
+        vaultResetBtn.textContent = 'Şifreyi unuttum (içeriği tamamen silip sıfırla)';
       }
     } else {
-      if (vaultLockTitle) vaultLockTitle.textContent = 'Kendi 4 Haneli PIN Kodunu Belirle';
+      if (vaultLockTitle) vaultLockTitle.textContent = '4 Haneli Şifreni Belirle';
       if (vaultLockDesc) {
-        vaultLockDesc.textContent = 'İlk girişin olduğu için sadece senin bileceğin 4 haneli bir şifre seç.';
+        vaultLockDesc.textContent = 'İlk girişin olduğu için sadece senin bileceğin 4 haneli bir PIN seç.';
       }
       if (vaultResetBtn) vaultResetBtn.hidden = true;
     }
@@ -1080,8 +1083,8 @@
 
     if (vaultSavedStatus) {
       vaultSavedStatus.textContent = savedTime
-        ? `Son kayıt: ${savedTime} (Sadece bu cihazda)`
-        : 'Henüz kayıtlı not yok · Yazdıkların cihazında kalır';
+        ? `Son kayıt: ${savedTime} · sadece bu cihazda`
+        : 'Henüz kayıtlı not yok';
     }
 
     if (vaultLockView) vaultLockView.hidden = true;
@@ -1091,14 +1094,13 @@
   function evaluateCompletedPin() {
     const existingHash = getStoredPinHash();
 
-    // Yeni PIN oluşturma akışı
     if (!existingHash) {
       if (!setupFirstPin) {
         setupFirstPin = enteredPin;
         enteredPin = '';
         updatePinDotsUI();
-        if (vaultLockTitle) vaultLockTitle.textContent = 'PIN Kodunu Onayla';
-        if (pinFeedback) pinFeedback.textContent = 'Doğrulamak için aynı 4 haneyi bir kez daha gir ✨';
+        if (vaultLockTitle) vaultLockTitle.textContent = 'Şifreni Onayla';
+        if (pinFeedback) pinFeedback.textContent = 'Doğrulamak için aynı 4 haneyi bir kez daha gir.';
         return;
       }
 
@@ -1109,17 +1111,16 @@
         unlockVaultWithPin(enteredPin);
       } else {
         setupFirstPin = null;
-        if (vaultLockTitle) vaultLockTitle.textContent = 'Kendi 4 Haneli PIN Kodunu Belirle';
-        shakePinError('İki PIN eşleşmedi, baştan belirleyelim 🔒');
+        if (vaultLockTitle) vaultLockTitle.textContent = '4 Haneli Şifreni Belirle';
+        shakePinError('İki şifre eşleşmedi, baştan belirleyelim.');
       }
       return;
     }
 
-    // Mevcut PIN doğrulama akışı
     if (hashPinLocal(enteredPin) === existingHash) {
       unlockVaultWithPin(enteredPin);
     } else {
-      shakePinError('PIN yanlış oldu Fırıldak Hanım, tekrar dene 🔒');
+      shakePinError('Şifre yanlış oldu Fırıldak Hanım, tekrar dene.');
     }
   }
 
@@ -1166,7 +1167,7 @@
     vaultResetBtn.addEventListener('click', () => {
       if (!resetConfirmArmed) {
         resetConfirmArmed = true;
-        vaultResetBtn.textContent = '⚠️ Emin misin? Notun tamamen silinecek (Onaylamak için tekrar dokun)';
+        vaultResetBtn.textContent = 'Emin misin? Kayıtlı not tamamen silinecek (onay için tekrar dokun)';
         return;
       }
       try {
@@ -1175,7 +1176,7 @@
         localStorage.removeItem(VAULT_TIME_KEY);
       } catch (_) {}
       syncVaultLockScreen();
-      if (pinFeedback) pinFeedback.textContent = 'Kasa sıfırlandı. Yeni bir 4 haneli PIN belirleyebilirsin.';
+      if (pinFeedback) pinFeedback.textContent = 'Kasa sıfırlandı, yeni bir 4 haneli şifre seçebilirsin.';
     });
   }
 
@@ -1202,12 +1203,12 @@
         localStorage.setItem(VAULT_NOTE_KEY, encryptNoteLocal(text, activeUnlockedPin));
         localStorage.setItem(VAULT_TIME_KEY, nowStr);
         if (vaultSavedStatus) {
-          vaultSavedStatus.textContent = `✓ Kaydedildi (${nowStr}) · Sadece senin cihazında`;
+          vaultSavedStatus.textContent = `Kaydedildi (${nowStr}) · sadece bu cihazda`;
         }
       }
     } catch (_) {
       if (vaultSavedStatus) {
-        vaultSavedStatus.textContent = 'Tarayıcı gizli mod kısıtlaması nedeniyle kayıt yapılamadı.';
+        vaultSavedStatus.textContent = 'Gizli sekme kısıtlaması nedeniyle kayıt yapılamadı.';
       }
     }
   }
@@ -1216,7 +1217,6 @@
     vaultSaveBtn.addEventListener('click', saveVaultNote);
   }
 
-  // "Tek Tuşla Yak 🔥" Küle Dönüşme Animasyonu + Tam Silme
   function burnVaultNote() {
     if (!vaultTextarea) return;
 
@@ -1238,11 +1238,11 @@
         ashes.push({
           x: Math.random() * burnCanvas.width,
           y: burnCanvas.height * (0.35 + Math.random() * 0.65),
-          vx: (Math.random() - 0.5) * 1.9,
-          vy: -(Math.random() * 2.6 + 1.1),
-          r: Math.random() * 3.8 + 1.5,
+          vx: (Math.random() - 0.5) * 1.8,
+          vy: -(Math.random() * 2.5 + 1.1),
+          r: Math.random() * 3.6 + 1.4,
           life: 1,
-          ember: Math.random() > 0.38
+          ember: Math.random() > 0.4
         });
       }
 
@@ -1262,7 +1262,7 @@
           bCtx.beginPath();
           bCtx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
           bCtx.fillStyle = a.ember
-            ? `rgba(255, 132, 46, ${Math.max(0, a.life)})`
+            ? `rgba(238, 132, 54, ${Math.max(0, a.life)})`
             : `rgba(148, 152, 166, ${Math.max(0, a.life * 0.8)})`;
           bCtx.fill();
         }
@@ -1281,7 +1281,7 @@
       vaultTextarea.value = '';
       vaultTextarea.classList.remove('is-burning');
       if (vaultSavedStatus) {
-        vaultSavedStatus.textContent = '🔥 Yazdıkların küle döndü ve cihazından tamamen silindi';
+        vaultSavedStatus.textContent = 'Yazdıkların küle döndü ve cihazdan tamamen silindi';
       }
     }, 520);
   }
