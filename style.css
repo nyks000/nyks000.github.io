@@ -1158,12 +1158,27 @@ em {
 }
 
 .dedicated-poem-title {
-  margin: 4px 0 22px;
+  margin: 0 0 22px;
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: clamp(1.85rem, 4.5vw, 2.5rem);
   font-weight: 600;
   line-height: 1.18;
   color: #fff9f0;
+}
+
+.phone-wish-recall {
+  margin: 0 0 22px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 246, 234, 0.04);
+  border: 1px solid rgba(229, 181, 118, 0.25);
+}
+
+.phone-wish-text {
+  margin: 6px 0 0;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
 }
 
 .dedicated-stanzas {
