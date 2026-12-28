@@ -375,17 +375,19 @@
         'Zorla tutmak için değil; üşüdüğün o duvarın arkasından çıkıp yanımda kalman ikimize de en iyi gelecek şey olduğu için.'
     },
     {
-      author: 'Cemal Süreya & Sana Son Dörtlük',
-      work: '“Aramızda Kendi Ördüğün O Duvar”',
+      author: 'Cemal Süreya · Üvercinka & İki Kalp',
+      work: '“Onunla Daha Bir Değere Biniyor Soluk Almak”',
       lines:
-        '“Senin bir havan var beni asıl saran o,<br />' +
-        'Onunla daha bir değere biniyor soluk almak.”<br /><br />' +
-        'Bir gün bahar olup ertesi an buz kessen de,<br />' +
-        'Korkup kaçmak için “bende umut yok” desen de,<br />' +
-        'Fincandaki kalp de şahit, cüzdandaki yüzün de;<br />' +
-        'Beni hiç sayıp geçemezsin — 2027’ye elimi tut da gel.',
+        'Senin bir havan var beni asıl saran o<br />' +
+        'Onunla daha bir değere biniyor soluk almak<br />' +
+        'Sabahları acıktığı için haklı<br />' +
+        'Gününü kazanıp kurtardığı için.<br /><br />' +
+        'İki kalp arasında en kısa yol:<br />' +
+        'Birbirine uzanmış ve zaman zaman<br />' +
+        'Ancak parmak uçlarıyla değebilen<br />' +
+        'İki kol.',
       note:
-        'İlk iki dize Cemal Süreya’dan, son dörtlük ise pes etmeyen kalbimden sana Fırıldak Hanım.'
+        'Aradaki kilometreler ne olursa olsun, iki kalp arasındaki en kısa yol korkmadan uzattığın o el.'
     }
   ];
 
