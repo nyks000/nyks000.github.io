@@ -1,341 +1,300 @@
 /* ==========================================================================
-   HELİN'E · 12 EKİM 2026 16:58'DEN BUGÜNE
-   Anı & Şiir Defteri Etkileşimleri (Mevcut localStorage verilerine dokunmaz)
+   HELİN'E · 2027 ÖNCESİ SON ÇAĞRI (AHMET KAYA - KUM GİBİ)
+   Giriş Perdesi, Tam Sesli Müzik, Sıcak-Soğuk Karar Kapısı & Vektörel Vesikalık
+   (Mevcut cihaz localStorage verilerine kesinlikle dokunmaz)
    ========================================================================== */
 
 (() => {
   'use strict';
 
   /* ------------------------------------------------------------------------
-     1. SICAK MUM IŞIĞI ZERRELERİ CANVAS (KAR DEĞİL, YUKARI SÜZÜLEN IŞIK TOZU)
+     1. ALTIN KOR & KIVILCIM CANVAS
      ------------------------------------------------------------------------ */
-  const emberCanvas = document.getElementById('ember-canvas');
-  const emberCtx = emberCanvas ? emberCanvas.getContext('2d') : null;
+  const sparkCanvas = document.getElementById('spark-canvas');
+  const sparkCtx = sparkCanvas ? sparkCanvas.getContext('2d') : null;
 
-  const motes = [];
-  const blooms = [];
+  const embers = [];
+  const bursts = [];
   let vpW = window.innerWidth;
   let vpH = window.innerHeight;
 
   function resizeCanvas() {
-    if (!emberCanvas || !emberCtx) return;
+    if (!sparkCanvas || !sparkCtx) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     vpW = window.innerWidth;
     vpH = window.innerHeight;
-    emberCanvas.width = Math.floor(vpW * dpr);
-    emberCanvas.height = Math.floor(vpH * dpr);
-    emberCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    sparkCanvas.width = Math.floor(vpW * dpr);
+    sparkCanvas.height = Math.floor(vpH * dpr);
+    sparkCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function initMotes() {
-    motes.length = 0;
-    const count = vpW >= 768 ? 38 : 24;
+  function initEmbers() {
+    embers.length = 0;
+    const count = vpW >= 768 ? 40 : 26;
     for (let i = 0; i < count; i += 1) {
-      motes.push({
+      embers.push({
         x: Math.random() * vpW,
         y: Math.random() * vpH,
         r: Math.random() * 1.7 + 0.6,
-        vy: -(Math.random() * 0.28 + 0.09),
-        vx: (Math.random() - 0.5) * 0.18,
-        alpha: Math.random() * 0.32 + 0.1,
+        vy: -(Math.random() * 0.32 + 0.1),
+        vx: (Math.random() - 0.5) * 0.2,
+        alpha: Math.random() * 0.34 + 0.1,
         phase: Math.random() * Math.PI * 2
       });
     }
   }
 
-  function bloomWarmEmbers(count = 48) {
-    if (!emberCtx) return;
-    const palette = ['#f4d6a4', '#e2b679', '#eab2a0', '#fff4df'];
+  function burstGoldSparks(count = 60) {
+    if (!sparkCtx) return;
+    const colors = ['#f7d6a0', '#e5b576', '#f0a690', '#fff6e4'];
     const cx = vpW * 0.5;
-    const cy = vpH * 0.52;
+    const cy = vpH * 0.48;
 
     for (let i = 0; i < count; i += 1) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = Math.random() * 3.4 + 1.1;
-      blooms.push({
-        x: cx + (Math.random() - 0.5) * 90,
-        y: cy + (Math.random() - 0.5) * 40,
+      const speed = Math.random() * 4.2 + 1.3;
+      bursts.push({
+        x: cx + (Math.random() - 0.5) * 100,
+        y: cy + (Math.random() - 0.5) * 44,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 1.4,
-        r: Math.random() * 2.6 + 1.2,
-        color: palette[i % palette.length],
-        alpha: 0.95,
-        decay: Math.random() * 0.014 + 0.01
+        vy: Math.sin(angle) * speed - 1.6,
+        r: Math.random() * 2.7 + 1.2,
+        color: colors[i % colors.length],
+        alpha: 1,
+        decay: Math.random() * 0.014 + 0.009
       });
     }
   }
 
-  function renderAmbient() {
-    if (emberCtx && !document.hidden) {
-      emberCtx.clearRect(0, 0, vpW, vpH);
+  function renderFrame() {
+    if (sparkCtx && !document.hidden) {
+      sparkCtx.clearRect(0, 0, vpW, vpH);
 
-      for (let i = 0; i < motes.length; i += 1) {
-        const m = motes[i];
-        m.phase += 0.012;
-        m.y += m.vy;
-        m.x += m.vx + Math.sin(m.phase) * 0.15;
+      for (let i = 0; i < embers.length; i += 1) {
+        const e = embers[i];
+        e.phase += 0.014;
+        e.y += e.vy;
+        e.x += e.vx + Math.sin(e.phase) * 0.18;
 
-        if (m.y < -10) {
-          m.y = vpH + 10;
-          m.x = Math.random() * vpW;
+        if (e.y < -10) {
+          e.y = vpH + 10;
+          e.x = Math.random() * vpW;
         }
-        if (m.x > vpW + 10) m.x = -10;
-        if (m.x < -10) m.x = vpW + 10;
+        if (e.x > vpW + 10) e.x = -10;
+        if (e.x < -10) e.x = vpW + 10;
 
-        const twinkle = m.alpha * (0.75 + 0.25 * Math.sin(m.phase * 1.7));
-        emberCtx.beginPath();
-        emberCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-        emberCtx.fillStyle = `rgba(242, 211, 162, ${twinkle})`;
-        emberCtx.fill();
+        const glow = e.alpha * (0.72 + 0.28 * Math.sin(e.phase * 1.6));
+        sparkCtx.beginPath();
+        sparkCtx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+        sparkCtx.fillStyle = `rgba(247, 214, 160, ${glow})`;
+        sparkCtx.fill();
       }
 
-      for (let i = blooms.length - 1; i >= 0; i -= 1) {
-        const b = blooms[i];
+      for (let i = bursts.length - 1; i >= 0; i -= 1) {
+        const b = bursts[i];
         b.x += b.vx;
         b.y += b.vy;
-        b.vy += 0.035;
+        b.vy += 0.045;
         b.vx *= 0.985;
         b.alpha -= b.decay;
 
         if (b.alpha <= 0) {
-          blooms.splice(i, 1);
+          bursts.splice(i, 1);
           continue;
         }
 
-        emberCtx.save();
-        emberCtx.globalAlpha = Math.max(0, b.alpha);
-        emberCtx.beginPath();
-        emberCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        emberCtx.fillStyle = b.color;
-        emberCtx.fill();
-        emberCtx.restore();
+        sparkCtx.save();
+        sparkCtx.globalAlpha = Math.max(0, b.alpha);
+        sparkCtx.beginPath();
+        sparkCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        sparkCtx.fillStyle = b.color;
+        sparkCtx.fill();
+        sparkCtx.restore();
       }
     }
-    requestAnimationFrame(renderAmbient);
+    requestAnimationFrame(renderFrame);
   }
 
   resizeCanvas();
-  initMotes();
-  requestAnimationFrame(renderAmbient);
+  initEmbers();
+  requestAnimationFrame(renderFrame);
   window.addEventListener('resize', () => {
     resizeCanvas();
-    initMotes();
+    initEmbers();
   });
 
   /* ------------------------------------------------------------------------
-     2. ARKA PLAN MÜZİĞİ: MÜSLÜM GÜRSES - NİLÜFER (MAKSİMUM OTOMATİK BAŞLATMA)
+     2. ARKA PLAN MÜZİĞİ (AHMET KAYA - KUM GİBİ) & GİRİŞ PERDESİ
      ------------------------------------------------------------------------ */
   const bgMusic = document.getElementById('bg-music');
   const musicToggleBtn = document.getElementById('music-toggle-btn');
   const musicToggleLabel = document.getElementById('music-toggle-label');
+  const curtainOverlay = document.getElementById('curtain-overlay');
+  const openCurtainBtn = document.getElementById('open-curtain-btn');
 
-  const TARGET_VOL = 0.55;
+  const TARGET_VOL = 0.62;
   let manuallyPaused = false;
   let unlockedAudible = false;
-  let fadeInterval = null;
+  let fadeTimer = null;
 
-  const UNLOCK_EVENTS = [
-    'click',
-    'touchend',
-    'pointerup',
-    'touchstart',
-    'pointerdown',
-    'mousedown',
-    'keydown',
-    'scroll',
-    'wheel'
-  ];
-
-  function isAudiblyPlaying() {
+  function isMusicAudible() {
     return Boolean(bgMusic && !bgMusic.paused && !bgMusic.muted && bgMusic.volume > 0);
   }
 
-  function updateMusicUI() {
+  function syncMusicPill() {
     if (!bgMusic || !musicToggleBtn || !musicToggleLabel) return;
-    const playing = isAudiblyPlaying();
+    const playing = isMusicAudible();
     musicToggleBtn.classList.toggle('is-paused', !playing);
-    musicToggleBtn.classList.toggle('is-waiting-gesture', !playing && !manuallyPaused);
     musicToggleBtn.setAttribute('aria-pressed', String(playing));
-
-    if (playing) {
-      musicToggleLabel.textContent = 'Müslüm Gürses · Nilüfer';
-    } else if (manuallyPaused) {
-      musicToggleLabel.textContent = 'Nilüfer’i Çal';
-    } else {
-      musicToggleLabel.textContent = 'Ses için ekrana dokun';
-    }
+    musicToggleLabel.textContent = playing ? 'Ahmet Kaya · Kum Gibi' : 'Kum Gibi’yi Çal';
   }
 
-  function gentleFadeIn(target = TARGET_VOL) {
+  function fadeVolumeTo(target = TARGET_VOL) {
     if (!bgMusic) return;
-    if (fadeInterval) clearInterval(fadeInterval);
-    let current = Math.min(Math.max(bgMusic.volume || 0.12, 0.12), target);
-    bgMusic.volume = current;
-    fadeInterval = setInterval(() => {
+    if (fadeTimer) clearInterval(fadeTimer);
+    let vol = Math.min(Math.max(bgMusic.volume || 0.2, 0.2), target);
+    bgMusic.volume = vol;
+    fadeTimer = setInterval(() => {
       if (bgMusic.paused || bgMusic.muted) {
-        clearInterval(fadeInterval);
+        clearInterval(fadeTimer);
         return;
       }
-      current = Math.min(target, current + 0.05);
-      bgMusic.volume = current;
-      if (current >= target) {
-        clearInterval(fadeInterval);
+      vol = Math.min(target, vol + 0.055);
+      bgMusic.volume = vol;
+      if (vol >= target) {
+        clearInterval(fadeTimer);
       }
     }, 80);
   }
 
-  function detachUnlockListeners() {
-    UNLOCK_EVENTS.forEach((evt) => {
-      window.removeEventListener(evt, handleAnyInteraction, true);
-    });
-  }
-
-  function attachUnlockListeners() {
-    UNLOCK_EVENTS.forEach((evt) => {
-      window.addEventListener(evt, handleAnyInteraction, { capture: true, passive: true });
-    });
-  }
-
-  function tryAudibleAutoplay() {
-    if (!bgMusic || manuallyPaused || unlockedAudible) return;
-
+  function startMusicNow(fullImmediate = false) {
+    if (!bgMusic || manuallyPaused) return;
     bgMusic.muted = false;
-    bgMusic.volume = 0.16;
+    if (fullImmediate) {
+      bgMusic.volume = TARGET_VOL;
+    } else if (!isMusicAudible()) {
+      bgMusic.volume = 0.22;
+    }
 
-    const promise = bgMusic.play();
-    if (promise && typeof promise.then === 'function') {
-      promise
-        .then(() => {
-          unlockedAudible = true;
-          detachUnlockListeners();
-          gentleFadeIn(TARGET_VOL);
-          updateMusicUI();
-        })
-        .catch(() => {
-          updateMusicUI();
-        });
+    const p = bgMusic.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        unlockedAudible = true;
+        if (!fullImmediate) fadeVolumeTo(TARGET_VOL);
+        syncMusicPill();
+      }).catch(() => {
+        syncMusicPill();
+      });
     }
   }
 
-  function handleAnyInteraction(e) {
-    if (manuallyPaused || unlockedAudible) return;
-    if (musicToggleBtn && e && e.target && musicToggleBtn.contains(e.target)) return;
-    tryAudibleAutoplay();
+  if (bgMusic) {
+    bgMusic.addEventListener('play', syncMusicPill);
+    bgMusic.addEventListener('pause', syncMusicPill);
+    bgMusic.addEventListener('volumechange', syncMusicPill);
+
+    // İzin veren tarayıcılarda perde ekranındayken bile doğrudan başlasın
+    startMusicNow(false);
+    bgMusic.addEventListener('canplay', () => {
+      if (!unlockedAudible && !manuallyPaused) startMusicNow(false);
+    }, { once: true });
   }
 
-  if (bgMusic) {
-    bgMusic.addEventListener('play', updateMusicUI);
-    bgMusic.addEventListener('pause', updateMusicUI);
-    bgMusic.addEventListener('volumechange', updateMusicUI);
+  function openStageCurtain() {
+    // Perde butonuna dokunulduğu an kullanıcı etkileşimi %100 garantidir -> şarkı anında sesli çalar
+    if (!isMusicAudible() && !manuallyPaused) {
+      startMusicNow(true);
+    }
 
-    // Sayfa açılır açılmaz ve ses verisi hazır olur olmaz doğrudan sesli başlatmayı dene
-    attachUnlockListeners();
-    tryAudibleAutoplay();
+    if (curtainOverlay && !curtainOverlay.hidden) {
+      curtainOverlay.classList.add('is-parting');
+      document.body.classList.remove('curtain-locked');
+      burstGoldSparks(75);
+      setTimeout(() => {
+        curtainOverlay.hidden = true;
+      }, 620);
+    }
+  }
 
-    bgMusic.addEventListener('canplay', () => {
-      if (!unlockedAudible && !manuallyPaused) {
-        tryAudibleAutoplay();
-      }
-    }, { once: true });
-
-    window.addEventListener('pageshow', () => {
-      if (!unlockedAudible && !manuallyPaused) {
-        tryAudibleAutoplay();
-      }
-    });
-
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && !unlockedAudible && !manuallyPaused) {
-        tryAudibleAutoplay();
-      }
-    });
+  if (openCurtainBtn) {
+    openCurtainBtn.addEventListener('click', openStageCurtain);
   }
 
   if (musicToggleBtn && bgMusic) {
     musicToggleBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (!isAudiblyPlaying()) {
+      if (!isMusicAudible()) {
         manuallyPaused = false;
-        unlockedAudible = true;
-        detachUnlockListeners();
-        bgMusic.muted = false;
-        bgMusic.volume = TARGET_VOL;
-        bgMusic.play().then(updateMusicUI).catch(() => {
-          unlockedAudible = false;
-          updateMusicUI();
-        });
+        startMusicNow(true);
       } else {
         manuallyPaused = true;
-        if (fadeInterval) clearInterval(fadeInterval);
+        if (fadeTimer) clearInterval(fadeTimer);
         bgMusic.pause();
-        updateMusicUI();
+        syncMusicPill();
       }
     });
   }
 
   /* ------------------------------------------------------------------------
-     3. 12 EKİM 2026 · 16:58'DEN BERİ CANLI ZAMAN MÜHRÜ
+     3. 2027 EŞİĞİ GERİ SAYIMI (YABANCI GİBİ GİRMEMİZE KALAN SÜRE)
      ------------------------------------------------------------------------ */
-  const FIRST_MET_TS = new Date('2026-10-12T16:58:00+03:00').getTime();
-  const sinceEls = {
-    days: document.getElementById('since-days'),
-    hours: document.getElementById('since-hours'),
-    mins: document.getElementById('since-mins'),
-    secs: document.getElementById('since-secs')
+  const NEW_YEAR_2027 = new Date('2027-01-01T00:00:00+03:00').getTime();
+  const nyEls = {
+    d: document.getElementById('ny-days'),
+    h: document.getElementById('ny-hours'),
+    m: document.getElementById('ny-mins'),
+    s: document.getElementById('ny-secs')
   };
 
-  function pad2(n) {
-    return String(Math.max(0, n)).padStart(2, '0');
+  function pad2(num) {
+    return String(Math.max(0, num)).padStart(2, '0');
   }
 
-  function updateSinceClock() {
-    const diffSec = Math.max(0, Math.floor((Date.now() - FIRST_MET_TS) / 1000));
-    const days = Math.floor(diffSec / 86400);
-    const hours = Math.floor((diffSec % 86400) / 3600);
-    const mins = Math.floor((diffSec % 3600) / 60);
-    const secs = diffSec % 60;
+  function tickNewYearThreshold() {
+    const remSec = Math.max(0, Math.floor((NEW_YEAR_2027 - Date.now()) / 1000));
+    const days = Math.floor(remSec / 86400);
+    const hours = Math.floor((remSec % 86400) / 3600);
+    const mins = Math.floor((remSec % 3600) / 60);
+    const secs = remSec % 60;
 
-    if (sinceEls.days) sinceEls.days.textContent = String(days);
-    if (sinceEls.hours) sinceEls.hours.textContent = pad2(hours);
-    if (sinceEls.mins) sinceEls.mins.textContent = pad2(mins);
-    if (sinceEls.secs) sinceEls.secs.textContent = pad2(secs);
+    if (nyEls.d) nyEls.d.textContent = pad2(days);
+    if (nyEls.h) nyEls.h.textContent = pad2(hours);
+    if (nyEls.m) nyEls.m.textContent = pad2(mins);
+    if (nyEls.s) nyEls.s.textContent = pad2(secs);
   }
 
-  updateSinceClock();
-  setInterval(updateSinceClock, 1000);
+  tickNewYearThreshold();
+  setInterval(tickNewYearThreshold, 1000);
 
   /* ------------------------------------------------------------------------
-     4. VESİKALIK KART ARKASI ÇEVİRME (DİNLENME HALİNDE SIFIR 3D = TAM NETLİK)
+     4. VESİKALIK KART ARKASI ÇEVİRME (%100 DÜZ VEKTÖREL NETLİK)
      ------------------------------------------------------------------------ */
   const vesikalikCard = document.getElementById('vesikalik-card');
   const vesikalikFront = document.getElementById('vesikalik-front');
   const vesikalikBack = document.getElementById('vesikalik-back');
   const flipVesikalikBtn = document.getElementById('flip-vesikalik-btn');
 
-  let isVesikalikFlipped = false;
-  let isVesikalikAnimating = false;
+  let isFlipped = false;
+  let isAnimatingFlip = false;
 
-  function toggleVesikalikFlip() {
-    if (!vesikalikCard || !vesikalikFront || !vesikalikBack || isVesikalikAnimating) return;
-    isVesikalikAnimating = true;
-    isVesikalikFlipped = !isVesikalikFlipped;
+  function toggleVesikalik() {
+    if (!vesikalikCard || !vesikalikFront || !vesikalikBack || isAnimatingFlip) return;
+    isAnimatingFlip = true;
+    isFlipped = !isFlipped;
 
-    vesikalikCard.setAttribute('aria-pressed', String(isVesikalikFlipped));
+    vesikalikCard.setAttribute('aria-pressed', String(isFlipped));
     if (flipVesikalikBtn) {
-      flipVesikalikBtn.textContent = isVesikalikFlipped
+      flipVesikalikBtn.textContent = isFlipped
         ? 'Fotoğrafın Ön Yüzüne Dön'
         : 'Fotoğrafın Arkasını Çevir';
     }
 
-    // 1. Aşama: Kartı 90 derece kenara katla
     vesikalikCard.classList.add('is-turning-out');
 
     setTimeout(() => {
-      // Yüzleri değiştir
-      vesikalikFront.hidden = isVesikalikFlipped;
-      vesikalikBack.hidden = !isVesikalikFlipped;
+      vesikalikFront.hidden = isFlipped;
+      vesikalikBack.hidden = !isFlipped;
 
-      // 2. Aşama: Karşı açıdan başlatıp tamamen düz (transform: none) konuma aç
       vesikalikCard.classList.remove('is-turning-out');
       vesikalikCard.classList.add('is-turning-in-start');
       void vesikalikCard.offsetWidth;
@@ -343,240 +302,216 @@
       vesikalikCard.classList.remove('is-turning-in-start');
       vesikalikCard.classList.add('is-turning-in-end');
 
-      if (isVesikalikFlipped) {
-        bloomWarmEmbers(30);
-      }
+      if (isFlipped) burstGoldSparks(28);
 
       setTimeout(() => {
-        // Dinlenme halinde hiçbir 3D sınıf/transform kalmasın -> %100 vektörel netlik
         vesikalikCard.classList.remove('is-turning-in-end');
-        isVesikalikAnimating = false;
+        isAnimatingFlip = false;
       }, 250);
     }, 190);
   }
 
   if (vesikalikCard) {
-    vesikalikCard.addEventListener('click', toggleVesikalikFlip);
+    vesikalikCard.addEventListener('click', toggleVesikalik);
     vesikalikCard.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        toggleVesikalikFlip();
+        toggleVesikalik();
       }
     });
   }
 
   if (flipVesikalikBtn) {
-    flipVesikalikBtn.addEventListener('click', toggleVesikalikFlip);
+    flipVesikalikBtn.addEventListener('click', toggleVesikalik);
   }
 
   /* ------------------------------------------------------------------------
-     5. BÖLÜM 4: 6 SATIR ARASI NOTU (AÇILIR / KAPANIR)
-     ------------------------------------------------------------------------ */
-  const marginNotes = Array.from(document.querySelectorAll('.margin-note'));
-  const toggleAllNotesBtn = document.getElementById('toggle-all-notes-btn');
-
-  function syncToggleAllNotesLabel() {
-    if (!toggleAllNotesBtn) return;
-    const allOpen = marginNotes.every((n) => n.classList.contains('is-open'));
-    toggleAllNotesBtn.textContent = allOpen ? 'Tümünü Kapat' : 'Tümünü Aç';
-  }
-
-  function setMarginNoteState(noteEl, open) {
-    const trigger = noteEl.querySelector('.margin-note-trigger');
-    const body = noteEl.querySelector('.margin-note-body');
-    noteEl.classList.toggle('is-open', open);
-    if (trigger) trigger.setAttribute('aria-expanded', String(open));
-    if (body) body.hidden = !open;
-  }
-
-  marginNotes.forEach((noteEl) => {
-    const trigger = noteEl.querySelector('.margin-note-trigger');
-    if (!trigger) return;
-    trigger.addEventListener('click', () => {
-      const willOpen = !noteEl.classList.contains('is-open');
-      setMarginNoteState(noteEl, willOpen);
-      syncToggleAllNotesLabel();
-    });
-  });
-
-  if (toggleAllNotesBtn) {
-    toggleAllNotesBtn.addEventListener('click', () => {
-      const allOpen = marginNotes.every((n) => n.classList.contains('is-open'));
-      marginNotes.forEach((noteEl) => setMarginNoteState(noteEl, !allOpen));
-      syncToggleAllNotesLabel();
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     6. BÖLÜM 5: 5 SAYFALIK ŞİİR DEFTERİ (SEKME + OKLAR + DOKUNMATİK KAYDIRMA)
+     5. 4 MANİDAR ŞİİR SEÇKİSİ (SEKME + OKLAR + DOKUNMATİK KAYDIRMA)
      ------------------------------------------------------------------------ */
   const POEMS = [
     {
-      poet: 'Murathan Mungan · Nilüfer',
-      title: '“Hatalarına Bir Nilüfer, Sevgisizliğine Bir Kalp Verdim”',
-      verses:
-        'Zamanın eli değdi bize<br />' +
-        'Çoktan değişti her şey<br />' +
-        'Aynı değiliz ikimiz de<br />' +
-        'Zaaflarına bir gece,<br />' +
-        'Hatalarına bir nilüfer,<br />' +
-        'Sevgisizliğine bir kalp verdim…',
-      footnote:
-        'Arkada Müslüm Baba’nın sesiyle çalan bu dizeler gibi; bütün duvarlarına ve “ben aşkta yokum” deyişlerine tertemiz bir kalp verdim.'
+      author: 'Nazım Hikmet · Tahir ile Zühre Meselesi',
+      work: '“Bütün İş Tahir’le Zühre Olabilmekte, Yani Yürekte”',
+      lines:
+        'Tahiri olmak da ayıp değil Zühre olmak da<br />' +
+        'hatta sevda yüzünden ölmek de ayıp değil,<br />' +
+        'bütün iş Tahir’le Zühre olabilmekte<br />' +
+        'yani yürekte…<br /><br />' +
+        'Seversin dünyayı doludizgin<br />' +
+        'ama o bunun farkında değildir<br />' +
+        'ayrılmak istemezsin dünyadan<br />' +
+        'ama o senden ayrılacak…<br />' +
+        'Yani sen elmayı seviyorsun diye<br />' +
+        'elmanın da seni sevmesi şart mı?',
+      note:
+        'Mesafe, sınav senesi ya da eski kırgınlıklar bahane Helin; bütün iş korkuya yenilmeyen o yürekte.'
     },
     {
-      poet: 'Özdemir Asaf · Sen',
-      title: '“Sen Bana Bakma”',
-      verses:
-        'Sen bana bakma,<br />' +
-        'Ben senin baktığın yönde olurum.',
-      footnote:
-        'Seni hiçbir şeye zorlamadan, hiç darlamadan sevmenin edebiyattaki en kısa ve en net cümlesi.'
+      author: 'Attilâ İlhan · Ben Sana Mecburum',
+      work: '“Adını Mıh Gibi Aklımda Tutuyorum”',
+      lines:
+        'Ben sana mecburum bilemezsin<br />' +
+        'Adını mıh gibi aklımda tutuyorum<br />' +
+        'Büyüdükçe büyüyor gözlerin<br />' +
+        'Ben sana mecburum bilemezsin<br />' +
+        'İçimi seninle ısıtıyorum.',
+      note:
+        'Sen bir haftadır soğuk dursan da içimi ısıtan tek gerçek yine senin adın.'
     },
     {
-      poet: 'Turgut Uyar · Göğe Bakma Durağı',
-      title: '“İkimiz Birden Sevinebiliriz”',
-      verses:
-        'İkimiz birden sevinebiliriz göğe bakalım<br />' +
-        'Şu kaçamak ışıklardan şu şeker kamışlarından<br />' +
-        'Bebe dişlerinden güneşlerden yaban otlarından<br />' +
-        'Durmadan harcadığım bu gözlerimi al kurtar<br />' +
-        'Şu aranıp duran korkak ellerimi tut<br />' +
-        'Bu evleri atla bu evleri de bunları da<br />' +
-        'Göğe bakalım',
-      footnote:
-        'Evden, kalabalıktan, derslerden ve içini sıkan her şeyden bunaldığın anlarda nefes alacağın sakin bir durak olsun diye.'
+      author: 'Özdemir Asaf · Yanımda Kal',
+      work: '“Sana Gitme Demeyeceğim, Ama Gitme”',
+      lines:
+        'Sana gitme demeyeceğim.<br />' +
+        'Üşüyorsun ceketimi al.<br />' +
+        'Günün en güzel saatleri bunlar.<br />' +
+        'Yanımda kal.<br /><br />' +
+        'Sana gitme demeyeceğim.<br />' +
+        'Yalanlar istiyorsan yalanlar söyleyeyim,<br />' +
+        'İncinirsin.<br />' +
+        'Sana gitme demeyeceğim,<br />' +
+        'Ama gitme, Lavinia.',
+      note:
+        'Zorla tutmak için değil; üşüdüğün o duvarın arkasından çıkıp yanımda kalman ikimize de en iyi gelecek şey olduğu için.'
     },
     {
-      poet: 'Nazım Hikmet · Seni Düşünmek',
-      title: '“Seni Düşünmek Güzel Şey, Ümitli Şey”',
-      verses:
-        'Seni düşünmek güzel şey, ümitli şey,<br />' +
-        'Dünyanın en güzel sesinden<br />' +
-        'En güzel şarkıyı dinlemek gibi bir şey…<br />' +
-        'Fakat artık ümit yetmiyor bana,<br />' +
-        'Ben artık şarkı dinlemek değil,<br />' +
-        'Şarkı söylemek istiyorum.',
-      footnote:
-        'Sen “bende umut yok” dediğinde bile, ikimizin yerine ümit etmeye yetecek kadar.'
-    },
-    {
-      poet: 'Cemal Süreya & Sana Özel Son Sayfa',
-      title: '“Onunla Daha Bir Değere Biniyor Soluk Almak”',
-      verses:
+      author: 'Cemal Süreya & Sana Son Dörtlük',
+      work: '“Aramızda Kendi Ördüğün O Duvar”',
+      lines:
         '“Senin bir havan var beni asıl saran o,<br />' +
         'Onunla daha bir değere biniyor soluk almak.”<br /><br />' +
-        'Çizgiler çizsen de, yorulup içine kapansan da,<br />' +
-        'Söylemeden sussan da gecenin bir yarısında,<br />' +
+        'Bir gün bahar olup ertesi an buz kessen de,<br />' +
+        'Korkup kaçmak için “bende umut yok” desen de,<br />' +
         'Fincandaki kalp de şahit, cüzdandaki yüzün de;<br />' +
-        'Ben hep senin iyiliğinden, hep senin yanındayım.',
-      footnote:
-        'İlk dörtlük Cemal Süreya’dan, son dörtlük ise tüm kalbimle benden sana, Fırıldak Hanım.'
+        'Beni hiç sayıp geçemezsin — 2027’ye elimi tut da gel.',
+      note:
+        'İlk iki dize Cemal Süreya’dan, son dörtlük ise pes etmeyen kalbimden sana Fırıldak Hanım.'
     }
   ];
 
   const poemStage = document.getElementById('poem-stage');
-  const poemKicker = document.getElementById('poem-kicker');
-  const poemTitle = document.getElementById('poem-title');
-  const poemVerses = document.getElementById('poem-verses');
-  const poemFootnote = document.getElementById('poem-footnote');
-  const poemIndicator = document.getElementById('poem-page-indicator');
+  const poemAuthor = document.getElementById('poem-author');
+  const poemHeading = document.getElementById('poem-heading');
+  const poemLines = document.getElementById('poem-lines');
+  const poemMarginNote = document.getElementById('poem-margin-note');
+  const poemCounter = document.getElementById('poem-counter');
   const poemPrevBtn = document.getElementById('poem-prev-btn');
   const poemNextBtn = document.getElementById('poem-next-btn');
-  const poemTabs = Array.from(document.querySelectorAll('.poem-tab'));
+  const poemChips = Array.from(document.querySelectorAll('.poem-chip'));
 
-  let activePoemIdx = 0;
-  let poemFadeTimer = null;
+  let activePoem = 0;
+  let poemTimer = null;
 
-  function showPoem(index) {
-    const nextIdx = (index + POEMS.length) % POEMS.length;
-    if (nextIdx === activePoemIdx && poemKicker && poemKicker.textContent === POEMS[nextIdx].poet) {
+  function renderPoem(idx) {
+    const target = (idx + POEMS.length) % POEMS.length;
+    if (target === activePoem && poemAuthor && poemAuthor.textContent === POEMS[target].author) {
       return;
     }
-    activePoemIdx = nextIdx;
-    const item = POEMS[activePoemIdx];
+    activePoem = target;
+    const data = POEMS[activePoem];
 
-    poemTabs.forEach((tab, i) => {
-      const isAct = i === activePoemIdx;
-      tab.classList.toggle('is-active', isAct);
-      tab.setAttribute('aria-selected', String(isAct));
+    poemChips.forEach((chip, i) => {
+      const active = i === activePoem;
+      chip.classList.toggle('is-active', active);
+      chip.setAttribute('aria-selected', String(active));
     });
 
-    if (poemIndicator) {
-      poemIndicator.textContent = `${activePoemIdx + 1} / ${POEMS.length}`;
-    }
-
+    if (poemCounter) poemCounter.textContent = `${activePoem + 1} / ${POEMS.length}`;
     if (!poemStage) return;
-    poemStage.classList.add('is-fading');
-    if (poemFadeTimer) clearTimeout(poemFadeTimer);
 
-    poemFadeTimer = setTimeout(() => {
-      if (poemKicker) poemKicker.textContent = item.poet;
-      if (poemTitle) poemTitle.textContent = item.title;
-      if (poemVerses) poemVerses.innerHTML = item.verses;
-      if (poemFootnote) poemFootnote.textContent = item.footnote;
+    poemStage.classList.add('is-fading');
+    if (poemTimer) clearTimeout(poemTimer);
+
+    poemTimer = setTimeout(() => {
+      if (poemAuthor) poemAuthor.textContent = data.author;
+      if (poemHeading) poemHeading.textContent = data.work;
+      if (poemLines) poemLines.innerHTML = data.lines;
+      if (poemMarginNote) poemMarginNote.textContent = data.note;
       poemStage.classList.remove('is-fading');
     }, 170);
   }
 
-  poemTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const idx = Number(tab.getAttribute('data-poem') || '0');
-      showPoem(idx);
+  poemChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      renderPoem(Number(chip.getAttribute('data-poem') || '0'));
     });
   });
 
-  if (poemPrevBtn) {
-    poemPrevBtn.addEventListener('click', () => showPoem(activePoemIdx - 1));
-  }
-  if (poemNextBtn) {
-    poemNextBtn.addEventListener('click', () => showPoem(activePoemIdx + 1));
-  }
+  if (poemPrevBtn) poemPrevBtn.addEventListener('click', () => renderPoem(activePoem - 1));
+  if (poemNextBtn) poemNextBtn.addEventListener('click', () => renderPoem(activePoem + 1));
 
   if (poemStage) {
-    let touchStartX = 0;
-    let touchStartY = 0;
-
+    let sx = 0;
+    let sy = 0;
     poemStage.addEventListener('touchstart', (e) => {
-      if (!e.touches || e.touches.length === 0) return;
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
+      if (!e.touches || !e.touches[0]) return;
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
     }, { passive: true });
 
     poemStage.addEventListener('touchend', (e) => {
-      if (!e.changedTouches || e.changedTouches.length === 0) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
       if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-        if (dx < 0) showPoem(activePoemIdx + 1);
-        else showPoem(activePoemIdx - 1);
+        if (dx < 0) renderPoem(activePoem + 1);
+        else renderPoem(activePoem - 1);
       }
     }, { passive: true });
   }
 
   /* ------------------------------------------------------------------------
-     7. KAPANIŞ MEKTUBU SESSİZ TEBESSÜM BUTONU
+     6. 2027 KARAR KAPISI ("BERABER GİRELİM" vs "SOĞUK YAPMAYA ÇALIŞIYORUM")
      ------------------------------------------------------------------------ */
-  const gentleAckBtn = document.getElementById('gentle-ack-btn');
-  const gentleAckReply = document.getElementById('gentle-ack-reply');
+  const btnTogether = document.getElementById('btn-together');
+  const btnCold = document.getElementById('btn-cold');
+  const coldBanterBox = document.getElementById('cold-banter-box');
+  const togetherReveal = document.getElementById('together-reveal');
 
-  if (gentleAckBtn && gentleAckReply) {
-    gentleAckBtn.addEventListener('click', () => {
-      gentleAckReply.hidden = false;
-      gentleAckBtn.textContent = 'İyi ki varsın gülüm ✦';
-      bloomWarmEmbers(65);
+  const COLD_REPLIES = [
+    'Yeme beni Fırıldak Hanım; bu satıra kadar nefes bile almadan okuduğunu ikimiz de biliyoruz.',
+    '22 Aralık saat 21:00’de “duygulandım, canımsın” yazıp 56 dakika sonra buz kraliçesi olduğuna kimseyi inandıramazsın.',
+    'Fincandaki kalp şahit, kaçışın yok demiştim. Bu buton bile senin inadına ortak olmuyor — hadi diğer butona bas da yeni yıla küskün girmeyelim.'
+  ];
+
+  let coldClicks = 0;
+
+  if (btnCold && coldBanterBox) {
+    btnCold.addEventListener('click', () => {
+      const msg = COLD_REPLIES[Math.min(coldClicks, COLD_REPLIES.length - 1)];
+      coldBanterBox.hidden = false;
+      coldBanterBox.textContent = msg;
+      coldClicks += 1;
+
+      if (coldClicks >= COLD_REPLIES.length) {
+        btnCold.textContent = 'Soğuk yapma modu iptal edildi ✦';
+        btnCold.disabled = true;
+        if (btnTogether) btnTogether.classList.add('is-highlighted');
+      }
+    });
+  }
+
+  if (btnTogether && togetherReveal) {
+    btnTogether.addEventListener('click', () => {
+      togetherReveal.hidden = false;
+      btnTogether.classList.remove('is-highlighted');
+      btnTogether.textContent = '2027 Bizim Yılımız Olsun ✦';
+      burstGoldSparks(95);
+      setTimeout(() => {
+        togetherReveal.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
     });
   }
 
   /* ------------------------------------------------------------------------
-     8. FOTOĞRAF TAM EKRAN LIGHTBOX
+     7. FOTOĞRAF LIGHTBOX
      ------------------------------------------------------------------------ */
   const lightbox = document.getElementById('photo-lightbox');
   const lightboxBackdrop = document.getElementById('lightbox-backdrop');
   const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxCaption = document.getElementById('lightbox-caption');
-  const zoomTriggers = document.querySelectorAll('[data-lightbox-src]');
+  const zoomBtns = document.querySelectorAll('[data-lightbox-src]');
 
   function openLightbox(src, caption) {
     if (!lightbox || !lightboxImg) return;
@@ -596,11 +531,11 @@
     if (lightboxImg) lightboxImg.src = '';
   }
 
-  zoomTriggers.forEach((btn) => {
+  zoomBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const src = btn.getAttribute('data-lightbox-src');
-      const caption = btn.getAttribute('data-lightbox-caption') || '';
-      if (src) openLightbox(src, caption);
+      const cap = btn.getAttribute('data-lightbox-caption') || '';
+      if (src) openLightbox(src, cap);
     });
   });
 

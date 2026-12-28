@@ -1,38 +1,34 @@
 /* ==========================================================================
-   HELİN'E · 12 EKİM 2026 16:58'DEN BUGÜNE
-   Sıcak Parşömen, Koyu Mürekkep & Kehribar Işıklı Anı ve Şiir Defteri
+   HELİN'E · 2027 ÖNCESİ SON ÇAĞRI (AHMET KAYA - KUM GİBİ)
+   Sinematik Gece-Kor & Sıcak-Soğuk Ayna Tasarımı (Telefon + Tablet + Masaüstü)
    ========================================================================== */
 
 :root {
-  --bg-ink: #110c0b;
-  --bg-mahogany: #1b1311;
-  --surface: rgba(29, 20, 18, 0.84);
-  --surface-elevated: rgba(37, 26, 23, 0.94);
-  --surface-subtle: rgba(245, 232, 214, 0.035);
+  --bg-deep: #0b0809;
+  --bg-crimson: #180e11;
+  --panel: rgba(24, 17, 18, 0.84);
+  --panel-strong: rgba(31, 21, 22, 0.94);
 
-  --border-soft: rgba(240, 216, 186, 0.13);
-  --border-gold: rgba(226, 182, 121, 0.34);
-  --border-strong: rgba(242, 211, 162, 0.54);
+  --line-subtle: rgba(244, 222, 196, 0.13);
+  --line-gold: rgba(229, 181, 118, 0.36);
+  --line-gold-bright: rgba(247, 214, 160, 0.58);
+  --line-frost: rgba(148, 187, 224, 0.34);
 
-  --text-main: #f5ede2;
-  --text-soft: rgba(245, 237, 226, 0.78);
-  --text-muted: rgba(245, 237, 226, 0.5);
+  --ink: #f7efe6;
+  --ink-soft: rgba(247, 239, 230, 0.78);
+  --ink-muted: rgba(247, 239, 230, 0.5);
 
-  --gold: #e2b679;
-  --gold-bright: #f4d6a4;
-  --rosewood: #c98686;
-  --merlot: #7a2e38;
-
-  --photo-paper: #f3e8d6;
-  --photo-paper-edge: #e4d3b8;
-  --pen-blue: #1e3557;
-  --pen-muted: rgba(30, 53, 87, 0.62);
+  --gold: #e5b576;
+  --gold-bright: #f7d6a0;
+  --ember: #c95c48;
+  --merlot: #842d3b;
+  --frost: #9ec5e8;
 
   --radius-xl: 24px;
   --radius-lg: 18px;
   --radius-md: 12px;
-  --shadow-card: 0 22px 55px rgba(4, 2, 2, 0.62);
-  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-heavy: 0 24px 60px rgba(3, 2, 2, 0.68);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *,
@@ -57,13 +53,14 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background-color: var(--bg-ink);
-  color: var(--text-main);
+  background-color: var(--bg-deep);
+  color: var(--ink);
   line-height: 1.7;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
+body.curtain-locked,
 body.lightbox-open {
   overflow: hidden;
 }
@@ -86,22 +83,22 @@ em {
 }
 
 /* ==========================================================================
-   ARKA PLAN: MUM IŞIĞI & PARŞÖMEN DOKUSU
+   ARKA PLAN ATMOSFERİ
    ========================================================================== */
 
-.ambient-backdrop {
+.cinema-backdrop {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 16% 12%, rgba(122, 46, 56, 0.22) 0%, transparent 50%),
-    radial-gradient(circle at 84% 20%, rgba(226, 182, 121, 0.14) 0%, transparent 48%),
-    radial-gradient(circle at 50% 88%, rgba(168, 92, 54, 0.13) 0%, transparent 55%),
-    linear-gradient(180deg, #110c0b 0%, #1a1210 52%, #100b0a 100%);
+    radial-gradient(circle at 18% 15%, rgba(132, 45, 59, 0.25) 0%, transparent 48%),
+    radial-gradient(circle at 82% 22%, rgba(229, 181, 118, 0.14) 0%, transparent 46%),
+    radial-gradient(circle at 50% 90%, rgba(176, 80, 56, 0.15) 0%, transparent 56%),
+    linear-gradient(180deg, #0b0809 0%, #160e10 52%, #0c0809 100%);
 }
 
-#ember-canvas {
+#spark-canvas {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -110,16 +107,180 @@ em {
   pointer-events: none;
 }
 
-.ambient-vignette {
+.cinema-vignette {
   position: fixed;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 50%, transparent 54%, rgba(5, 3, 2, 0.6) 100%);
+  background: radial-gradient(circle at 50% 50%, transparent 52%, rgba(3, 2, 2, 0.65) 100%);
+}
+
+.glass-panel {
+  background: var(--panel);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  backdrop-filter: blur(18px) saturate(120%);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-heavy);
+}
+
+.hand-kicker {
+  display: inline-block;
+  font-family: 'Caveat', cursive;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--gold);
+  line-height: 1.2;
 }
 
 /* ==========================================================================
-   ÜST BAR & MÜZİK KONTROLÜ
+   SAHNE 0: GİRİŞ PERDESİ (TEK DOKUNUŞLA TAM SESLİ AÇILIŞ)
+   ========================================================================== */
+
+.curtain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(20px + env(safe-area-inset-top, 0px))
+    clamp(16px, 4vw, 32px)
+    calc(20px + env(safe-area-inset-bottom, 0px));
+  background:
+    radial-gradient(circle at 50% 32%, rgba(132, 45, 59, 0.34) 0%, transparent 55%),
+    rgba(9, 6, 7, 0.94);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  overflow-y: auto;
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+}
+
+.curtain-overlay.is-parting {
+  opacity: 0;
+  transform: translateY(-18px) scale(1.015);
+  pointer-events: none;
+}
+
+.curtain-card {
+  width: 100%;
+  max-width: 590px;
+  padding: clamp(26px, 5vw, 44px);
+  border-color: var(--line-gold);
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(229, 181, 118, 0.1) 0%, transparent 55%),
+    var(--panel-strong);
+}
+
+.curtain-title {
+  margin: 10px 0 14px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2rem, 5.6vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.14;
+  color: #fff8ef;
+}
+
+.curtain-lead {
+  margin: 0 auto 24px;
+  max-width: 490px;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.ny-threshold-box {
+  margin: 0 0 26px;
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 246, 234, 0.035);
+  border: 1px solid rgba(229, 181, 118, 0.24);
+}
+
+.ny-threshold-label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ny-clock-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2.5vw, 16px);
+}
+
+.ny-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 52px;
+}
+
+.ny-num {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.8rem, 5vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-bright);
+}
+
+.ny-lbl {
+  margin-top: 3px;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.ny-colon {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.5rem;
+  color: rgba(229, 181, 118, 0.45);
+  transform: translateY(-7px);
+}
+
+.curtain-cta-btn {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--line-gold-bright);
+  background: linear-gradient(135deg, #842d3b 0%, #5c1f29 55%, #8f4e34 100%);
+  color: #fff9f0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 14px 34px rgba(132, 45, 59, 0.42);
+  transition: transform 0.18s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.curtain-cta-btn:hover,
+.curtain-cta-btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: #ffe7bf;
+  box-shadow: 0 18px 40px rgba(132, 45, 59, 0.56);
+}
+
+.curtain-cta-btn:active {
+  transform: scale(0.98);
+}
+
+.curtain-hint {
+  margin: 12px 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   ÜST BAR & MÜZİK PİLİ
    ========================================================================== */
 
 .top-bar {
@@ -133,87 +294,72 @@ em {
     calc(clamp(16px, 4vw, 36px) + env(safe-area-inset-right, 0px))
     14px
     calc(clamp(16px, 4vw, 36px) + env(safe-area-inset-left, 0px));
-  background: linear-gradient(180deg, rgba(17, 12, 11, 0.94) 0%, rgba(17, 12, 11, 0.6) 65%, rgba(17, 12, 11, 0) 100%);
+  background: linear-gradient(180deg, rgba(11, 8, 9, 0.92) 0%, rgba(11, 8, 9, 0.55) 65%, rgba(11, 8, 9, 0) 100%);
   pointer-events: none;
 }
 
 .top-bar-inner {
-  max-width: 940px;
+  max-width: 960px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
-.top-monogram {
+.top-pill-brand {
   pointer-events: auto;
   text-decoration: none;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  white-space: nowrap;
-  padding: 7px 13px;
+  min-height: 40px;
+  padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(27, 19, 17, 0.88);
+  background: rgba(24, 17, 18, 0.88);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  border: 1px solid var(--border-soft);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--line-subtle);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-style: italic;
-  font-size: clamp(0.94rem, 2.6vw, 1.06rem);
+  font-size: clamp(0.95rem, 2.5vw, 1.08rem);
   font-weight: 600;
-  line-height: 1.2;
-  color: var(--text-soft);
-  letter-spacing: 0.02em;
+  color: var(--ink-soft);
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.top-monogram:hover {
+.top-pill-brand:hover {
   color: var(--gold-bright);
-  border-color: var(--border-gold);
+  border-color: var(--line-gold);
 }
 
-.music-toggle {
+.music-pill {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  min-height: 42px;
+  min-height: 40px;
   gap: 9px;
-  padding: 8px 15px;
+  padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(27, 19, 17, 0.9);
+  background: rgba(24, 17, 18, 0.9);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  border: 1px solid var(--border-gold);
-  font-size: 0.81rem;
+  border: 1px solid var(--line-gold);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  font-size: 0.8rem;
   font-weight: 500;
-  color: var(--text-main);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  transition: border-color 0.25s ease, color 0.25s ease, transform 0.15s ease;
+  white-space: nowrap;
+  color: var(--ink);
+  transition: border-color 0.2s ease, transform 0.15s ease;
 }
 
-.music-toggle:hover,
-.music-toggle:focus-visible {
+.music-pill:hover {
   border-color: var(--gold-bright);
 }
 
-.music-toggle:active {
+.music-pill:active {
   transform: scale(0.97);
-}
-
-.music-toggle.is-paused {
-  color: var(--gold-bright);
-  border-color: var(--border-gold);
-}
-
-.music-toggle.is-waiting-gesture {
-  animation: subtlePulseRing 2s infinite ease-in-out;
-}
-
-@keyframes subtlePulseRing {
-  0%, 100% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(226, 182, 121, 0); }
-  50% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 0 5px rgba(226, 182, 121, 0.22); }
 }
 
 .eq-bars {
@@ -227,30 +373,30 @@ em {
   width: 2.2px;
   border-radius: 2px;
   background: var(--gold);
-  animation: eqWave 0.95s infinite ease-in-out alternate;
+  animation: eqPulse 0.9s infinite ease-in-out alternate;
 }
 
-.eq-bar.b1 { height: 5px; animation-duration: 0.8s; }
-.eq-bar.b2 { height: 12px; animation-duration: 0.58s; animation-delay: 0.12s; }
-.eq-bar.b3 { height: 8px; animation-duration: 0.9s; animation-delay: 0.26s; }
-.eq-bar.b4 { height: 10px; animation-duration: 0.7s; animation-delay: 0.18s; }
+.eq-bar.b1 { height: 5px; animation-duration: 0.78s; }
+.eq-bar.b2 { height: 12px; animation-duration: 0.56s; animation-delay: 0.12s; }
+.eq-bar.b3 { height: 8px; animation-duration: 0.88s; animation-delay: 0.24s; }
+.eq-bar.b4 { height: 10px; animation-duration: 0.68s; animation-delay: 0.16s; }
 
-.music-toggle.is-paused .eq-bar {
+.music-pill.is-paused .eq-bar {
   animation: none;
   height: 3px !important;
-  background: var(--text-muted);
+  background: var(--ink-muted);
 }
 
-@keyframes eqWave {
+@keyframes eqPulse {
   0% { transform: scaleY(0.35); }
   100% { transform: scaleY(1); }
 }
 
 /* ==========================================================================
-   ANA SAYFA KABUĞU & ORTAK KART DİLİ
+   ANA AKIŞ & ORTAK BAŞLIKLAR
    ========================================================================== */
 
-.anthology-shell {
+.stage-shell {
   position: relative;
   z-index: 10;
   max-width: 960px;
@@ -261,47 +407,20 @@ em {
     calc(60px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
-  gap: clamp(44px, 6vw, 58px);
+  gap: clamp(46px, 6vw, 62px);
 }
 
-.paper-surface {
-  background: var(--surface);
-  -webkit-backdrop-filter: blur(18px) saturate(120%);
-  backdrop-filter: blur(18px) saturate(120%);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-card);
-}
-
-.hand-script {
-  display: inline-block;
-  font-family: 'Caveat', cursive;
-  font-size: 1.34rem;
-  font-weight: 600;
-  color: var(--gold);
-  line-height: 1.2;
-}
-
-.chapter-tag {
-  display: inline-block;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 0.95rem;
-  font-style: italic;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-}
-
-.chapter-section {
+.scene-block {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-.chapter-header {
+.scene-header {
   padding: 0 4px;
 }
 
-.chapter-header-flex {
+.scene-header-row {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -309,208 +428,233 @@ em {
   gap: 16px;
 }
 
-.chapter-title {
+.scene-title {
   margin: 4px 0 0;
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.85rem, 4.8vw, 2.5rem);
+  font-size: clamp(1.9rem, 4.8vw, 2.55rem);
   font-weight: 600;
-  line-height: 1.16;
-  color: #fbf4ea;
+  line-height: 1.15;
+  color: #fff7ee;
 }
 
-.chapter-lead {
+.scene-desc {
   margin: 8px 0 0;
-  max-width: 650px;
+  max-width: 660px;
   font-size: 0.94rem;
-  color: var(--text-soft);
-}
-
-.ink-pill-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  gap: 8px;
-  padding: 10px 20px;
-  border-radius: 999px;
-  border: 1px solid var(--border-gold);
-  background: rgba(226, 182, 121, 0.09);
-  color: var(--gold-bright);
-  font-size: 0.85rem;
-  font-weight: 600;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-}
-
-.ink-pill-btn:hover,
-.ink-pill-btn:focus-visible {
-  background: rgba(226, 182, 121, 0.18);
-  border-color: var(--gold-bright);
-}
-
-.ink-pill-btn:active {
-  transform: scale(0.97);
+  color: var(--ink-soft);
 }
 
 /* ==========================================================================
-   BÖLÜM 1: AÇILIŞ & 12 EKİM 16:58 ZAMAN MÜHRÜ
+   SAHNE 1: SICAK - SOĞUK 56 DAKİKALIK AYNA
    ========================================================================== */
 
-.opening-card {
-  position: relative;
-  padding: clamp(26px, 5vw, 44px);
-  border-color: var(--border-gold);
-  overflow: hidden;
-}
-
-.opening-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 24px;
-  right: 24px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  opacity: 0.55;
-}
-
-.opening-meta-row {
+.mirror-panel {
+  padding: clamp(22px, 4.5vw, 38px);
   display: flex;
-  align-items: baseline;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.dual-mirror-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 660px) {
+  .dual-mirror-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+}
+
+.mirror-half {
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 10px;
 }
 
-.opening-title {
-  margin: 0 0 18px;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(2.15rem, 6vw, 3.15rem);
+.mirror-warm {
+  background: linear-gradient(145deg, rgba(229, 181, 118, 0.11) 0%, rgba(132, 45, 59, 0.16) 100%);
+  border: 1px solid var(--line-gold);
+}
+
+.mirror-cold {
+  background: linear-gradient(145deg, rgba(130, 175, 218, 0.09) 0%, rgba(18, 25, 38, 0.55) 100%);
+  border: 1px solid var(--line-frost);
+}
+
+.mirror-time-tag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.77rem;
   font-weight: 600;
-  line-height: 1.12;
+  color: var(--ink-muted);
+}
+
+.temp-tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.temp-warm {
+  background: rgba(229, 181, 118, 0.18);
+  color: var(--gold-bright);
+}
+
+.temp-cold {
+  background: rgba(158, 197, 232, 0.16);
+  color: var(--frost);
+}
+
+.mirror-quote {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.22rem, 2.8vw, 1.42rem);
+  font-weight: 600;
+  line-height: 1.4;
   color: #fff8ef;
 }
 
-.opening-prose {
+.mirror-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.mirror-analysis {
+  padding-top: 20px;
+  border-top: 1px solid var(--line-subtle);
   display: flex;
   flex-direction: column;
   gap: 14px;
-  max-width: 740px;
 }
 
-.opening-prose p {
+.mirror-analysis p {
   margin: 0;
-  font-size: clamp(0.95rem, 2.3vw, 1.03rem);
-  color: var(--text-soft);
+  font-size: clamp(0.95rem, 2.2vw, 1.02rem);
+  color: var(--ink-soft);
 }
 
-.since-seal {
-  margin-top: 28px;
-  padding: 20px 22px;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgba(245, 232, 214, 0.045) 0%, rgba(122, 46, 56, 0.14) 100%);
-  border: 1px solid rgba(226, 182, 121, 0.25);
-}
-
-.since-seal-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 6px 14px;
-  margin-bottom: 14px;
-}
-
-.since-origin {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.18rem;
-  font-weight: 600;
-  color: var(--gold-bright);
-  letter-spacing: 0.02em;
-}
-
-.since-sub {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
-.since-metrics {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 10px 16px;
-}
-
-.since-cell {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-}
-
-.since-num {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.8rem, 4.8vw, 2.35rem);
-  font-weight: 700;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
+.mirror-analysis strong {
   color: #fff8ef;
 }
 
-.since-lbl {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+/* ==========================================================================
+   SAHNE 2: KUM GİBİ MERKEZ SAHNESİ
+   ========================================================================== */
+
+.lyric-centerpiece {
+  position: relative;
+  padding: clamp(26px, 5vw, 44px);
+  border-color: var(--line-gold-bright);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(132, 45, 59, 0.28) 0%, transparent 52%),
+    radial-gradient(circle at 88% 85%, rgba(229, 181, 118, 0.12) 0%, transparent 50%),
+    var(--panel-strong);
 }
 
-.since-sep {
-  color: var(--gold);
-  opacity: 0.55;
-  font-size: 1.1rem;
+.lyric-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
-.since-caption {
-  margin: 12px 0 0;
-  padding-top: 12px;
-  border-top: 1px solid rgba(240, 216, 186, 0.09);
-  font-size: 0.85rem;
-  color: var(--text-soft);
+.song-badge {
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(229, 181, 118, 0.12);
+  border: 1px solid var(--line-gold);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+.lyric-headline {
+  margin: 0 0 18px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.7rem, 4.4vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.24;
+  color: #fff8ef;
+}
+
+.lyric-chorus {
+  margin: 0;
+  padding: 8px 0 8px 20px;
+  border-left: 3px solid var(--gold);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.32rem, 3.4vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.58;
+  color: var(--gold-bright);
+}
+
+.lyric-note {
+  margin: 22px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(244, 222, 196, 0.12);
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.lyric-note strong {
+  color: #fff8ef;
 }
 
 /* ==========================================================================
-   BÖLÜM 2: CÜZDANDAKİ VESİKALIK (ÖN FOTOĞRAF + ARKA FOTOĞRAF KAĞIDI)
+   SAHNE 3: YOK SAYAMAYACAĞIN 3 KANIT (TABLET + TELEFON + MASAÜSTÜ)
    ========================================================================== */
 
-.wallet-showcase {
-  padding: clamp(22px, 4vw, 38px);
+.proof-wallet-card {
+  padding: clamp(22px, 4vw, 36px);
   display: grid;
   grid-template-columns: 1fr;
   gap: 26px;
   align-items: center;
+  border-color: var(--line-gold);
 }
 
 @media (min-width: 620px) {
-  .wallet-showcase {
+  .proof-wallet-card {
     grid-template-columns: 260px 1fr;
     gap: 28px;
   }
 }
 
 @media (min-width: 900px) {
-  .wallet-showcase {
-    grid-template-columns: 305px 1fr;
+  .proof-wallet-card {
+    grid-template-columns: 300px 1fr;
     gap: 40px;
   }
 }
 
-.wallet-visual-col {
+.wallet-col-photo {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 14px;
 }
 
+/* Dinlenme halinde %100 2B Vektörel Netlik (Sıfır 3B Bulanıklık) */
 .vesikalik-flip-frame {
   position: relative;
   width: 100%;
-  max-width: 305px;
+  max-width: 300px;
   aspect-ratio: 3 / 4;
   cursor: pointer;
   outline: none;
@@ -546,13 +690,13 @@ em {
   margin: 0;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
 }
 
 .vesikalik-front {
   position: relative;
-  border: 1px solid var(--border-gold);
-  background: #171110;
+  border: 1px solid var(--line-gold);
+  background: #140e0f;
 }
 
 .vesikalik-front img {
@@ -564,7 +708,7 @@ em {
 
 @media (hover: hover) {
   .vesikalik-front img {
-    transition: transform 0.45s var(--ease-smooth);
+    transition: transform 0.45s var(--ease-out);
   }
   .vesikalik-flip-frame:hover .vesikalik-front img {
     transform: scale(1.02);
@@ -578,10 +722,10 @@ em {
   bottom: 10px;
   padding: 7px 12px;
   border-radius: 10px;
-  background: rgba(17, 12, 11, 0.84);
+  background: rgba(14, 10, 11, 0.85);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(226, 182, 121, 0.32);
+  border: 1px solid rgba(229, 181, 118, 0.35);
   text-align: center;
   font-size: 0.78rem;
   font-weight: 500;
@@ -610,9 +754,9 @@ em {
 
 .photo-stamp {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.11em;
   color: #7c5f43;
   text-transform: uppercase;
 }
@@ -629,7 +773,7 @@ em {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-style: italic;
   font-weight: 600;
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   line-height: 1.38;
   color: #2b4263;
 }
@@ -639,7 +783,7 @@ em {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 700;
   font-size: 1.15rem;
-  line-height: 1.4;
+  line-height: 1.38;
   color: #162947;
 }
 
@@ -654,7 +798,7 @@ em {
 .pen-signature {
   display: block;
   font-family: 'Caveat', cursive;
-  font-size: 1.24rem;
+  font-size: 1.22rem;
   font-weight: 700;
   line-height: 1.15;
   color: #7a2e38;
@@ -663,13 +807,13 @@ em {
 
 .photo-back-return {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
   color: #5b6d86;
   text-align: center;
 }
 
-.wallet-photo-tools {
+.photo-action-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -677,347 +821,170 @@ em {
   gap: 10px 16px;
 }
 
-.text-zoom-btn {
+.gold-outline-btn {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line-gold);
+  background: rgba(229, 181, 118, 0.1);
+  color: var(--gold-bright);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.gold-outline-btn:hover {
+  background: rgba(229, 181, 118, 0.18);
+  border-color: var(--gold-bright);
+}
+
+.gold-outline-btn:active {
+  transform: scale(0.97);
+}
+
+.zoom-link-btn {
   padding: 6px 8px;
   border: none;
   background: transparent;
   font-size: 0.81rem;
-  color: var(--text-muted);
+  color: var(--ink-muted);
   text-decoration: underline;
   text-underline-offset: 4px;
-  transition: color 0.2s ease;
 }
 
-.text-zoom-btn:hover {
+.zoom-link-btn:hover {
   color: var(--gold-bright);
 }
 
-.wallet-story-col {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.story-subtitle {
-  margin: 0;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.55rem, 3.6vw, 2rem);
-  font-weight: 600;
-  line-height: 1.2;
-  color: #fff6ec;
-}
-
-.story-paragraph {
-  margin: 0;
-  font-size: 0.95rem;
-  color: var(--text-soft);
-}
-
-.editorial-quote {
-  margin: 6px 0 0;
-  padding: 14px 18px;
-  border-left: 2.5px solid var(--gold);
-  background: var(--surface-subtle);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-style: italic;
-  font-size: 1.2rem;
-  line-height: 1.45;
-  color: #fbf2e6;
-}
-
-/* ==========================================================================
-   BÖLÜM 3: GERÇEK TARİHLİ KRONOLOJİ & FOTOĞRAF KARTLARI
-   ========================================================================== */
-
-.chronicle-list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.chronicle-item {
-  padding: clamp(22px, 4vw, 32px);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.chronicle-highlight {
-  border-color: var(--border-gold);
-}
-
-.chronicle-with-media {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 22px;
-  align-items: center;
-}
-
-@media (min-width: 620px) {
-  .chronicle-with-media {
-    grid-template-columns: 1fr 215px;
-    gap: 24px;
-  }
-}
-
-@media (min-width: 900px) {
-  .chronicle-with-media {
-    grid-template-columns: 1fr 245px;
-    gap: 32px;
-  }
-}
-
-.chronicle-content {
+.wallet-col-text {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.chronicle-date-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 12px;
-}
-
-.chronicle-date {
+.proof-number {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.06rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  font-style: italic;
+  font-size: 1rem;
+  font-weight: 600;
   color: var(--gold);
 }
 
-.chronicle-place {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
-.chronicle-title {
+.proof-title {
   margin: 0;
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.48rem, 3.5vw, 1.85rem);
+  font-size: clamp(1.48rem, 3.4vw, 1.92rem);
   font-weight: 600;
-  line-height: 1.22;
-  color: #fff6ec;
+  line-height: 1.2;
+  color: #fff8ef;
 }
 
-.chronicle-media {
+.proof-copy {
   margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+}
+
+.proof-copy strong {
+  color: #fff8ef;
+}
+
+.proof-duo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 680px) {
+  .proof-duo-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+}
+
+.proof-subcard {
+  padding: clamp(20px, 3.5vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.proof-sub-media {
   display: flex;
   justify-content: center;
 }
 
-.media-frame-btn {
+.media-thumb-btn {
   position: relative;
   width: 100%;
-  max-width: 280px;
+  max-width: 265px;
   padding: 0;
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid var(--border-gold);
-  background: #140e0d;
+  border: 1px solid var(--line-gold);
+  background: #120c0d;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
-  transition: transform 0.25s var(--ease-smooth), border-color 0.25s ease;
+  transition: transform 0.25s var(--ease-out), border-color 0.25s ease;
 }
 
-.media-frame-btn:hover,
-.media-frame-btn:focus-visible {
+.media-thumb-btn:hover {
   transform: translateY(-3px);
   border-color: var(--gold-bright);
 }
 
-.media-frame-btn img {
+.media-thumb-btn img {
   width: 100%;
-  aspect-ratio: 3 / 4.2;
+  aspect-ratio: 3 / 3.9;
   object-fit: cover;
 }
 
-.media-zoom-tag {
+.cup-heart-tag {
   position: absolute;
-  right: 8px;
-  bottom: 8px;
-  padding: 4px 10px;
+  top: 10px;
+  left: 10px;
+  padding: 4px 11px;
   border-radius: 999px;
-  background: rgba(17, 12, 11, 0.84);
-  border: 1px solid rgba(240, 216, 186, 0.22);
-  font-size: 0.72rem;
-  color: var(--text-soft);
-}
-
-.heart-callout {
-  position: absolute;
-  top: 9px;
-  left: 9px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(122, 46, 56, 0.88);
-  border: 1px solid rgba(244, 214, 164, 0.45);
+  background: rgba(132, 45, 59, 0.9);
+  border: 1px solid rgba(247, 214, 160, 0.48);
   font-size: 0.73rem;
   font-weight: 600;
-  color: #fff5ea;
-}
-
-.dialogue-snippet {
-  margin-top: 4px;
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  background: rgba(255, 246, 234, 0.035);
-  border: 1px solid rgba(240, 216, 186, 0.11);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.dlg-line {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.dlg-who {
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.dlg-helin .dlg-who {
-  color: var(--gold);
-}
-
-.dlg-line p {
-  margin: 0;
-  font-size: 0.92rem;
-  color: var(--text-main);
-}
-
-.dlg-helin p {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.24rem;
-  font-weight: 600;
-  font-style: italic;
-  color: var(--gold-bright);
-}
-
-/* ==========================================================================
-   BÖLÜM 4: "SENİ SEN ANLATMADAN TANIMAK" (6 SATIR ARASI NOTU)
-   ========================================================================== */
-
-.margin-notes-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.margin-note {
-  border-radius: var(--radius-lg);
-  transition: border-color 0.25s ease, background 0.25s ease;
-}
-
-.margin-note.is-open {
-  border-color: var(--border-gold);
-  background: var(--surface-elevated);
-}
-
-.margin-note-trigger {
-  width: 100%;
-  padding: 18px 20px;
-  border: none;
-  background: transparent;
-  text-align: left;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.note-roman {
-  flex-shrink: 0;
-  width: 28px;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-style: italic;
-  font-size: 1.28rem;
-  font-weight: 600;
-  color: var(--gold);
-}
-
-.note-heading-wrap {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.note-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.22rem, 3vw, 1.44rem);
-  font-weight: 600;
-  line-height: 1.25;
   color: #fff6ec;
 }
 
-.note-preview {
-  font-size: 0.82rem;
-  color: var(--text-muted);
+.thumb-zoom-pill {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(11, 8, 9, 0.84);
+  border: 1px solid rgba(244, 222, 196, 0.22);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
 }
 
-.note-chevron {
-  flex-shrink: 0;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid var(--border-soft);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.05rem;
-  color: var(--gold);
-  transition: transform 0.25s var(--ease-smooth), border-color 0.25s ease;
-}
-
-.margin-note.is-open .note-chevron {
-  transform: rotate(45deg);
-  border-color: var(--border-gold);
-}
-
-.margin-note-body {
-  padding: 0 20px 20px 62px;
-}
-
-@media (max-width: 560px) {
-  .margin-note-body {
-    padding: 0 18px 18px 18px;
-  }
-}
-
-.margin-note-body p {
-  margin: 0;
-  padding-top: 12px;
-  border-top: 1px solid rgba(240, 216, 186, 0.09);
-  font-size: 0.93rem;
-  color: var(--text-soft);
+.proof-sub-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 /* ==========================================================================
-   BÖLÜM 5: ŞİİR DEFTERİ — "SANA AYRILMIŞ DİZELER"
+   SAHNE 4: 4 MANİDAR ŞİİR DEFTERİ
    ========================================================================== */
 
-.poem-pager-controls {
+.poem-nav-group {
   display: inline-flex;
   align-items: center;
   gap: 10px;
 }
 
-.pager-round-btn {
+.round-nav-btn {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 1px solid var(--border-gold);
-  background: rgba(29, 20, 18, 0.8);
+  border: 1px solid var(--line-gold);
+  background: rgba(24, 17, 18, 0.85);
   color: var(--gold-bright);
   font-size: 1.24rem;
   display: inline-flex;
@@ -1026,66 +993,66 @@ em {
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-.pager-round-btn:hover {
-  background: rgba(226, 182, 121, 0.16);
+.round-nav-btn:hover {
+  background: rgba(229, 181, 118, 0.16);
   border-color: var(--gold-bright);
 }
 
-.poem-page-fraction {
+.poem-fraction {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 1.05rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
+  color: var(--ink-muted);
   min-width: 42px;
   text-align: center;
 }
 
-.poetry-book {
-  padding: clamp(20px, 4.5vw, 36px);
-  border-color: var(--border-gold);
+.poem-showcase {
+  padding: clamp(22px, 4.5vw, 36px);
+  border-color: var(--line-gold);
 }
 
-.poem-tabs {
+.poem-tab-bar {
   display: flex;
   gap: 8px;
   overflow-x: auto;
   padding-bottom: 14px;
   margin-bottom: 22px;
-  border-bottom: 1px solid rgba(240, 216, 186, 0.11);
+  border-bottom: 1px solid var(--line-subtle);
   scrollbar-width: none;
 }
 
-.poem-tabs::-webkit-scrollbar {
+.poem-tab-bar::-webkit-scrollbar {
   display: none;
 }
 
-.poem-tab {
+.poem-chip {
   flex-shrink: 0;
   min-height: 40px;
   padding: 8px 16px;
   border-radius: 999px;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--line-subtle);
   background: transparent;
   font-size: 0.83rem;
   font-weight: 500;
-  color: var(--text-muted);
+  color: var(--ink-muted);
   transition: all 0.2s ease;
 }
 
-.poem-tab:hover {
-  color: var(--text-main);
-  border-color: var(--border-gold);
+.poem-chip:hover {
+  color: var(--ink);
+  border-color: var(--line-gold);
 }
 
-.poem-tab.is-active {
-  background: rgba(226, 182, 121, 0.15);
+.poem-chip.is-active {
+  background: rgba(229, 181, 118, 0.16);
   border-color: var(--gold);
   color: var(--gold-bright);
 }
 
 .poem-stage {
-  min-height: 250px;
+  min-height: 240px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1097,146 +1064,259 @@ em {
   transform: translateY(5px);
 }
 
-.poem-poet-name {
-  font-size: 0.8rem;
+.poem-author {
+  font-size: 0.79rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--gold);
 }
 
-.poem-work-title {
+.poem-work {
   margin: 6px 0 18px;
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.5rem, 3.8vw, 2.05rem);
+  font-size: clamp(1.48rem, 3.6vw, 2rem);
   font-weight: 600;
   line-height: 1.22;
   color: #fff8ef;
 }
 
-.poem-verses {
+.poem-lines {
   margin: 0;
   padding: 4px 0 4px 20px;
-  border-left: 2px solid rgba(226, 182, 121, 0.52);
+  border-left: 2px solid rgba(229, 181, 118, 0.52);
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-style: italic;
-  font-size: clamp(1.22rem, 3.2vw, 1.5rem);
-  line-height: 1.68;
+  font-size: clamp(1.2rem, 3vw, 1.48rem);
+  line-height: 1.66;
   color: #faf0e4;
 }
 
-.poem-footnote {
+.poem-margin-note {
   margin: 22px 0 0;
   padding-top: 14px;
-  border-top: 1px dashed rgba(240, 216, 186, 0.14);
+  border-top: 1px dashed rgba(244, 222, 196, 0.15);
   font-family: 'Caveat', cursive;
-  font-size: 1.3rem;
+  font-size: 1.32rem;
   line-height: 1.35;
   color: var(--gold-bright);
 }
 
 /* ==========================================================================
-   BÖLÜM 6: KAPANIŞ MEKTUBU
+   SAHNE 5: SON ÇAĞRI MEKTUBU & 2027 KARAR KAPISI
    ========================================================================== */
 
-.letter-sheet {
-  position: relative;
-  padding: clamp(26px, 5vw, 46px);
-  border-color: var(--border-strong);
+.final-letter {
+  padding: clamp(26px, 5vw, 48px);
+  border-color: var(--line-gold-bright);
   background:
-    radial-gradient(circle at 100% 0%, rgba(226, 182, 121, 0.08) 0%, transparent 45%),
-    var(--surface-elevated);
+    radial-gradient(circle at 100% 0%, rgba(229, 181, 118, 0.1) 0%, transparent 48%),
+    var(--panel-strong);
 }
 
-.letter-salutation {
-  margin: 0 0 18px;
+.final-salutation {
+  margin: 0 0 16px;
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-style: italic;
-  font-size: clamp(1.55rem, 3.8vw, 2rem);
+  font-size: clamp(1.65rem, 4vw, 2.15rem);
   font-weight: 600;
   color: var(--gold-bright);
 }
 
-.letter-body {
+.final-prose {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.letter-body p {
+.final-prose p {
   margin: 0;
-  font-size: clamp(0.95rem, 2.3vw, 1.03rem);
-  color: var(--text-soft);
+  font-size: clamp(0.96rem, 2.3vw, 1.04rem);
+  color: var(--ink-soft);
 }
 
-.letter-body strong {
-  color: #fff8ef;
+.final-prose strong {
+  color: #fff9f0;
   font-weight: 600;
 }
 
-.letter-footer {
-  margin-top: 30px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(240, 216, 186, 0.13);
+.final-sign-row {
+  margin-top: 28px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--line-subtle);
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 18px;
+  gap: 14px;
 }
 
-.letter-sign-block {
+.sign-sub {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.sign-name {
+  display: block;
+  font-family: 'Caveat', cursive;
+  font-size: 2.15rem;
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--gold-bright);
+}
+
+.since-mini-badge {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+}
+
+.decision-gate {
+  margin-top: 26px;
   display: flex;
   flex-direction: column;
+  gap: 16px;
 }
 
-.letter-yours {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-.letter-signature {
-  font-family: 'Caveat', cursive;
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--gold-bright);
-}
-
-.gentle-ack-btn {
-  padding: 12px 22px;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: linear-gradient(135deg, rgba(122, 46, 56, 0.55) 0%, rgba(226, 182, 121, 0.2) 100%);
-  color: #fff7ec;
-  font-size: 0.88rem;
+.decision-prompt {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.28rem, 3.2vw, 1.55rem);
   font-weight: 600;
-  transition: transform 0.18s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  color: #fff8ef;
 }
 
-.gentle-ack-btn:hover,
-.gentle-ack-btn:focus-visible {
-  border-color: #ffe3b8;
-  box-shadow: 0 10px 28px rgba(122, 46, 56, 0.35);
+.decision-buttons {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
 }
 
-.gentle-ack-btn:active {
-  transform: scale(0.97);
+@media (min-width: 640px) {
+  .decision-buttons {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 14px;
+  }
 }
 
-.gentle-ack-reply {
-  margin: 18px 0 0;
+.btn-together {
+  min-height: 52px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line-gold-bright);
+  background: linear-gradient(135deg, #842d3b 0%, #63202b 52%, #925236 100%);
+  color: #fff9f0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(132, 45, 59, 0.38);
+  transition: transform 0.18s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-together:hover,
+.btn-together:focus-visible {
+  transform: translateY(-2px);
+  border-color: #ffe8c2;
+  box-shadow: 0 16px 36px rgba(132, 45, 59, 0.52);
+}
+
+.btn-together.is-highlighted {
+  animation: warmCallPulse 1.6s infinite ease-in-out;
+}
+
+@keyframes warmCallPulse {
+  0%, 100% { box-shadow: 0 12px 30px rgba(132, 45, 59, 0.38), 0 0 0 0 rgba(247, 214, 160, 0); }
+  50% { box-shadow: 0 14px 36px rgba(132, 45, 59, 0.55), 0 0 0 6px rgba(247, 214, 160, 0.24); }
+}
+
+.btn-cold {
+  min-height: 52px;
+  padding: 14px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line-frost);
+  background: rgba(148, 187, 224, 0.07);
+  color: var(--frost);
+  font-size: 0.87rem;
+  font-weight: 500;
+  transition: background 0.2s ease, opacity 0.25s ease, transform 0.15s ease;
+}
+
+.btn-cold:hover:not(:disabled) {
+  background: rgba(148, 187, 224, 0.14);
+}
+
+.btn-cold:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.cold-banter-box {
+  margin: 0;
   padding: 14px 18px;
   border-radius: var(--radius-md);
-  background: rgba(226, 182, 121, 0.09);
-  border: 1px solid rgba(226, 182, 121, 0.28);
-  font-size: 0.9rem;
-  color: var(--gold-bright);
-  animation: gentleFadeIn 0.45s var(--ease-smooth);
+  background: rgba(148, 187, 224, 0.09);
+  border: 1px solid var(--line-frost);
+  font-size: 0.91rem;
+  color: #e4f0fb;
+  animation: softSlideUp 0.32s var(--ease-out);
 }
 
-@keyframes gentleFadeIn {
-  from { opacity: 0; transform: translateY(6px); }
+.together-reveal {
+  padding: 22px 22px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(140deg, rgba(229, 181, 118, 0.13) 0%, rgba(132, 45, 59, 0.22) 100%);
+  border: 1px solid var(--line-gold-bright);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: softSlideUp 0.42s var(--ease-out);
+}
+
+.reveal-title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.38rem, 3.3vw, 1.72rem);
+  font-weight: 600;
+  line-height: 1.24;
+  color: #fff8ef;
+}
+
+.reveal-copy {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+}
+
+.reveal-actions {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.whatsapp-cta-link {
+  text-decoration: none;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: #f7d6a0;
+  color: #1a1011;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s ease, background 0.2s ease;
+}
+
+.whatsapp-cta-link:hover {
+  background: #ffe4b8;
+  transform: translateY(-1px);
+}
+
+@keyframes softSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -1244,23 +1324,23 @@ em {
    ALT BİLGİ & LIGHTBOX
    ========================================================================== */
 
-.anthology-footer {
+.stage-footer {
   text-align: center;
-  padding: 8px 12px 16px;
+  padding: 6px 12px 18px;
 }
 
-.footer-whisper {
+.stage-footer p {
   margin: 0;
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-style: italic;
   font-size: 1.05rem;
-  color: var(--text-muted);
+  color: var(--ink-muted);
 }
 
 .photo-lightbox {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 110;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1270,7 +1350,7 @@ em {
 .lightbox-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(8, 5, 5, 0.88);
+  background: rgba(7, 5, 5, 0.9);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
@@ -1278,7 +1358,7 @@ em {
 .lightbox-dialog {
   position: relative;
   z-index: 1;
-  max-width: min(520px, 94vw);
+  max-width: min(540px, 94vw);
   max-height: 90dvh;
   display: flex;
   flex-direction: column;
@@ -1288,12 +1368,12 @@ em {
 
 .lightbox-close-btn {
   align-self: flex-end;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  border: 1px solid var(--border-gold);
-  background: rgba(29, 20, 18, 0.9);
-  color: var(--text-main);
+  border: 1px solid var(--line-gold);
+  background: rgba(24, 17, 18, 0.92);
+  color: var(--ink);
   font-size: 0.95rem;
   display: inline-flex;
   align-items: center;
@@ -1306,14 +1386,14 @@ em {
   width: auto;
   object-fit: contain;
   border-radius: 16px;
-  border: 1px solid var(--border-gold);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  border: 1px solid var(--line-gold);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
 }
 
 .lightbox-caption {
   margin: 0;
   text-align: center;
   font-size: 0.87rem;
-  color: var(--text-soft);
-  max-width: 440px;
+  color: var(--ink-soft);
+  max-width: 450px;
 }

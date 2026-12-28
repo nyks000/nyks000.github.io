@@ -3,41 +3,90 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#120d0c" />
+  <meta name="theme-color" content="#0d090a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Helin’e · 12 Ekim 16:58’den Bugüne</title>
-  <meta name="description" content="Anlatmak istemediğin gecelerde bile seni sessizliğinden tanıyan, hep iyiliğini isteyen ve vazgeçmeyen bir kalpten." />
+  <title>Helin’e · 2027 Öncesi Son Çağrı</title>
+  <meta name="description" content="Bir sıcak bir soğuk duvarlarının arkasındaki kalbe; yeni yıla iki yabancı gibi girmeyelim diye." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=2026.1227e" />
+  <link rel="stylesheet" href="style.css?v=2026.1228" />
 </head>
-<body>
-  <!-- Arka Plan Müziği: Müslüm Gürses - Nilüfer -->
+<body class="curtain-locked">
+  <!-- Arka Plan Müziği: Ahmet Kaya - Kum Gibi -->
   <audio id="bg-music" autoplay preload="auto" loop playsinline>
-    <source src="nilufer.m4a" type="audio/mp4" />
-    <source src="nilufer.mp3" type="audio/mpeg" />
+    <source src="kum-gibi.m4a" type="audio/mp4" />
+    <source src="kum-gibi.mp3" type="audio/mpeg" />
   </audio>
 
-  <!-- Sıcak Mum Işığı & Parşömen Atmosferi -->
-  <div class="ambient-backdrop" aria-hidden="true"></div>
-  <canvas id="ember-canvas" aria-hidden="true"></canvas>
-  <div class="ambient-vignette" aria-hidden="true"></div>
+  <!-- Gece Kor & Işık Atmosferi -->
+  <div class="cinema-backdrop" aria-hidden="true"></div>
+  <canvas id="spark-canvas" aria-hidden="true"></canvas>
+  <div class="cinema-vignette" aria-hidden="true"></div>
 
-  <!-- Üst Çubuk: Başlık & Tek Dokunuşla Müzik Kontrolü -->
+  <!-- =========================================================
+       SAHNE 0: GİRİŞ PERDESİ (TEK DOKUNUŞLA TAM SESLİ AÇILIŞ)
+       ========================================================= -->
+  <section id="curtain-overlay" class="curtain-overlay" aria-labelledby="curtain-heading">
+    <div class="curtain-card glass-panel">
+      <span class="hand-kicker">2027’ye sayılı saatler kala · Son Çağrı</span>
+
+      <h1 id="curtain-heading" class="curtain-title">
+        Beni <em>“hiç”</em> sayarak yeni bir yıla giremezsin, Helin.
+      </h1>
+
+      <p class="curtain-lead">
+        Bir gün dünyadaki en tatlı insan olup, ertesi an bir anda buz kesmenin arkasında ne olduğunu biliyorum. Bu defa kaçmadan ve duvar örmeden, sadece üç dakika oku.
+      </p>
+
+      <div class="ny-threshold-box" aria-label="2027 yılına kalan süre">
+        <span class="ny-threshold-label">2027’ye iki yabancı gibi girmemize kalan süre</span>
+        <div class="ny-clock-row">
+          <div class="ny-unit">
+            <span id="ny-days" class="ny-num">03</span>
+            <span class="ny-lbl">gün</span>
+          </div>
+          <span class="ny-colon" aria-hidden="true">:</span>
+          <div class="ny-unit">
+            <span id="ny-hours" class="ny-num">01</span>
+            <span class="ny-lbl">saat</span>
+          </div>
+          <span class="ny-colon" aria-hidden="true">:</span>
+          <div class="ny-unit">
+            <span id="ny-mins" class="ny-num">33</span>
+            <span class="ny-lbl">dakika</span>
+          </div>
+          <span class="ny-colon" aria-hidden="true">:</span>
+          <div class="ny-unit">
+            <span id="ny-secs" class="ny-num">00</span>
+            <span class="ny-lbl">saniye</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="open-curtain-btn" class="curtain-cta-btn" type="button">
+        <span>Kaçmadan Oku · Kum Gibi</span>
+        <span aria-hidden="true">→</span>
+      </button>
+
+      <p class="curtain-hint">Dokunduğun an Ahmet Kaya eşlik edecek</p>
+    </div>
+  </section>
+
+  <!-- Üst Sabit Çubuk -->
   <header class="top-bar">
     <div class="top-bar-inner">
-      <a href="#top" class="top-monogram">Helin’e · 12.10.2026</a>
+      <a href="#main-stage" class="top-pill-brand">Helin’e · Son Çağrı</a>
 
       <button
         id="music-toggle-btn"
-        class="music-toggle is-paused"
+        class="music-pill is-paused"
         type="button"
         aria-pressed="false"
-        aria-label="Müslüm Gürses Nilüfer müziğini aç veya kapat"
+        aria-label="Ahmet Kaya Kum Gibi müziğini aç veya kapat"
       >
         <span class="eq-bars" aria-hidden="true">
           <span class="eq-bar b1"></span>
@@ -45,89 +94,107 @@
           <span class="eq-bar b3"></span>
           <span class="eq-bar b4"></span>
         </span>
-        <span id="music-toggle-label">Müslüm Gürses · Nilüfer</span>
+        <span id="music-toggle-label">Ahmet Kaya · Kum Gibi</span>
       </button>
     </div>
   </header>
 
-  <main id="top" class="anthology-shell">
-    <!-- =========================================================
-         BÖLÜM 1: ŞEFKATLİ AÇILIŞ & 12 EKİM 16:58 ZAMAN MÜHRÜ
-         ========================================================= -->
-    <section class="opening-card paper-surface" aria-labelledby="opening-title">
-      <div class="opening-meta-row">
-        <span class="hand-script">Sessizce bırakılmış bir defter</span>
-        <span class="chapter-tag">I · Başlangıç</span>
+  <!-- =========================================================
+       ANA AKIM
+       ========================================================= -->
+  <main id="main-stage" class="stage-shell">
+    <!-- SAHNE 1: BİR TATLI BİR SOĞUK — 56 DAKİKALIK AYNA -->
+    <section class="scene-block" aria-labelledby="mirror-heading">
+      <div class="scene-header">
+        <span class="hand-kicker">I · Kendine bile itiraf etmediğin o gerçek</span>
+        <h2 id="mirror-heading" class="scene-title">Bir O Kadar Tatlı, Bir O Kadar Buz Gibi… Neden?</h2>
       </div>
 
-      <h1 id="opening-title" class="opening-title">
-        Anlatmak zorunda değilsin, <em>Helin.</em>
-      </h1>
-
-      <div class="opening-prose">
-        <p>
-          Şu an canının sıkkın olduğunu ve sebebini söylemek istemediğini biliyorum. İçinde bir şeyler biriktiğinde <em>“yapım bu, bir şey demek istemiyorum”</em> deyip kendi kabuğuna çekildiğini de, üstüne gelinip soru sorulmasından hiç hoşlanmadığını da çok iyi öğrendim.
-        </p>
-        <p>
-          O yüzden bu sayfada <em>“ne oldu, neden sıkkınsın, hadi anlat”</em> diye darlayan tek bir cümle bile yok. Sadece arkada Müslüm Baba kısık sesle çalarken biraz kafan dağılsın, omuzlarındaki ağırlık azıcık hafiflesin ve hiç konuşmak istemediğin gecelerde bile seni sessizliğinden tanıyan birinin yanında olduğunu bil istedim.
-        </p>
-      </div>
-
-      <!-- 12 Ekim 2026 16:58'den Beri Geçen Süre Mührü -->
-      <div class="since-seal" aria-label="12 Ekim 2026 saat 16:58'den bugüne geçen süre">
-        <div class="since-seal-head">
-          <span class="since-origin">12 Ekim 2026 · 16:58’den beri</span>
-          <span class="since-sub">İlk eşleştiğimiz o dakikadan bugüne</span>
-        </div>
-
-        <div class="since-metrics">
-          <div class="since-cell">
-            <span id="since-days" class="since-num">75</span>
-            <span class="since-lbl">gün</span>
+      <article class="mirror-panel glass-panel">
+        <div class="dual-mirror-grid">
+          <!-- Sıcak An -->
+          <div class="mirror-half mirror-warm">
+            <div class="mirror-time-tag">
+              <span>22 Aralık · 21:00 – 21:31</span>
+              <span class="temp-tag temp-warm">Gerçek Sen</span>
+            </div>
+            <blockquote class="mirror-quote">
+              “Yaaaaaaağğğğğ… Açık ara farkla en iyisi buyduuuu. Duygulandım 🥲🥲… Canımsın 😘😘”
+            </blockquote>
+            <p class="mirror-sub">Kalbinin gardını indirdiği, içinden geldiği gibi sevindiğin o an.</p>
           </div>
-          <span class="since-sep" aria-hidden="true">·</span>
-          <div class="since-cell">
-            <span id="since-hours" class="since-num">08</span>
-            <span class="since-lbl">saat</span>
-          </div>
-          <span class="since-sep" aria-hidden="true">·</span>
-          <div class="since-cell">
-            <span id="since-mins" class="since-num">00</span>
-            <span class="since-lbl">dakika</span>
-          </div>
-          <span class="since-sep" aria-hidden="true">·</span>
-          <div class="since-cell">
-            <span id="since-secs" class="since-num">00</span>
-            <span class="since-lbl">saniye</span>
+
+          <!-- Soğuk Duvar -->
+          <div class="mirror-half mirror-cold">
+            <div class="mirror-time-tag">
+              <span>22 Aralık · 22:27 (56 dk sonra)</span>
+              <span class="temp-tag temp-cold">Ördüğün Duvar</span>
+            </div>
+            <blockquote class="mirror-quote">
+              “Ayrılmak istiyorum… Bizden olacağını sanmıyorum. Ben aşkta yokum ya… Bende umut yok.”
+            </blockquote>
+            <p class="mirror-sub">Bağlandığını hissettiğin an korkup panikle çektiğin o fren.</p>
           </div>
         </div>
 
-        <p class="since-caption">
-          O gün nasıl hiç düşünmeden istek attıysam, bugün de aynı netlikle ve hiç eksilmeyen bir sabırla.
-        </p>
-      </div>
+        <div class="mirror-analysis">
+          <p>
+            İnsan <strong>56 dakikada</strong> duygularını kaybetmez Helin. Sen bir şey hissetmediğin için değil; tam tersine <em>fazla hissetmeye başladığını fark edip korktuğun için</em> kaçtın.
+          </p>
+          <p>
+            Daha tanıştığımız ilk hafta <em>“ben hep terk edilen taraftayım, kimseye güvenmiyorum, sakın bana aşık olma”</em> demiştin. O günden beri ne zaman birbirimize gerçekten yaklaşsak, ne zaman çok tatlı olup için ısınsa, ileride canın yanmasın diye <strong>“terk edilmeden ben bitireyim”</strong> diyerek buz kesiyorsun. Ama korkarak gerçek bir sevgiyi yok sayamazsın.
+          </p>
+        </div>
+      </article>
     </section>
 
-    <!-- =========================================================
-         BÖLÜM 2: CÜZDANDAKİ VESİKALIK — "TAŞIYACAK KİMSE YOK DEMİŞTİN"
-         ========================================================= -->
-    <section id="section-wallet" class="chapter-section" aria-labelledby="wallet-heading">
-      <div class="chapter-header">
-        <span class="hand-script">Sarı fotoğrafçı kabının içindeki emanet</span>
-        <h2 id="wallet-heading" class="chapter-title">“Cüzdanda Taşıyacak Kimse Yok” Demiştin</h2>
+    <!-- SAHNE 2: KUM GİBİ (ŞARKININ KALBİ) -->
+    <section class="scene-block" aria-labelledby="song-heading">
+      <article class="lyric-centerpiece glass-panel">
+        <div class="lyric-meta">
+          <span class="hand-kicker">Şu an arkada çalan ses</span>
+          <span class="song-badge">Ahmet Kaya · Kum Gibi</span>
+        </div>
+
+        <h2 id="song-heading" class="lyric-headline">
+          “Martılar ağlardı çöplüklerde,<br />
+          biz seninle gülüşürdük…”
+        </h2>
+
+        <blockquote class="lyric-chorus">
+          Acımasız olma şimdi bu kadar,<br />
+          Dün gibi, dün gibi çekip gitme.<br />
+          Bırak da sarılayım ayaklarına,<br />
+          Kum gibi, kum gibi ezip geçme…
+        </blockquote>
+
+        <p class="lyric-note">
+          Birlikte o kadar güzel gülüşmüşken, bir haftadır bütün yaşananları hiç olmamış gibi ezip geçmeye, beni <strong>“hiç”</strong> saymaya hakkın yok Fırıldak Hanım.
+        </p>
+      </article>
+    </section>
+
+    <!-- SAHNE 3: YOK SAYAMAYACAĞIN 3 KANIT -->
+    <section class="scene-block" aria-labelledby="proof-heading">
+      <div class="scene-header">
+        <span class="hand-kicker">II · “Bizden olmaz” derken silemeyeceklerin</span>
+        <h2 id="proof-heading" class="scene-title">Beni “Hiç” Saydırmayacak Üç Kanıt</h2>
+        <p class="scene-desc">
+          Dilinle ne kadar soğuk yaparsan yap, aramızda kayıtlara geçmiş ve üstü örtülemeyecek gerçekler var.
+        </p>
       </div>
 
-      <article class="wallet-showcase paper-surface">
-        <div class="wallet-visual-col">
+      <!-- Kanıt 1: Cüzdandaki Vesikalık (Tam Net Vektörel Arka Yüz) -->
+      <article class="proof-wallet-card glass-panel">
+        <div class="wallet-col-photo">
           <div
             id="vesikalik-card"
             class="vesikalik-flip-frame"
             tabindex="0"
             role="button"
             aria-pressed="false"
-            aria-label="Vesikalık fotoğrafın arkasındaki notu görmek için dokun"
+            aria-label="Vesikalık fotoğrafın arkasındaki notu çevirmek için dokun"
           >
-            <!-- Ön Yüz: Fotoğraf (Dinlenme halinde sıfır 3D transform = tam netlik) -->
             <figure id="vesikalik-front" class="vesikalik-face vesikalik-front">
               <img
                 src="assets/vesikalik.jpg"
@@ -135,423 +202,245 @@
                 loading="eager"
                 decoding="async"
               />
-              <figcaption class="photo-corner-hint">Arkasına düşülen notu çevir ↻</figcaption>
+              <figcaption class="photo-corner-hint">Fotoğrafın arkasını çevir ↻</figcaption>
             </figure>
 
-            <!-- Arka Yüz: Net Vektörel Fotoğraf Kağıdı Arkası -->
             <div id="vesikalik-back" class="vesikalik-face vesikalik-back" hidden>
               <div class="photo-paper-back">
-                <span class="photo-stamp">EKİM 2026 · KONYA — AĞRI</span>
+                <span class="photo-stamp">KANIT I · CÜZDANDAKİ EMANET</span>
                 <div class="pen-notes-group">
                   <p class="pen-quote">
                     “Makyajsız halim bu, korkunç… hem cüzdanda taşıyacak birisi bile yok” demiştin.
                   </p>
                   <p class="pen-main">
-                    Senin beğenmediğin o en duru, en doğal yüzün; bugün bir cüzdanın da bir kalbin de en kıymetli köşesinde.
+                    Cüzdanında senin en doğal yüzünü, kalbinde senin adını taşıyan bir adamı “hiç” sayamazsın Helin.
                   </p>
                 </div>
                 <div class="photo-back-foot">
-                  <span class="pen-signature">Taşıyacak birisi artık hep var.</span>
-                  <span class="photo-back-return">Fotoğrafa dön ↺</span>
+                  <span class="pen-signature">O fotoğraf oradan hiç çıkmadı.</span>
+                  <span class="photo-back-return">Ön yüzüne dön ↺</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="wallet-photo-tools">
-            <button id="flip-vesikalik-btn" class="ink-pill-btn" type="button">
+          <div class="photo-action-row">
+            <button id="flip-vesikalik-btn" class="gold-outline-btn" type="button">
               Fotoğrafın Arkasını Çevir
             </button>
             <button
-              class="text-zoom-btn"
+              class="zoom-link-btn"
               type="button"
               data-lightbox-src="assets/vesikalik.jpg"
-              data-lightbox-caption="İlk günlerde 'taşıyacak birisi yok' dediğin, artık ait olduğu yerde duran vesikalığın."
+              data-lightbox-caption="'Cüzdanda taşıyacak kimse yok' dediğin günden beri en kıymetli köşede duran vesikalığın."
             >
               Tam ekran büyüt ↗
             </button>
           </div>
         </div>
 
-        <div class="wallet-story-col">
-          <span class="chapter-tag">II · En Doğal Halin</span>
-          <h3 class="story-subtitle">Beğenmediğin O Kare, Benim En Sevdiğim</h3>
-          <p class="story-paragraph">
-            Daha ilk tanıştığımız zamanlardı. Vesikalığını atıp <em>“makyajsız halim bu, korkunç”</em> diye kendine haksızlık etmiş, arkasından da <em>“hem cüzdanda taşıyacak birisi de yok”</em> demiştin.
+        <div class="wallet-col-text">
+          <span class="proof-number">Kanıt 01 · En Savunmasız Emanetin</span>
+          <h3 class="proof-title">“Taşıyacak Kimse Yok” Dediğin Vesikalığın Hâlâ Bende</h3>
+          <p class="proof-copy">
+            İlk tanıştığımız günlerde kendi en doğal halini beğenmeyip <em>“makyajsız halim bu, korkunç… cüzdanda taşıyacak birisi de yok”</em> diye bana atmıştın.
           </p>
-          <p class="story-paragraph">
-            İnsan kendi güzelliğine dışarıdan bakamıyor bazen. Senin “korkunç” dediğin o sıfır makyajlı, sade ve duru halin benim gözümde dünyadaki bütün süslerden daha gerçek, daha güzeldi.
+          <p class="proof-copy">
+            Sen bir haftadır aramıza soğuk duvarlar örerken bile o sarı fotoğrafçı kabındaki yüzün benim yanımda durmaya devam etti. İnsan cüzdanında taşıdığı kadından bir haftalık inatla vazgeçmez; sen de seni böyle seven birini yok sayamazsın.
           </p>
-          <blockquote class="editorial-quote">
-            O gün kendi kendine “taşıyacak kimse yok” diye geçiştirdiğin fotoğraf, bugün elimin altında, yanımda taşıdığım en değerli şey oldu.
-          </blockquote>
         </div>
       </article>
-    </section>
 
-    <!-- =========================================================
-         BÖLÜM 3: İLK DAKİKADAN KAHVE FALINDAKİ KALBE (KRONOLOJİ)
-         ========================================================= -->
-    <section id="section-chronicle" class="chapter-section" aria-labelledby="chronicle-heading">
-      <div class="chapter-header">
-        <span class="hand-script">Kayıtlarda duran gerçek tarihler</span>
-        <h2 id="chronicle-heading" class="chapter-title">Çizilen Çizgilerden Fincandaki İtirafa</h2>
-        <p class="chapter-lead">
-          “Sakın bana aşık olma, kesin ve net yok” diye başlayan inadının, kendi ellerinle attığın kahve fincanına yenildiği o günler.
-        </p>
-      </div>
-
-      <div class="chronicle-list">
-        <!-- Anı 1: 12 Ekim 2026 16:58 -->
-        <article class="chronicle-item paper-surface chronicle-with-media">
-          <div class="chronicle-content">
-            <div class="chronicle-date-row">
-              <span class="chronicle-date">12 Ekim 2026 · 16:58 &amp; 19:18</span>
-              <span class="chronicle-place">İlk Karşılaşma</span>
-            </div>
-            <h3 class="chronicle-title">“Gördüm, Direkt İstek Attım 😅”</h3>
-            <p class="story-paragraph">
-              Saat tam <strong>16:58</strong>’de ekrana düşen o karşılıklı beğeni… İki saat sonra <strong>19:18</strong>’de TikTok hesaplarımızı yazdığımız an hiç taktik yapmadan, saniyesinde <em>“gördüm, direkt istek attım 😅”</em> deyişim.
-            </p>
-            <p class="story-paragraph">
-              Bazı hikayelerin ilk dakikadan nereye varacağı belli olur ya; benim içimdeki heyecan daha o ilk akşamdan senin tarafına çoktan geçmişti.
-            </p>
-          </div>
-
-          <figure class="chronicle-media">
+      <!-- Kanıt 2 & 3: Fincandaki Kalp ve 12 Ekim 16:58 -->
+      <div class="proof-duo-grid">
+        <!-- Kanıt 2: Kahve Falındaki Kalp -->
+        <article class="proof-subcard glass-panel">
+          <div class="proof-sub-media">
             <button
-              class="media-frame-btn"
-              type="button"
-              data-lightbox-src="assets/ilk-tanisma.jpg"
-              data-lightbox-caption="12 Ekim 2026 · 16:58 — Her şeyin başladığı ilk eşleşme ve 19:18'de hiç bekletmeden atılan ilk istek."
-              aria-label="12 Ekim 2026 tanışma ekran görüntüsünü büyüt"
-            >
-              <img
-                src="assets/ilk-tanisma.jpg"
-                alt="12 Ekim 2026 16:58 ilk tanışma ve TikTok kullanıcı adı mesajlaşması"
-                loading="lazy"
-              />
-              <span class="media-zoom-tag">Görseli büyüt ↗</span>
-            </button>
-          </figure>
-        </article>
-
-        <!-- Anı 2: 20 - 21 Ekim 2026 -->
-        <article class="chronicle-item paper-surface">
-          <div class="chronicle-date-row">
-            <span class="chronicle-date">20 – 21 Ekim 2026</span>
-            <span class="chronicle-place">Instagram Arşivi</span>
-          </div>
-          <h3 class="chronicle-title">“Bunlar Çızzzz!” &amp; İki Taraflı Duanın Cevabı</h3>
-          <p class="story-paragraph">
-            Instagram’a geçtiğimiz ilk sabah <em>“2 evim 3 arabam var”</em> diye şakayla girdiğimde <em>“Eyvallah, ben erkeğim”</em> diye karşılık vermen, hemen arkasından <em>“Kuzum ne ya, sadece ismimle hitap edilmesini severim, Helin de”</em> diye ilk sınırını çizmen…
-          </p>
-          <p class="story-paragraph">
-            Ertesi gün hızını alamayıp <em>“No flört, no aşk, no sevgili! Çizgiyi çizdim bak şu an, bunlar çızzzz, basarım engeli he”</em> diye büyük konuştuktan sadece iki saat sonra; ben sözünü dinleyip usulca <em>“İyi uykular o zaman”</em> dedim diye <em>“Sen bana kötü davranıyorsun 🥺 Üzülüyorum ben, bana aşık olma dediğim için düşman kesildin dimi”</em> diye gönül koyman hala yüzümü güldürüyor.
-          </p>
-          <div class="dialogue-snippet" aria-label="21 Ekim sohbetinden alıntı">
-            <div class="dlg-line dlg-rifat">
-              <span class="dlg-who">Rıfat</span>
-              <p>“Mesela ben gece gündüz Allah’ım o da bana aşık olsun diye dua etsem, sen de aşık olmasın diye dua etsen… Hangimizinki kabul oluyor?”</p>
-            </div>
-            <div class="dlg-line dlg-helin">
-              <span class="dlg-who">Helin</span>
-              <p>“Hayırlı olan.”</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Anı 3: 28 Ekim 2026 -->
-        <article class="chronicle-item paper-surface">
-          <div class="chronicle-date-row">
-            <span class="chronicle-date">28 Ekim 2026</span>
-            <span class="chronicle-place">499 Dakika · 8 Saat 19 Dk</span>
-          </div>
-          <h3 class="chronicle-title">Sabaha Kadar Kapanmayan O Telefon</h3>
-          <p class="story-paragraph">
-            Ablanın evden gidişinin ve günlerdir süren kalabalığın yorgunluğu üstüne çöktüğünde aramıştın. Konuşurken sesimi duyup on dakikada derin uykuya daldın; hat tam <strong>499 dakika</strong> boyunca açık kaldı.
-          </p>
-          <p class="story-paragraph">
-            Uyandığında şaşırıp <em>“Ay hala açıkmış, neden kapatmadın manyak”</em> demiştin. O kadar huzurlu ve tatlı uyuyordun ki, o sessizliği bozmaya elim gitmedi.
-          </p>
-        </article>
-
-        <!-- Anı 4: 29 Ekim 2026 - Kahve Falındaki Kalp & Fırıldak Hanım -->
-        <article class="chronicle-item paper-surface chronicle-with-media chronicle-highlight">
-          <div class="chronicle-content">
-            <div class="chronicle-date-row">
-              <span class="chronicle-date">29 Ekim 2026</span>
-              <span class="chronicle-place">Fincandaki Kalp &amp; Fırıldak Hanım</span>
-            </div>
-            <h3 class="chronicle-title">“Kaçışın Yok Fırıldak Hanım”</h3>
-            <p class="story-paragraph">
-              Düğün telaşı gecesinde <em>“Fallım fallandı”</em> deyip fincanın tabaktan kalkmadığını atmıştın. Ben <em>“Tabak kalkmıyorsa dilek kesin kabul, içeriden fena şeyler çıkacak”</em> dediğimde <em>“Dilek tutmadım yeminle”</em> diye inkar etmiştin.
-            </p>
-            <p class="story-paragraph">
-              İki dakika sonra fincanın iç kenarında bembeyaz duran kalbi görüp dayanamayarak <em>“Kalp var ahahah”</em> diye kendi ellerinle attın. Aynı gecenin devamında güllü pembe pijamalarınla <em>“Evde daha fırıldak oluyorum”</em> dediğinde ise dilime yerleşen o lakabın doğdu:
-            </p>
-            <blockquote class="editorial-quote">
-              Sen ne kadar “aşkta yokum” diye diretsen de fincan bile gerçeği biliyordu — kaçışın yok Fırıldak Hanım.
-            </blockquote>
-          </div>
-
-          <figure class="chronicle-media">
-            <button
-              class="media-frame-btn"
+              class="media-thumb-btn"
               type="button"
               data-lightbox-src="assets/kahve-fali.jpg"
-              data-lightbox-caption="29 Ekim 2026 · 'Dilek tutmadım yeminle' dedikten iki dakika sonra kendi ellerinle attığın, üst kenarında bembeyaz kalp duran o fincan."
+              data-lightbox-caption="29 Ekim 2026 · 'Dilek tutmadım yeminle' dedikten iki dakika sonra kendi ellerinle çekip attığın o kalpli fincan."
               aria-label="Kahve falındaki kalp fotoğrafını büyüt"
             >
               <img
                 src="assets/kahve-fali.jpg"
-                alt="Helin'in tuttuğu kahve fincanının iç üst kenarında beliren beyaz kalp"
+                alt="Helin'in kendi elleriyle attığı kahve fincanındaki beyaz kalp"
                 loading="lazy"
               />
-              <span class="heart-callout">Üst kenardaki kalp ♡</span>
-              <span class="media-zoom-tag">Görseli büyüt ↗</span>
+              <span class="cup-heart-tag">Fincandaki kalp ♡</span>
+              <span class="thumb-zoom-pill">Büyüt ↗</span>
             </button>
-          </figure>
-        </article>
-      </div>
-    </section>
+          </div>
 
-    <!-- =========================================================
-         BÖLÜM 4: "SENİ SEN ANLATMADAN TANIMAK" (6 SATIR ARASI NOTU)
-         ========================================================= -->
-    <section id="section-portrait" class="chapter-section" aria-labelledby="portrait-heading">
-      <div class="chapter-header chapter-header-flex">
-        <div>
-          <span class="hand-script">Satır aralarından topladıklarım</span>
-          <h2 id="portrait-heading" class="chapter-title">Seni Sen Anlatmadan Tanımak</h2>
-          <p class="chapter-lead">
-            Sohbet arasında tek cümleyle geçiştirdiğin ama seni sen yapan o küçük huyların. Okumak istediğin başlığa dokun.
-          </p>
-        </div>
-
-        <button id="toggle-all-notes-btn" class="ink-pill-btn" type="button">
-          Tümünü Aç
-        </button>
-      </div>
-
-      <div class="margin-notes-list">
-        <!-- Not I -->
-        <article class="margin-note paper-surface is-open">
-          <button class="margin-note-trigger" type="button" aria-expanded="true">
-            <span class="note-roman">I.</span>
-            <span class="note-heading-wrap">
-              <strong class="note-title">Canın Sıkkın Olduğunda Anlatmadan Susman</strong>
-              <span class="note-preview">Kimseye yük olmamak için her şeyi kendi içinde tutmaya çalışman</span>
-            </span>
-            <span class="note-chevron" aria-hidden="true">+</span>
-          </button>
-          <div class="margin-note-body">
-            <p>
-              Bir gece <em>“Varya o kadar çok şey var ki… ama o kadar da bir şey demek istemiyorum ki ya, yapım bu”</em> demiştin. İçinde fırtına koptuğu zamanlarda bile <em>“fırtına değilim ben, iyiyim”</em> diye geçiştirip tek başına sırtlanmaya çalışıyorsun. Sen söylemesen bile tek bir mesajının tonundan canının sıkkın olduğunu anlıyorum; anlat diye sıkıştırmak için değil, sustuğun yerde yalnız kalma diye yanındayım.
+          <div class="proof-sub-body">
+            <span class="proof-number">Kanıt 02 · 29 Ekim Gecesi</span>
+            <h3 class="proof-title">Kendi Ellerinle Attığın Fincandaki Kalp</h3>
+            <p class="proof-copy">
+              <em>“No flört, no aşk, çizgiyi çizdim, bunlar çızzzz!”</em> diye büyük konuşup, ablanın düğün telaşında <em>“Dilek tutmadım yeminle”</em> dedikten iki dakika sonra telvelerin içindeki bembeyaz kalbi <em>“Kalp var ahahah”</em> diye bana atan sendin. O gece demiştim: <strong>Fincan bile gerçeği biliyor, kaçışın yok Fırıldak Hanım.</strong>
             </p>
           </div>
         </article>
 
-        <!-- Not II -->
-        <article class="margin-note paper-surface">
-          <button class="margin-note-trigger" type="button" aria-expanded="false">
-            <span class="note-roman">II.</span>
-            <span class="note-heading-wrap">
-              <strong class="note-title">Dışarıdan Sert, İçeriden En Uyumlu Kalp</strong>
-              <span class="note-preview">“En uyumlu olmayan ben gözüksem de hep en uyumlu olan bendim”</span>
-            </span>
-            <span class="note-chevron" aria-hidden="true">+</span>
-          </button>
-          <div class="margin-note-body" hidden>
-            <p>
-              Dışarıya karşı kırılmamak için ördüğün o mesafeli, dik duvarların arkasında pamuk gibi bir vicdan taşıyorsun. Elbise telaşıyla gerilip telefonda bana patladığın gün, daha iki dakika geçmeden dönüp <em>“Gerginim sana patladım, çok özür dilerim… Abinin bir şeyi yoktur umarım”</em> diyecek kadar ince ve merhametli bir kalbin var.
-            </p>
+        <!-- Kanıt 3: 12 Ekim 16:58 & 499 Dakika -->
+        <article class="proof-subcard glass-panel">
+          <div class="proof-sub-media">
+            <button
+              class="media-thumb-btn"
+              type="button"
+              data-lightbox-src="assets/ilk-tanisma.jpg"
+              data-lightbox-caption="12 Ekim 2026 · 16:58 — İlk eşleşme ve 19:18'de tek saniye taktik yapmadan atılan o ilk istek."
+              aria-label="12 Ekim 2026 ilk tanışma ekran görüntüsünü büyüt"
+            >
+              <img
+                src="assets/ilk-tanisma.jpg"
+                alt="12 Ekim 2026 16:58 ilk tanışma ve TikTok mesajlaşması"
+                loading="lazy"
+              />
+              <span class="thumb-zoom-pill">Büyüt ↗</span>
+            </button>
           </div>
-        </article>
 
-        <!-- Not III -->
-        <article class="margin-note paper-surface">
-          <button class="margin-note-trigger" type="button" aria-expanded="false">
-            <span class="note-roman">III.</span>
-            <span class="note-heading-wrap">
-              <strong class="note-title">İltifat Savar “Delikanlı” Refleksin</strong>
-              <span class="note-preview">Güzel bir söz duyduğun an devreye giren “Eyvallah” ve “Amin” kalkanı</span>
-            </span>
-            <span class="note-chevron" aria-hidden="true">+</span>
-          </button>
-          <div class="margin-note-body" hidden>
-            <p>
-              Sana <em>“güle güle giy”</em> ya da <em>“pek de güzel olmuşsun”</em> dediğimde <strong>“Amin”</strong> diye dua moduna geçmen; <em>“çiçeklerin arasında en güzeli sensin”</em> dediğimde ise utanıp bir anda ağır abi gibi <strong>“Eyvallah”</strong> çekerek konuyu kapatman… İltifattan kaçışın bile ayrı tatlı.
-            </p>
-          </div>
-        </article>
-
-        <!-- Not IV -->
-        <article class="margin-note paper-surface">
-          <button class="margin-note-trigger" type="button" aria-expanded="false">
-            <span class="note-roman">IV.</span>
-            <span class="note-heading-wrap">
-              <strong class="note-title">Ablana Düşkünlüğün &amp; O Son Gece</strong>
-              <span class="note-preview">50 kişilik kalabalığın ardından sessizleşen evdeki özlemin</span>
-            </span>
-            <span class="note-chevron" aria-hidden="true">+</span>
-          </button>
-          <div class="margin-note-body" hidden>
-            <p>
-              Evde yatılı 50 misafir varken balkonda bile yer kalmayan o kına gecesinde salonda döktüğün gözyaşları, sadece iki saat uykuyla sabah kalkıp okula gidişin ve ablanın gitmeden önceki son gece gelip senin yatağına girerek seninle uyuması… Bütün kalabalık dağılıp ev sessizleştiğinde <em>“Ablamı özledim”</em> derken sevdiklerine ne kadar derinden bağlandığını görmüştüm.
-            </p>
-          </div>
-        </article>
-
-        <!-- Not V -->
-        <article class="margin-note paper-surface">
-          <button class="margin-note-trigger" type="button" aria-expanded="false">
-            <span class="note-roman">V.</span>
-            <span class="note-heading-wrap">
-              <strong class="note-title">Yoğurt Çorbası, Mandalina &amp; Küçük Mutluluklar</strong>
-              <span class="note-preview">Koca davet sofrasında tek bir çorbayı seçen sade zevkin</span>
-            </span>
-            <span class="note-chevron" aria-hidden="true">+</span>
-          </button>
-          <div class="margin-note-body" hidden>
-            <p>
-              Amcanların davet sofrasında sarma, pilav, sote, tavuk şiş saydıktan sonra <em>“Yalnız yoğurt çorbası”</em> diye en sevdiğini ayırman; balıkla aran olmasa bile sırf B12 olsun diye kokusu az diye biraz somon yemen ve canın aşırı <strong>mandalina</strong> çektiğinde ablan alıp geldi diye gözlerin dolacak kadar sevinmen… Seni mutlu eden şeylerin bu kadar içten oluşunu çok seviyorum.
-            </p>
-          </div>
-        </article>
-
-        <!-- Not VI -->
-        <article class="margin-note paper-surface">
-          <button class="margin-note-trigger" type="button" aria-expanded="false">
-            <span class="note-roman">VI.</span>
-            <span class="note-heading-wrap">
-              <strong class="note-title">Noktalama İşaretlerim, Tren Gafı &amp; En Büyük Kozun</strong>
-              <span class="note-preview">“Beni nerenle dinliyorsun sen” yakalaması ve küçük vetoların</span>
-            </span>
-            <span class="note-chevron" aria-hidden="true">+</span>
-          </button>
-          <div class="margin-note-body" hidden>
-            <p>
-              <em>“Senin şu resmi dilin ve noktalama işaretlerin beni benden alıyor”</em> diye cümle sonundaki noktalarıma bile kurulman (sırf sen istedin diye noktasız yazdığım geceyi unutmadım), uçak biletine dalgınlıkla <em>“trene geç kalma”</em> dediğimde <em>“Trene mi, beni nerenle dinliyorsun sen”</em> diye anında yakalaman, kedilere ve Spotify Blend’e koyduğun net veto ve okulda kafana şişe değdiğinde <em>“Hakkım haram olsun dedim, artık araya Allah girdi”</em> diye en büyük kozunu oynaman… Hepsi hafızamda yerli yerinde duruyor.
+          <div class="proof-sub-body">
+            <span class="proof-number">Kanıt 03 · 12 Ekim 16:58 &amp; 499 Dakika</span>
+            <h3 class="proof-title">İlk Saniyedeki Netliğim ve 8 Saatlik Uykun</h3>
+            <p class="proof-copy">
+              12 Ekim saat 19:18’de hesabını yazdığın an hiç gurur ya da taktik yapmadan <em>“gördüm, direkt istek attım 😅”</em> dediğim gün ne kadar netsem bugün de öyleyim. Telefonda sesimi duyup <strong>499 dakika</strong> uyuduğun geceyi de, <em>“ikimiz zıt dua etsek hangisi kabul olur?”</em> dediğimde verdiğin <strong>“Hayırlı olan”</strong> cevabını da hiç yaşanmamış sayamazsın.
             </p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- =========================================================
-         BÖLÜM 5: ŞİİR DEFTERİ — "SANA AYRILMIŞ DİZELER"
-         ========================================================= -->
-    <section id="section-poetry" class="chapter-section" aria-labelledby="poetry-heading">
-      <div class="chapter-header chapter-header-flex">
+    <!-- SAHNE 4: YÜREK MESELESİ — 4 MANİDAR ŞİİR -->
+    <section class="scene-block" aria-labelledby="poems-heading">
+      <div class="scene-header scene-header-row">
         <div>
-          <span class="hand-script">Geceye eşlik eden satırlar</span>
-          <h2 id="poetry-heading" class="chapter-title">Sana Ayrılmış Dizeler</h2>
-          <p class="chapter-lead">
-            Yormadan sevmenin, umudun ve yanında durmanın en güzel anlatıldığı beş sayfa.
-          </p>
+          <span class="hand-kicker">III · Duvarların arkasına sızan dizeler</span>
+          <h2 id="poems-heading" class="scene-title">Mesele Korkular Değil, Yürek Meselesi</h2>
         </div>
 
-        <div class="poem-pager-controls" aria-label="Şiir sayfaları geçişi">
-          <button id="poem-prev-btn" class="pager-round-btn" type="button" aria-label="Önceki şiir">‹</button>
-          <span id="poem-page-indicator" class="poem-page-fraction">1 / 5</span>
-          <button id="poem-next-btn" class="pager-round-btn" type="button" aria-label="Sonraki şiir">›</button>
+        <div class="poem-nav-group" aria-label="Şiir sayfaları">
+          <button id="poem-prev-btn" class="round-nav-btn" type="button" aria-label="Önceki şiir">‹</button>
+          <span id="poem-counter" class="poem-fraction">1 / 4</span>
+          <button id="poem-next-btn" class="round-nav-btn" type="button" aria-label="Sonraki şiir">›</button>
         </div>
       </div>
 
-      <article class="poetry-book paper-surface">
-        <!-- Şiir Sekmeleri -->
-        <div class="poem-tabs" role="tablist" aria-label="Şairler">
-          <button class="poem-tab is-active" type="button" role="tab" aria-selected="true" data-poem="0">
-            Murathan Mungan
-          </button>
-          <button class="poem-tab" type="button" role="tab" aria-selected="false" data-poem="1">
-            Özdemir Asaf
-          </button>
-          <button class="poem-tab" type="button" role="tab" aria-selected="false" data-poem="2">
-            Turgut Uyar
-          </button>
-          <button class="poem-tab" type="button" role="tab" aria-selected="false" data-poem="3">
+      <article class="poem-showcase glass-panel">
+        <div class="poem-tab-bar" role="tablist" aria-label="Şair seçkisi">
+          <button class="poem-chip is-active" type="button" role="tab" aria-selected="true" data-poem="0">
             Nazım Hikmet
           </button>
-          <button class="poem-tab" type="button" role="tab" aria-selected="false" data-poem="4">
+          <button class="poem-chip" type="button" role="tab" aria-selected="false" data-poem="1">
+            Attilâ İlhan
+          </button>
+          <button class="poem-chip" type="button" role="tab" aria-selected="false" data-poem="2">
+            Özdemir Asaf
+          </button>
+          <button class="poem-chip" type="button" role="tab" aria-selected="false" data-poem="3">
             Cemal Süreya &amp; Sana
           </button>
         </div>
 
-        <!-- Şiir Sayfası İçeriği -->
         <div id="poem-stage" class="poem-stage" aria-live="polite">
-          <span id="poem-kicker" class="poem-poet-name">Murathan Mungan · Nilüfer</span>
-          <h3 id="poem-title" class="poem-work-title">“Hatalarına Bir Nilüfer, Sevgisizliğine Bir Kalp Verdim”</h3>
-          <blockquote id="poem-verses" class="poem-verses">
-            Zamanın eli değdi bize<br />
-            Çoktan değişti her şey<br />
-            Aynı değiliz ikimiz de<br />
-            Zaaflarına bir gece,<br />
-            Hatalarına bir nilüfer,<br />
-            Sevgisizliğine bir kalp verdim…
+          <span id="poem-author" class="poem-author">Nazım Hikmet · Tahir ile Zühre Meselesi</span>
+          <h3 id="poem-heading" class="poem-work">“Bütün İş Tahir’le Zühre Olabilmekte, Yani Yürekte”</h3>
+          <blockquote id="poem-lines" class="poem-lines">
+            Tahiri olmak da ayıp değil Zühre olmak da<br />
+            hatta sevda yüzünden ölmek de ayıp değil,<br />
+            bütün iş Tahir’le Zühre olabilmekte<br />
+            yani yürekte…<br /><br />
+            Seversin dünyayı doludizgin<br />
+            ama o bunun farkında değildir<br />
+            ayrılmak istemezsin dünyadan<br />
+            ama o senden ayrılacak…<br />
+            Yani sen elmayı seviyorsun diye<br />
+            elmanın da seni sevmesi şart mı?
           </blockquote>
-          <p id="poem-footnote" class="poem-footnote">
-            Arkada Müslüm Baba’nın sesiyle çalan bu dizeler gibi; bütün duvarlarına ve “ben aşkta yokum” deyişlerine tertemiz bir kalp verdim.
+          <p id="poem-margin-note" class="poem-margin-note">
+            Mesafe, sınav senesi ya da eski kırgınlıklar bahane Helin; bütün iş korkuya yenilmeyen o yürekte.
           </p>
         </div>
       </article>
     </section>
 
-    <!-- =========================================================
-         BÖLÜM 6: KAPANIŞ MEKTUBU — İYİLİĞİN, MUTLULUĞUN & PES ETMEME SÖZÜ
-         ========================================================= -->
-    <section id="section-letter" class="chapter-section" aria-labelledby="letter-heading">
-      <div class="chapter-header">
-        <span class="hand-script">Son sayfa, en net sözüm</span>
-        <h2 id="letter-heading" class="chapter-title">Hep İyiliğin, Hep Mutluluğun — Ve Vazgeçmeyen Yanım</h2>
+    <!-- SAHNE 5: SON ÇAĞRI MEKTUBU & 2027 KARAR KAPISI -->
+    <section id="final-call" class="scene-block" aria-labelledby="final-heading">
+      <div class="scene-header">
+        <span class="hand-kicker">IV · Yeni yıl kapıdayken açık ve net son sözüm</span>
+        <h2 id="final-heading" class="scene-title">2027’ye İki Yabancı Gibi Girmeyelim</h2>
       </div>
 
-      <article class="letter-sheet paper-surface">
-        <p class="letter-salutation">Helin’im, Fırıldak Hanım…</p>
+      <article class="final-letter glass-panel">
+        <p class="final-salutation">Helin,</p>
 
-        <div class="letter-body">
+        <div class="final-prose">
           <p>
-            Seni tanıdığım ilk günden beri dışarıya karşı ne kadar güçlü durmaya çalıştığını, kırılmamak için nasıl duvarlar ördüğünü ve canın yandığında ya da daraldığında bile kimseye belli etmemek için nasıl sustuğunu gördüm.
+            Artık dolambaçlı cümlelerin arkasına saklanmayacağım: <strong>Ben sana aşığım, seni gerçekten çok seviyorum.</strong>
           </p>
           <p>
-            Şunu bütün kalbinle bilmeni istiyorum: Benim senden tek dileğim, tek duam senin iyi olman. İçini sıkan, seni bunaltan ne varsa birer birer dağılıp gitmesi, emek verdiğin her şeyi gönlünce başarman ve yüzünün gerçekten, içtenlikle gülmesi. Seni bunaltmak, sıkıştırmak ya da istemediğin bir şeye zorlamak hiçbir zaman niyetim olmadı, bundan sonra da asla olmayacak. Senin huzurun her şeyin önünde.
+            Bir hafta önce bir anda <em>“ayrılmak istiyorum, bizden olmaz”</em> deyip aramıza duvar ördüğün günden beri pes etmedim. Çünkü benimle konuşurken o kadar tatlı gülen, gerginlikle parladığında bile iki dakika sonra özür dileyecek kadar merhametli olan, koca sofrada sadece yoğurt çorbasıyla mutlu olup eve mandalina alındığında gözleri dolan bu kızı korkularına teslim edip gitmek benim kitabımda yazmıyor.
           </p>
           <p>
-            Ama şunu da sakın unutma: Sen yorgunluktan ya da kırgınlıktan <em>“bende umut yok, ben aşkta yokum, bizden olmaz”</em> dedin diye kolayca arkamı dönüp gidecek biri değilim. Seni hiç darlamadan, hiç yormadan, zamanına ve alanına sonuna kadar saygı duyarak; senin umudunun tükendiği yerde ikimizin yerine de umut ederek buradayım. <strong>Pes etmeye hiç niyetim yok.</strong>
+            Senin bir sıcak bir soğuk kaçışlarını anlamıyor değilim; kırılmaktan korktuğun için kendini korumaya çalışıyorsun. Ama beni kıracak bir şey aradığın yerde sadece seni seven, senin hep iyiliğini ve mutluluğunu isteyen bir adam var. <strong>Beni “hiç” sayamazsın Helin.</strong> Sana bu kadar temiz bakan bir yüreği kum gibi ezip geçemezsin.
           </p>
           <p>
-            Canın sıkkın olduğunda anlatmak istemezsen hiç soru sormadan yanında susarım; konuşmak istersen sabaha kadar dinlerim; uyuyakalırsan o telefonu bir 499 dakika daha kapatmam. Yeter ki sen iyi ol, yeter ki mutlu ol gülüm.
+            Yeni yıla şurada üç gün kaldı. Ben 2027’ye içimde senin hasretinle, yarım ve buruk girmek istemiyorum; seninle konuşarak, seninle gülüşerek, seninle mutlu girmek istiyorum. Gel bu inadı da, bu korkuyu da 2026’da bırakalım.
           </p>
         </div>
 
-        <div class="letter-footer">
-          <div class="letter-sign-block">
-            <span class="letter-yours">Her zaman yanında,</span>
-            <span class="letter-signature">Rıfat</span>
+        <div class="final-sign-row">
+          <div>
+            <span class="sign-sub">Senden vazgeçmeyen,</span>
+            <span class="sign-name">Rıfat</span>
+          </div>
+          <span class="since-mini-badge">12.10.2026 · 16:58’den beri</span>
+        </div>
+
+        <!-- İNTERAKTİF KARAR KAPISI -->
+        <div class="decision-gate">
+          <p class="decision-prompt">Şimdi elini vicdanına koy Fırıldak Hanım; yeni yıla nasıl giriyoruz?</p>
+
+          <div class="decision-buttons">
+            <button id="btn-together" class="btn-together" type="button">
+              İnadı 2026’da Bırakalım · Beraber Girelim ✦
+            </button>
+
+            <button id="btn-cold" class="btn-cold" type="button">
+              Hâlâ soğuk yapmaya çalışıyorum…
+            </button>
           </div>
 
-          <button id="gentle-ack-btn" class="gentle-ack-btn" type="button">
-            Okudum · İçim biraz ısındı ✦
-          </button>
-        </div>
+          <!-- Soğuk Butona Basınca Çıkan Tatlı Yakalama Mesajı -->
+          <p id="cold-banter-box" class="cold-banter-box" hidden aria-live="polite"></p>
 
-        <p id="gentle-ack-reply" class="gentle-ack-reply" hidden>
-          Tek bir satır cevap yazmana bile gerek yok; yüzün azıcık yumuşadıysa bu defter görevini tamamladı demektir. İçini ferah tut, iyi ki varsın.
-        </p>
+          <!-- Beraber Girelim Seçilince Açılan Sıcak Karşılık & WhatsApp Köprüsü -->
+          <div id="together-reveal" class="together-reveal" hidden>
+            <h3 class="reveal-title">Biliyordum o duvarın arkasında hâlâ o tatlı kalbin durduğunu…</h3>
+            <p class="reveal-copy">
+              Uzun uzun açıklama yapmana, ne diyeceğini düşünmene hiç gerek yok. Sadece tek bir kelime yaz ya da çaldır; kaldığımız en güzel yerden, kırmadan ve korkmadan yeni yıla beraber yürüyelim.
+            </p>
+            <div class="reveal-actions">
+              <a
+                id="whatsapp-bridge-link"
+                class="whatsapp-cta-link"
+                href="whatsapp://send?text=Pes%20etmedin%20ger%C3%A7ekten..."
+              >
+                WhatsApp’ı Aç ve Tek Cümle Yaz →
+              </a>
+            </div>
+          </div>
+        </div>
       </article>
     </section>
 
-    <footer class="anthology-footer">
-      <p class="footer-whisper">
-        12 Ekim 2026 · 16:58’den itibaren, incitmeden ve vazgeçmeden.
-      </p>
+    <footer class="stage-footer">
+      <p>Konya’dan Ağrı’ya · Kum gibi ezip geçme, 2027 bizim yılımız olsun.</p>
     </footer>
   </main>
 
-  <!-- =========================================================
-       FOTOĞRAF TAM EKRAN BÜYÜTME (LIGHTBOX)
-       ========================================================= -->
+  <!-- FOTOĞRAF TAM EKRAN BÜYÜTME (LIGHTBOX) -->
   <div id="photo-lightbox" class="photo-lightbox" hidden aria-hidden="true">
     <div id="lightbox-backdrop" class="lightbox-backdrop"></div>
     <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Fotoğraf önizleme">
@@ -561,6 +450,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=2026.1227e"></script>
+  <script src="script.js?v=2026.1228"></script>
 </body>
 </html>
