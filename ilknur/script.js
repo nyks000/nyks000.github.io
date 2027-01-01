@@ -1,6 +1,6 @@
 /* ==========================================================================
    İLKNUR'A · BİZİM BERABERLİĞİMİZ
-   Giriş Perdesi, Pinhani Müzik Kontrolü, Canlı Sayaç, Altın Kor Canvas,
+   Giriş Perdesi, BLOK3 Müzik Kontrolü, Canlı Sayaç, Altın Kor Canvas,
    5 Soruluk Hafıza Yoklaması, Yarım Kalan Sözler & Beraberlik Kapısı
    (Diğer sayfalara ait hiçbir localStorage anahtarına dokunmaz)
    ========================================================================== */
@@ -137,7 +137,7 @@
     musicBtn.classList.toggle('is-paused', !playing);
     musicBtn.setAttribute('aria-pressed', String(playing));
     if (musicLabel) {
-      musicLabel.textContent = playing ? 'Pinhani · Hele Bi Gel' : 'Müzik Kapalı · Aç';
+      musicLabel.textContent = playing ? 'BLOK3 · Kayıp Kalp' : 'Müzik Kapalı · Aç';
     }
   }
 
