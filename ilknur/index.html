@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c090a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>İlknur’a · Bizim Beraberliğimiz</title>
+  <meta name="description" content="21 Ağustos 2025’ten bugüne; kapanan hesaplara, gece üç konuşmalarına ve sırt sırta duruşumuza dair." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css?v=2027.0101c" />
+</head>
+<body class="curtain-locked">
+  <!-- Arka Plan Müziği: Pinhani - Hele Bi Gel -->
+  <audio id="bg-music" preload="auto" loop playsinline>
+    <source src="hele-bi-gel.m4a?v=2027.0101a" type="audio/mp4" />
+    <source src="hele-bi-gel.mp3?v=2027.0101a" type="audio/mpeg" />
+  </audio>
+
+  <!-- Gece Kehribar & Bordo Atmosfer + İnce Film Dokusu -->
+  <div class="cinema-backdrop" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+  <canvas id="spark-canvas" aria-hidden="true"></canvas>
+  <div class="cinema-vignette" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       SAHNE 0: GİRİŞ PERDESİ
+       ========================================================= -->
+  <section id="curtain-overlay" class="curtain-overlay" aria-labelledby="curtain-heading">
+    <div class="curtain-card glass-panel">
+      <span class="hand-kicker">21 Ağustos 2025’ten bugüne · Bizim Beraberliğimiz</span>
+
+      <h1 id="curtain-heading" class="curtain-title">
+        500 avroya gerek yok İlknur, kapıyı aç.
+      </h1>
+
+      <p class="curtain-lead">
+        “Bana 500 avro gönder hemen, ben Microsoft çalışanıyım” diye girdiğim muhabbetten; kapanan hesaplara, gece üç konuşmalarına ve bu saatten sonra sırtımızı bir tek birbirimize yasladığımız beraberliğimize.
+      </p>
+
+      <div class="elapsed-box" aria-label="21 Ağustos 2025 saat 15:38 itibarıyla geçen süre">
+        <span class="elapsed-label">İlk izimizden (21 Ağustos 2025 · 15:38) bugüne beraberliğimiz</span>
+        <div class="elapsed-row">
+          <div class="elapsed-unit">
+            <span id="days-count" class="elapsed-num">000</span>
+            <span class="elapsed-lbl">gün</span>
+          </div>
+          <span class="elapsed-colon" aria-hidden="true">:</span>
+          <div class="elapsed-unit">
+            <span id="hours-count" class="elapsed-num">00</span>
+            <span class="elapsed-lbl">saat</span>
+          </div>
+          <span class="elapsed-colon" aria-hidden="true">:</span>
+          <div class="elapsed-unit">
+            <span id="mins-count" class="elapsed-num">00</span>
+            <span class="elapsed-lbl">dakika</span>
+          </div>
+          <span class="elapsed-colon" aria-hidden="true">:</span>
+          <div class="elapsed-unit">
+            <span id="secs-count" class="elapsed-num">00</span>
+            <span class="elapsed-lbl">saniye</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="open-curtain-btn" class="curtain-cta-btn" type="button">
+        <span>İçeri Gir · Hele Bi Gel</span>
+        <span aria-hidden="true">→</span>
+      </button>
+
+      <p class="curtain-hint">Dokunduğun an Pinhani eşlik edecek</p>
+    </div>
+  </section>
+
+  <!-- Üst Sabit Yüzen Bar -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="#main-stage" class="top-pill-brand">İlknur’a · Bizim Beraberliğimiz</a>
+
+      <button
+        id="music-toggle-btn"
+        class="music-pill is-paused"
+        type="button"
+        aria-pressed="false"
+        aria-label="Pinhani Hele Bi Gel müziğini aç veya kapat"
+      >
+        <span class="eq-bars" aria-hidden="true">
+          <span class="eq-bar b1"></span>
+          <span class="eq-bar b2"></span>
+          <span class="eq-bar b3"></span>
+          <span class="eq-bar b4"></span>
+        </span>
+        <span id="music-toggle-label">Pinhani · Hele Bi Gel</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       ANA AKIŞ
+       ========================================================= -->
+  <main id="main-stage" class="stage-shell">
+
+    <!-- SAHNE I: İLK İZİ SÜRERKEN -->
+    <section id="origins-section" class="scene-block" aria-labelledby="origins-heading">
+      <div class="scene-header">
+        <span class="hand-kicker">I · Nereden Nereye Geldik</span>
+        <h2 id="origins-heading" class="scene-title">Bir Takiple Başlayıp Yedi Hesap Eskiten Hikâye</h2>
+        <p class="scene-desc">
+          Aralara giren kapanmalar, şehir mesafeleri ve geçen aylar hiçbir şeyi eksiltmedi; her seferinde birbirimizi yeniden bulduk.
+        </p>
+      </div>
+
+      <!-- Kart 1: İlk İz ve Geleceğin Market Çalışanları -->
+      <article class="story-card glass-panel reveal">
+        <div class="story-meta">
+          <span class="story-date">21 Ağustos &amp; 6 Kasım 2025</span>
+          <span class="story-kicker">Başlangıç</span>
+        </div>
+        <h3 class="story-title">İlk İz ve “Geleceğin Market Çalışanları”</h3>
+        <p class="story-copy">
+          21 Ağustos öğleden sonra @ikoseee_52 ile düşen ilk bildirimle başladı her şey. 6 Kasım gecesi ben sunucuya script yazarken sen evde misafirlerle tek başına kalmış hayatı sorguluyordun; o gece konuştuğumuz o küçük an hâlâ duruyor:
+        </p>
+        <div class="dialogue-block">
+          <div class="msg msg-her">
+            <span class="msg-author">Sen</span>
+            <p>Rifaatt / Nabiyonnn</p>
+          </div>
+          <div class="msg msg-me">
+            <span class="msg-author">Ben</span>
+            <p>Sunucuya script yapıyorum, oyunlar için bir şey yapıp satıyorum işte. Sen ne yapıyorsun?</p>
+          </div>
+          <div class="msg msg-her">
+            <span class="msg-author">Sen</span>
+            <p>Hayatı sorguluyom. Evde misafir var ve ben evde tekim misafirlerle, annemle babam işe gitti…</p>
+          </div>
+          <div class="msg msg-me">
+            <span class="msg-author">Ben</span>
+            <p>Git yat sen de</p>
+          </div>
+          <div class="msg msg-her">
+            <span class="msg-author">Sen</span>
+            <p>Yatamam. Adam önümde namaz kılıyo.</p>
+          </div>
+        </div>
+
+        <figure class="archive-figure">
+          <button
+            class="media-thumb-btn media-thumb-wide"
+            type="button"
+            data-lightbox-src="assets/ilk-gece-script.jpg"
+            data-lightbox-caption="6 Kasım 2025 · 21:33 — “Sunucuya script yapıyorum” diyerek attığım ve senin “One / Bune” diye baktığın o ilk ekran görüntüsü."
+            aria-label="İlk geceki script ekran görüntüsünü büyüt"
+          >
+            <img src="assets/ilk-gece-script.jpg" alt="6 Kasım 2025 gecesi atılan NYKS General Store script ekran görüntüsü" loading="lazy" />
+            <span class="thumb-zoom-pill">Büyüt ↗</span>
+          </button>
+          <figcaption class="archive-caption">
+            6 Kasım 2025 · 21:33 — “Sunucuya script yapıyorum” diyerek attığım ve senin “One / Bune” diye baktığın o ilk ekran görüntüsü.
+          </figcaption>
+        </figure>
+      </article>
+
+      <!-- Kart 2: Yedi Hesaplık Direniş & Hesap Kayıt Defteri -->
+      <article class="story-card glass-panel reveal">
+        <div class="story-meta">
+          <span class="story-date">6 Aralık 2025 – 29 Mart 2026</span>
+          <span class="story-kicker">Yedi Hesaplık Direniş</span>
+        </div>
+        <div class="story-intro-with-avatar">
+          <div class="story-intro-text">
+            <h3 class="story-title">Yedi Hesap Eskittik, Yine Kaybolmadık</h3>
+            <p class="story-copy">
+              6 Aralık sabahı ilk hesabın kapandığında yeni hesapla gelip yazdın. Ben şakasına “Bu kim oğlum, git ben bunla takipleşmem” deyince patlattığın o tepkiyi unutmak mümkün değil: “İlknur lan ben! NENE NE NEEEE HAİN RİFAT.” Sonrası da böyle uzayıp gitti:
+            </p>
+          </div>
+          <figure class="avatar-figure">
+            <button
+              class="avatar-thumb-btn"
+              type="button"
+              data-lightbox-src="assets/hain-rifat-bebek.jpg"
+              data-lightbox-caption="6 Aralık sabahı yeni hesabına koyduğun çocukluk fotoğrafın — “Bu kim oğlum, ben bunla takipleşmem” dediğimde “İlknur lan ben! Hain Rıfat!” diye parladığın kare."
+              aria-label="6 Aralık 2025 çocukluk profil fotoğrafını büyüt"
+            >
+              <img src="assets/hain-rifat-bebek.jpg" alt="6 Aralık sabahı yeni hesapta kullanılan iki kuyruklu çocukluk profil fotoğrafı" loading="lazy" />
+            </button>
+            <figcaption class="avatar-caption">6 Aralık · “Hain Rıfat” karesi</figcaption>
+          </figure>
+        </div>
+
+        <ol class="ledger-list" aria-label="Hesap Kayıt Defteri">
+          <li class="ledger-row is-closed">
+            <span class="ledger-handle">@ikoseee_52</span>
+            <span class="ledger-date">21 Ağustos 2025</span>
+            <span class="ledger-status">Kapandı</span>
+          </li>
+          <li class="ledger-row is-closed">
+            <span class="ledger-handle">@_ikoseee_52</span>
+            <span class="ledger-date">7 Aralık 2025</span>
+            <span class="ledger-status">Kapandı · Hain Rıfat vakası</span>
+          </li>
+          <li class="ledger-row is-closed">
+            <span class="ledger-handle">@ikosee_52</span>
+            <span class="ledger-date">15 Aralık 2025</span>
+            <span class="ledger-status">Kapandı · 8 gün dayandı</span>
+          </li>
+          <li class="ledger-row is-alive">
+            <span class="ledger-handle">@ikoobaskanlahayatbeby</span>
+            <span class="ledger-date">20 Ocak 2026</span>
+            <span class="ledger-status">Ayakta · Priv sığınağımız</span>
+          </li>
+          <li class="ledger-row is-closed">
+            <span class="ledger-handle">@ikosee52</span>
+            <span class="ledger-date">30 Ocak 2026</span>
+            <span class="ledger-status">Kapandı</span>
+          </li>
+          <li class="ledger-row is-closed">
+            <span class="ledger-handle">@ikosees_52</span>
+            <span class="ledger-date">19 Şubat 2026</span>
+            <span class="ledger-status">Kapandı · Bumbum</span>
+          </li>
+          <li class="ledger-row is-alive is-primary">
+            <span class="ledger-handle">@ikoseee_34</span>
+            <span class="ledger-date">29 Mart 2026</span>
+            <span class="ledger-status">Ayakta · 52’yi 34 yaptın, kurtardın</span>
+          </li>
+        </ol>
+      </article>
+
+      <!-- Kart 3: 500 Avro, Unutulan Doğum Günü ve "Herkese 17 Diyom" -->
+      <article class="story-card glass-panel reveal">
+        <div class="story-meta">
+          <span class="story-date">30 Mart, 6 Ağustos &amp; 30 Eylül 2026</span>
+          <span class="story-kicker">Bizim Klasikler</span>
+        </div>
+        <h3 class="story-title">500 Avro, Unutulan Doğum Günü ve “Herkese 17 Diyom”</h3>
+        <p class="story-copy">
+          30 Mart akşamı WhatsApp’a geçerken düzgün bir selam vermek yerine “Bana 500 avro gönder hemen, Microsoft çalışanıyım” yazdım; sen de “Ailemi sakladım bulamazsın… Abbooo lütfen aileme zarar verme 🙏🏻” diye anında eşlik ettin.
+        </p>
+        <p class="story-copy">
+          6 Ağustos sabahı saat 10:41’de sadece “6 Ağustos Perşembe” yazarak doğum günümü hatırlattığımda yaşadığın o uyanış ve story için attığım blurlu fotoğrafa “Hesap gider başka foto at la” diye fırçalaman ayrı güzeldi. 30 Eylül’de ben seni 18 oldun sanınca verdiğin cevap ise hep aklımda:
+        </p>
+        <div class="dialogue-block">
+          <div class="msg msg-her">
+            <span class="msg-author">Sen</span>
+            <p>Yok lan 18 olmadım. Kamka zaten herkese 17 diyom.</p>
+          </div>
+          <div class="msg msg-me">
+            <span class="msg-author">Ben</span>
+            <p>Ya ben herkes miyim lavuk!</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SAHNE II: SENİ NE KADAR TANIYORUM? -->
+    <section id="portrait-section" class="scene-block" aria-labelledby="portrait-heading">
+      <div class="scene-header">
+        <span class="hand-kicker">II · Satır Aralarında Kalan Sen</span>
+        <h2 id="portrait-heading" class="scene-title">Sen Söylemeden de Bildiğim Her Şeyin</h2>
+        <p class="scene-desc">
+          Aynı sofraya hiç oturmamış olabiliriz ama aylar boyunca tek tek aklıma kazınan bütün huyların burada duruyor.
+        </p>
+      </div>
+
+      <!-- Başköşe Çevrilebilir Portre Kartı -->
+      <article class="portrait-showcase glass-panel reveal">
+        <div class="flip-col">
+          <div
+            id="ilknur-flip-card"
+            class="portrait-flip-frame"
+            tabindex="0"
+            role="button"
+            aria-pressed="false"
+            aria-label="Fotoğrafın arkasındaki notu çevirmek için dokun"
+          >
+            <figure id="ilknur-flip-front" class="flip-face flip-front">
+              <img src="assets/ilknur-bordo.jpg" alt="22 Nisan gecesi gönderilen bordo kazaklı portre" loading="eager" decoding="async" />
+              <figcaption class="photo-corner-hint">Arkasındaki notu çevir ↻</figcaption>
+            </figure>
+
+            <div id="ilknur-flip-back" class="flip-face flip-back" hidden>
+              <div class="photo-paper-back">
+                <span class="photo-stamp">22 NİSAN GECESİ · BİZİM ARŞİVİMİZ</span>
+                <p class="paper-note-main">
+                  “Aynı şehirde yan yana tek bir karede duramadık henüz; ama aylar boyunca konuştuğumuz her gecenin, güldüğümüz her saçmalığın ve sırtımızı birbirimize yasladığımız bu beraberliğin karşısında hep bu yüz vardı.”
+                </p>
+                <div class="photo-back-foot">
+                  <span class="paper-signature">Yüz yüze geleceğimiz güne kadar.</span>
+                  <span class="photo-back-return">Ön yüzüne dön ↺</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="photo-action-row">
+            <button id="flip-ilknur-btn" class="gold-outline-btn" type="button">
+              Fotoğrafın Arkasını Çevir
+            </button>
+            <button
+              class="zoom-link-btn"
+              type="button"
+              data-lightbox-src="assets/ilknur-bordo.jpg"
+              data-lightbox-caption="22 Nisan 2026 gecesi — Sohbetin ortasında attığın ve tüm bu beraberliğin yüzü olarak aklımda kalan kare."
+            >
+              Tam ekran büyüt ↗
+            </button>
+          </div>
+        </div>
+
+        <div class="showcase-text">
+          <span class="story-date">22 Nisan 2026 · Gece</span>
+          <h3 class="story-title">Görmeden Bile Tutturduğum O Frekans</h3>
+          <p class="story-copy">
+            22 Nisan gecesi laf arasında attığın bu kare hâlâ arşivimin en düzgün köşesinde duruyor. Aylar boyunca tek bir gün bile aynı masaya oturamadık ama görmeden başörtünü enseye doğru nasıl bağladığını tutturacak kadar alıştım sana.
+          </p>
+          <p class="story-copy">
+            Bir keresinde profilindeki kombini rüyamda görüp sabahına anlattığımda attığın o kahkahayı da unutmadım. Kartı çevirdiğinde arkasında sana bıraktığım küçük not duruyor.
+          </p>
+        </div>
+      </article>
+
+      <!-- İkili Editoryal Fotoğraf Şeridi -->
+      <div class="photo-duo-grid reveal">
+        <article class="duo-card glass-panel">
+          <button
+            class="media-thumb-btn media-thumb-portrait"
+            type="button"
+            data-lightbox-src="assets/ilknur-portre.jpg"
+            data-lightbox-caption="22 Nisan 2026 gecesi — Yan düştüğü için şaşırdığın ikinci fotoğrafının düzeltilmiş hali."
+            aria-label="İkinci portre fotoğrafını büyüt"
+          >
+            <img src="assets/ilknur-portre.jpg" alt="22 Nisan gecesi gönderilen ve dik hale getirilen ikinci portre" loading="lazy" />
+            <span class="thumb-zoom-pill">Büyüt ↗</span>
+          </button>
+          <div class="duo-body">
+            <span class="duo-kicker">22 Nisan 2026</span>
+            <h3 class="duo-title">“Bu Niye Böyle Geldi?” Dediğin Kare</h3>
+            <p>
+              Aynı gece yan düştüğü için şaşırdığın ikinci fotoğrafını da düzelttim; bir elli beş boyunla “buzdağının görünen yüzü” dediğin tüm inatçı hallerin burada.
+            </p>
+          </div>
+        </article>
+
+        <article class="duo-card glass-panel">
+          <button
+            class="media-thumb-btn media-thumb-portrait"
+            type="button"
+            data-lightbox-src="assets/noodle-gecesi.jpg"
+            data-lightbox-caption="14 Mayıs 2026 — Klavye başındaki meşhur noodle kasesi ve “İrezil / Canım çekti” tepkin."
+            aria-label="Noodle gecesi fotoğrafını büyüt"
+          >
+            <img src="assets/noodle-gecesi.jpg" alt="14 Mayıs gecesi bilgisayar başındaki noodle kasesi" loading="lazy" />
+            <span class="thumb-zoom-pill">Büyüt ↗</span>
+          </button>
+          <div class="duo-body">
+            <span class="duo-kicker">14 Mayıs 2026</span>
+            <h3 class="duo-title">“İrezil, Canım Çekti” Dediğin Noodle Mesaisi</h3>
+            <p>
+              Klavyenin başındaki o meşhur kase; “diyete başlıyorum” deyip yine noodle ve kolaya dönüşümüzün özeti.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div class="portrait-grid">
+        <article class="portrait-card glass-panel reveal">
+          <span class="portrait-num">01</span>
+          <h3 class="portrait-title">Bir Elli Beş Boy, Türlü Türlü Huy</h3>
+          <p>
+            “Ne kadar boyun var, türlü türlü huyun var” dediğimde “Bu daha buzdağının görünen tarafı” deyişin ve kışın okula bile onsuz gitmediğin o net şartın: “Örme patik olmadan evlenmem abi.”
+          </p>
+        </article>
+
+        <article class="portrait-card glass-panel reveal">
+          <span class="portrait-num">02</span>
+          <h3 class="portrait-title">Çöl Gibi Su, İnadına Kola</h3>
+          <p>
+            Günde tek bardak suyu bile aklına gelirse içip “Ben çöl gibiyim, unutuyom su içmeyi” demen; B12 tabandayken ilacı da unutacağını bilmem. Ama bisküvitli pastanın yanına süte karşı “Biz her zaman kolacıyız abi ✌🏻✌🏻” diye o işareti inadına atman.
+          </p>
+        </article>
+
+        <article class="portrait-card glass-panel reveal">
+          <span class="portrait-num">03</span>
+          <h3 class="portrait-title">Mutfak ve Hayallerin Tezatı</h3>
+          <p>
+            “Diyete başlıyorum” deyip noodle yemen, benim de karşıdan etliekmekle eşlik etmem. Haşlanmış yumurta ve sarmayla aranın olmayıp çiğköfte ve dürüme tav olman. Gönlünün siyah-mor Mercedes’te kalıp “Para Tofaş der, modifiyeyle hallolur, benim gibi divaya yakışmaz mı?” deyişin.
+          </p>
+        </article>
+
+        <article class="portrait-card glass-panel reveal">
+          <span class="portrait-num">04</span>
+          <h3 class="portrait-title">Evdeki Radar ve Gece Raconu</h3>
+          <p>
+            Habersiz aradığımda “Arama annem var!” telaşın; “Karı taklidi yaparım” dediğimde “Annem de erkek taklidi yapmasın” cevabın. Gece “Kurt uyumazzz” diye büyük konuşup on beş dakika sonra uyuyakalman ve sabah beşte “Uyuya kalmışım parfon” yazman.
+          </p>
+        </article>
+
+        <article class="portrait-card glass-panel reveal">
+          <span class="portrait-num">05</span>
+          <h3 class="portrait-title">Görmeden Tutturulan Frekans</h3>
+          <p>
+            Görmeden bile başörtünü enseye doğru bağladığını tahmin etmem, rüyamda profilindeki kombini görmem, bacağım kopsa “Ambulansı ara beni arama!” diyeceğini bilmem, kendi ChatGPT’nin bile sana laf sokması ve kafan karışınca “AKP’ye oy verip CHP forması giycem sanırım” çıkışın.
+          </p>
+        </article>
+
+        <article class="portrait-card glass-panel reveal">
+          <span class="portrait-num">06</span>
+          <h3 class="portrait-title">Ordu’dan Esenler’e Tek Konyalı İstisnan</h3>
+          <p>
+            Yazın Ordu’da fındık bahçesi, kışın tepedeki soğuk okulda sabahçı mesaisi, bana koyduğun “Sen bir daha Karadeniz şivesi yapma!” yasağın ve en sevdiğim cümlen: “Normalde Konyalıları hiç sevmem… ama sen bitanesin.”
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SAHNE III: BU SAATTEN SONRA KİMSEYE GÜVEN YOK -->
+    <section id="pact-section" class="scene-block" aria-labelledby="pact-heading">
+      <div class="scene-header">
+        <span class="hand-kicker">III · Gece Yarısı Sözümüz</span>
+        <h2 id="pact-heading" class="scene-title">Dışarıda Kimseye Güven Yok, Biz Birbirimize Yaslanıyoruz</h2>
+      </div>
+
+      <article class="mirror-panel glass-panel reveal">
+        <div class="dual-mirror-grid">
+          <div class="mirror-half mirror-left">
+            <div class="mirror-meta">
+              <span>Senin Sözün</span>
+              <span class="mirror-code">52 / 34</span>
+            </div>
+            <blockquote class="mirror-quote">
+              “Burda Karadeniz’in dağı gibi sırtın var… Kimse bir şey hak etmiyor, bir tek sen.”
+            </blockquote>
+          </div>
+
+          <div class="mirror-half mirror-right">
+            <div class="mirror-meta">
+              <span>Benim Sözüm</span>
+              <span class="mirror-code">42</span>
+            </div>
+            <blockquote class="mirror-quote">
+              “Karşında da Konya’nın etliekmeği gibi duran biri var. Kendini düşüneceksin, kimseye güvenmeyeceksin; sırtımı bir tek sana yaslarım bu saatten sonra.”
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="mirror-body">
+          <p>
+            Yeni yıla girdiğimiz o gece konuşulanlar şaka değildi. İkimiz de boşuna umut verip yarı yolda bırakan insanlardan, plastik çiçekleri sulatmaktan yorulduk. Bir Ocak gecesi yazdıklarımız bizim bu saatten sonraki duruşumuzun özeti:
+          </p>
+
+          <div class="dialogue-block compact-dialogue">
+            <div class="msg msg-me">
+              <span class="msg-author">Ben</span>
+              <p>Ümit plastik çiçeği sulatır insana…</p>
+            </div>
+            <div class="msg msg-her">
+              <span class="msg-author">Sen</span>
+              <p>Attım plastik çiçeği çöpe, kökten çözüm!</p>
+            </div>
+            <div class="msg msg-me">
+              <span class="msg-author">Ben</span>
+              <p>Sırtımı bi sana yaslarım bu saatten sonra.</p>
+            </div>
+            <div class="msg msg-her">
+              <span class="msg-author">Sen</span>
+              <p>Valla ben de, güvenmiyorum zaten.</p>
+            </div>
+            <div class="msg msg-me">
+              <span class="msg-author">Ben</span>
+              <p>Tekrar dünyaya gelseydim yine de seni dilerdim İlknur.</p>
+            </div>
+            <div class="msg msg-her">
+              <span class="msg-author">Sen</span>
+              <p>Valllaaa benndeee!</p>
+            </div>
+          </div>
+
+          <p class="tiny-note">
+            Küçük not: Başkasını “faw bacım” diye paylaşmak bozuşma sebebidir. Yağmur hariç, Yağmur muaf.
+          </p>
+        </div>
+      </article>
+
+      <!-- Konya ↔ İstanbul Mesafe İkilisi -->
+      <div class="photo-duo-grid reveal">
+        <article class="duo-card glass-panel">
+          <button
+            class="media-thumb-btn media-thumb-portrait"
+            type="button"
+            data-lightbox-src="assets/beysehir-rifat.jpg"
+            data-lightbox-caption="16 Mayıs 2026 — Konya Beyşehir Gölü kıyısından attığım kare."
+            aria-label="Beyşehir Gölü fotoğrafını büyüt"
+          >
+            <img src="assets/beysehir-rifat.jpg" alt="Konya Beyşehir Gölü kıyısında Rıfat" loading="lazy" />
+            <span class="thumb-zoom-pill">Büyüt ↗</span>
+          </button>
+          <div class="duo-body">
+            <span class="duo-kicker">16 Mayıs 2026 · 42</span>
+            <h3 class="duo-title">Hattın Konya Ucu · Beyşehir Gölü</h3>
+            <p>
+              16 Mayıs sabahı “Oooo nerelerde, baya iyiymiş he” dediğin kıyı; arkanı döndüğünde Konya’da seninle duran taraf.
+            </p>
+          </div>
+        </article>
+
+        <article class="duo-card glass-panel">
+          <button
+            class="media-thumb-btn media-thumb-portrait"
+            type="button"
+            data-lightbox-src="assets/istanbul-mesafe.jpg"
+            data-lightbox-caption="22 Eylül 2026 — Halkalı Tren Garı’ndan Esenyurt Kıraç’a 4 saat 49 dakikalık toplu taşıma rotası."
+            aria-label="İstanbul mesafe ekran görüntüsünü büyüt"
+          >
+            <img src="assets/istanbul-mesafe.jpg" alt="Halkalı Tren Garı ile Esenyurt Kıraç arası 4 saat 49 dakikalık rota ekran görüntüsü" loading="lazy" />
+            <span class="thumb-zoom-pill">Büyüt ↗</span>
+          </button>
+          <div class="duo-body">
+            <span class="duo-kicker">22 Eylül 2026 · 34</span>
+            <h3 class="duo-title">Hattın İstanbul Ucu · 4 Saat 49 Dakika</h3>
+            <p>
+              Konya’dan hızlı trenle gelmem altı saat, Halkalı Garı’ndan toplu taşımayla yanına ulaşmam dört saat kırk dokuz dakika. Yürüyerek bile daha kısa sürse de (“İstanbul problems”) o kahve sözü bir gün tutulacak.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Yarım Kalan Sözlerimiz -->
+      <div class="promise-panel glass-panel reveal">
+        <div class="promise-head">
+          <span class="hand-kicker">Aynı şehirde olduğumuz gün</span>
+          <span id="pact-progress" class="promise-count">0 / 5 işaretlendi</span>
+        </div>
+        <h3 class="promise-title">Yarım Kalan Sözlerimiz</h3>
+
+        <ul id="pact-checklist" class="pact-list">
+          <li>
+            <label class="pact-item">
+              <input type="checkbox" data-task="kahve-durum" />
+              <span class="pact-box" aria-hidden="true"></span>
+              <span class="pact-text">Karşılıklı kahve ve Urfa gecesinde dürüm sözü.</span>
+            </label>
+          </li>
+          <li>
+            <label class="pact-item">
+              <input type="checkbox" data-task="pasta-kola" />
+              <span class="pact-box" aria-hidden="true"></span>
+              <span class="pact-text">Meşhur bisküvitli pasta ve bitmeyen kola vs. süt kapışması.</span>
+            </label>
+          </li>
+          <li>
+            <label class="pact-item">
+              <input type="checkbox" data-task="osmanli-kaftan" />
+              <span class="pact-box" aria-hidden="true"></span>
+              <span class="pact-text">Osmanlı mutfağında kaftan giyip tam kadro irezillik.</span>
+            </label>
+          </li>
+          <li>
+            <label class="pact-item">
+              <input type="checkbox" data-task="ehliyet-piyasa" />
+              <span class="pact-box" aria-hidden="true"></span>
+              <span class="pact-text">Ehliyetle piyasa; araba stop ederse beraber ittirme görevi.</span>
+            </label>
+          </li>
+          <li>
+            <label class="pact-item">
+              <input type="checkbox" data-task="mcqueen-terapi" />
+              <span class="pact-box" aria-hidden="true"></span>
+              <span class="pact-text">Kafayı toparlamak için kahve eşliğinde Şimşek McQueen terapisi.</span>
+            </label>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SAHNE IV: KÜÇÜK BİR HAFIZA YOKLAMASI -->
+    <section id="memory-quiz-section" class="scene-block" aria-labelledby="quiz-heading">
+      <div class="scene-header">
+        <span class="hand-kicker">Küçük Bir Yoklama</span>
+        <h2 id="quiz-heading" class="scene-title">Kendini ve Bizi Ne Kadar Hatırlıyorsun?</h2>
+      </div>
+
+      <div class="quiz-panel glass-panel reveal">
+        <div class="quiz-head">
+          <span class="quiz-caption">Hafıza yoklaması</span>
+          <span id="quiz-progress" class="quiz-progress">01 / 05</span>
+        </div>
+
+        <div id="quiz-body">
+          <h3 id="quiz-question" class="quiz-question"></h3>
+          <div id="quiz-options" class="quiz-options"></div>
+          <p id="quiz-feedback" class="quiz-feedback" hidden aria-live="polite"></p>
+          <div class="quiz-footer">
+            <button id="quiz-next-btn" class="gold-outline-btn" type="button" hidden>
+              Sonraki soru →
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-result" class="quiz-result" hidden>
+          <p id="quiz-score-line" class="quiz-score"></p>
+          <p id="quiz-verdict" class="quiz-verdict"></p>
+          <button id="quiz-restart-btn" class="subtle-link-btn" type="button">
+            Baştan bak
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAHNE V: KAPANIŞ MEKTUBU & BERABERLİK KAPISI -->
+    <section id="final-letter-section" class="scene-block" aria-labelledby="final-heading">
+      <div class="scene-header">
+        <span class="hand-kicker">IV · Açık ve Net Son Sözüm</span>
+        <h2 id="final-heading" class="scene-title">Plastik Çiçekleri Çöpe Attık, Yolumuza Beraber Bakıyoruz</h2>
+      </div>
+
+      <article class="final-letter glass-panel reveal">
+        <p class="final-salutation">İlknur,</p>
+
+        <div class="final-prose">
+          <p>
+            Bu yazıyı süslü laflarla uzatmayacağım; beni zaten biliyorsun. Aynı şehirde değiliz, oturup bir kahve bile içemedik henüz ama 21 Ağustos’tan beri konuştuğumuz her şey, güldüğümüz her saçmalık, gece yarısı döktüğümüz her dert benim için gerçek bir beraberlik oldu.
+          </p>
+          <p>
+            Dışarıda insanların ne kadar boş konuşabildiğini, ne kadar kolay yarı yolda bırakabildiğini ikimiz de gördük. Plastik çiçekleri çöpe attık artık; bu saatten sonra dışarıya körü körüne güvenmek yok. Senin arkanı döndüğünde güvenebileceğin biri Konya’da duruyor; benim de yaslanacağım yer belli.
+          </p>
+          <p>
+            Canın sıkkın olduğunda, su içmeyi yine unuttuğunda, B12’n dibe vurduğunda ya da sadece saçmalamak istediğinde — annen odada olmadığı sürece — buradayım. Yedi hesap eskitip yine birbirimizi bulduysak, bu beraberlik kolay kolay bozulmaz.
+          </p>
+        </div>
+
+        <div class="final-sign-row">
+          <div>
+            <span class="sign-sub">Sırt sırta,</span>
+            <span class="sign-name">Rıfat</span>
+          </div>
+          <span class="sign-date">01.01.2027</span>
+        </div>
+
+        <div class="decision-gate">
+          <p class="decision-prompt">
+            Bu saatten sonra dışarıya kapılar kapalı; sırt sırta, beraber miyiz Aslan Bacım?
+          </p>
+
+          <div class="decision-buttons">
+            <button id="btn-together" class="btn-together" type="button">
+              Plastik Çiçekler Çöpte · Sırt Sırta Beraberiz
+            </button>
+            <button id="btn-tease" class="btn-tease" type="button">
+              Dur bi düşüneyim (Hainlik modu)
+            </button>
+          </div>
+
+          <p id="tease-banter-box" class="tease-banter-box" hidden aria-live="polite"></p>
+
+          <div id="together-reveal" class="together-reveal" hidden>
+            <h3 class="reveal-title">Sözümüz söz, geri dönüş yok.</h3>
+            <p class="reveal-copy">
+              Ne zaman bunalırsan, ne zaman dünyadan soğursan bir mesaj atman yeter. Bu yıl da sonrası da bizim beraberliğimizle yürüsün.
+            </p>
+            <a
+              id="whatsapp-bridge-link"
+              class="whatsapp-cta-link"
+              href="whatsapp://send?text=Plastik%20%C3%A7i%C3%A7ekler%20%C3%A7%C3%B6pte%2C%20s%C4%B1rt%20s%C4%B1rta%20beraberiz"
+            >
+              WhatsApp’ı Aç ve Tek Cümle Yaz →
+            </a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="stage-footer">
+      <p>Konya’dan Ordu ve İstanbul’a · Sırt sırta beraberliğimizle, 2027.</p>
+    </footer>
+  </main>
+
+  <!-- TAM EKRAN FOTOĞRAF ÖNİZLEME (LIGHTBOX) -->
+  <div id="photo-lightbox" class="photo-lightbox" hidden aria-hidden="true">
+    <div id="lightbox-backdrop" class="lightbox-backdrop"></div>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Fotoğraf önizleme">
+      <button id="lightbox-close-btn" class="lightbox-close-btn" type="button" aria-label="Kapat">×</button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="script.js?v=2027.0101c"></script>
+</body>
+</html>
