@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070408" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Sana Bir Şey Söylemem Lazım… ❤️</title>
+  <meta name="description" content="Yarım kalan her şey için… Kalbe dokun." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css?v=2027.0102b" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="script.js?v=2027.0102b" defer></script>
+</head>
+<body>
+  <!-- Arka Plan Müziği: BLOK3 - Kayıp Kalp -->
+  <audio id="bg-music" preload="auto" loop playsinline>
+    <source src="kayip-kalp.m4a?v=2027.0102a" type="audio/mp4" />
+    <source src="kayip-kalp.mp3?v=2027.0102a" type="audio/mpeg" />
+  </audio>
+
+  <!-- Sürpriz Ses Efekti -->
+  <audio id="nah-sfx" preload="auto" playsinline>
+    <source src="nah-sfx.m4a?v=2027.0102a" type="audio/mp4" />
+    <source src="nah-sfx.mp3?v=2027.0102a" type="audio/mpeg" />
+  </audio>
+
+  <!-- Atmosfer & Tam Ekran Three.js 3D Sahne -->
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div id="three-stage" aria-hidden="true"></div>
+  <div class="stage-vignette" aria-hidden="true"></div>
+
+  <!-- Üst Sabit Bar -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <span class="brand-pill">Kayıp Kalp</span>
+
+      <button
+        id="music-toggle-btn"
+        class="music-pill is-paused"
+        type="button"
+        aria-pressed="false"
+        aria-label="BLOK3 Kayıp Kalp müziğini aç veya kapat"
+      >
+        <span class="eq-bars" aria-hidden="true">
+          <span class="eq-bar b1"></span>
+          <span class="eq-bar b2"></span>
+          <span class="eq-bar b3"></span>
+          <span class="eq-bar b4"></span>
+        </span>
+        <span id="music-toggle-label">BLOK3 · Kayıp Kalp</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- AŞAMA 1: KALP ETKİLEŞİM ÇAĞRISI -->
+  <section id="heart-prompt" class="heart-prompt" aria-label="3D Kalp">
+    <p class="heart-lyric">“Kayıp bi’ kalp var bu civarlarda…”</p>
+    <button id="explode-heart-btn" class="explode-heart-btn" type="button">
+      <span>Kalbe Dokun ❤️</span>
+    </button>
+    <p class="heart-hint">Kalbin içindekini açmak için dokun</p>
+  </section>
+
+  <!-- AŞAMA 2: ÇİÇEKLER & GÜLLER SONRASI ALTTA AÇILAN TEKLİF KARTI -->
+  <section id="proposal-card" class="proposal-card" hidden aria-labelledby="proposal-heading">
+    <span class="proposal-kicker">✦ Kalbimden Geçen Tek Soru</span>
+    <h1 id="proposal-heading" class="proposal-title">
+      Yeniden deneyelim mi? Benimle yeniden çıkar mısın?
+    </h1>
+    <p class="proposal-subtitle">
+      Bütün kırgınlıkları geride bırakıp her şeye sıfırdan, bu sefer çok daha güzel başlayalım mı?
+    </p>
+
+    <div id="choice-arena" class="choice-arena">
+      <button id="btn-yes" class="btn-yes" type="button">
+        Evet, Yeniden Deneyelim ❤️
+      </button>
+      <button id="btn-no" class="btn-no" type="button" tabindex="-1">
+        Hayır
+      </button>
+    </div>
+  </section>
+
+  <!-- AŞAMA 3: ORTADA BÜYÜYEN NAH FOTOĞRAFI (EKRANI TAMAMEN KAPLAMAZ) -->
+  <div id="nah-overlay" class="nah-overlay" hidden role="dialog" aria-modal="true" aria-label="Sürpriz">
+    <div id="nah-modal" class="nah-modal">
+      <div class="nah-frame">
+        <img id="nah-img" src="assets/nah.png" alt="Sürpriz" />
+      </div>
+      <button id="replay-sfx-btn" class="replay-sfx-btn" type="button">
+        🔊 Sesi Tekrar Çal
+      </button>
+    </div>
+  </div>
+</body>
+</html>
